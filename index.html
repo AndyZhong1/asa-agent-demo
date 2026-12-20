@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- ASA-MERGE-20261221 amykinu-ui -->
+  <!-- ASA-PROMO4-20261221 -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -414,20 +415,12 @@
       color: #14201b;
     }
     .promo-s3 {
-      background-color: #10231c;
-      background-image:
-        radial-gradient(ellipse 65% 55% at 50% 45%, rgba(22,68,52,.55), transparent 72%),
-        radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px;
-      color: #faf9f6;
-    }
-    .promo-s4 {
       background-color: #f4f7f5;
       background-image:
         radial-gradient(ellipse 70% 55% at 50% 55%, rgba(15,82,65,.065), transparent 72%);
       color: #14201b;
     }
-    .promo-s5 {
+    .promo-s4 {
       background-color: #0f5241;
       background-image:
         radial-gradient(ellipse 72% 60% at 50% 38%, rgba(28,118,93,.55), transparent 70%),
@@ -461,9 +454,8 @@
       max-width: 34em;
       text-wrap: pretty;
     }
-    .promo-s1 .promo-sub, .promo-s2 .promo-sub, .promo-s4 .promo-sub { color: #47544d; }
-    .promo-s3 .promo-sub { color: #c5d4cc; }
-    .promo-s5 .promo-sub { color: #ddece5; }
+    .promo-s1 .promo-sub, .promo-s2 .promo-sub, .promo-s3 .promo-sub { color: #47544d; }
+    .promo-s4 .promo-sub { color: #ddece5; }
 
     .promo-art {
       position: absolute; inset: 0; z-index: 1;
@@ -519,8 +511,8 @@
     /* Subtle slide motifs (pure geometry, zero extra copy) */
     .promo-s1-rings { width: min(760px, 118vw); height: min(760px, 118vw); opacity: .55; }
     .promo-s2-sheets { position: absolute; bottom: 8%; right: clamp(16px, 8vw, 120px); width: clamp(180px, 28vw, 340px); opacity: .5; }
-    .promo-s4-flow { margin-top: clamp(1.75rem, 4vh, 2.75rem); display: flex; justify-content: center; }
-    .promo-s4-flow svg { width: min(380px, 78vw); height: auto; }
+    .promo-s3-flow { margin-top: clamp(1.75rem, 4vh, 2.75rem); display: flex; justify-content: center; }
+    .promo-s3-flow svg { width: min(380px, 78vw); height: auto; }
 
     /* Beta announcement modal */
     #betaModal {
@@ -609,7 +601,7 @@
 </head>
 <body class="min-h-screen flex flex-col in-promo">
 
-  <!-- ==================== PROMOTION VIEW (5 × 100dvh scroll-snap) ==================== -->
+  <!-- ==================== PROMOTION VIEW (4 × 100dvh scroll-snap) ==================== -->
   <div id="promoView" tabindex="-1" class="no-print promo-font" lang="zh-Hans" role="region" aria-label="知星数理产品介绍">
     <div id="promoHeader" class="no-print">
       <div class="flex items-center gap-2 min-w-0">
@@ -627,7 +619,6 @@
       <button type="button" data-slide="1" aria-label="前往第 2 屏"><span class="dot"></span></button>
       <button type="button" data-slide="2" aria-label="前往第 3 屏"><span class="dot"></span></button>
       <button type="button" data-slide="3" aria-label="前往第 4 屏"><span class="dot"></span></button>
-      <button type="button" data-slide="4" aria-label="前往第 5 屏"><span class="dot"></span></button>
     </nav>
 
     <!-- 屏 1 -->
@@ -673,25 +664,11 @@
     </section>
 
     <!-- 屏 3 -->
-    <section class="promo-slide promo-s3" data-slide-idx="2" data-theme="dark" aria-label="第 3 屏">
-      <div class="promo-art" aria-hidden="true">
-        <svg viewBox="0 0 600 420" width="600" height="420" style="width:min(540px,96vw);height:auto;opacity:.55;" fill="none">
-          <path d="M90 210 C170 110, 430 110, 510 210 C430 310, 170 310, 90 210 Z" stroke="#e2a857" stroke-opacity=".14" stroke-width="1"/>
-          <line x1="160" y1="340" x2="440" y2="80" stroke="#e2a857" stroke-opacity=".08" stroke-width="1" stroke-dasharray="5 9"/>
-        </svg>
-      </div>
-      <div class="promo-inner">
-        <h2 class="promo-title promo-reveal"><span class="promo-seg">AI 能聊天，</span><span class="promo-seg">但你敢把它的答案发给学生吗？</span></h2>
-        <p class="promo-sub promo-reveal">术语不对考评局，步骤会编，老师最后还得逐题验。</p>
-      </div>
-    </section>
-
-    <!-- 屏 4 -->
-    <section class="promo-slide promo-s4" data-slide-idx="3" data-theme="light" aria-label="第 4 屏">
+    <section class="promo-slide promo-s3" data-slide-idx="2" data-theme="light" aria-label="第 3 屏">
       <div class="promo-inner">
         <h2 class="promo-title promo-reveal"><span class="promo-seg">选学生，选课题。</span><span class="promo-seg">讲义、练习、家长报告，</span><span class="promo-seg">一次生成。</span></h2>
         <p class="promo-sub promo-reveal">按学生弱点配置，老师审核后交付。</p>
-        <div class="promo-s4-flow promo-reveal" aria-hidden="true">
+        <div class="promo-s3-flow promo-reveal" aria-hidden="true">
           <svg viewBox="0 0 360 44" fill="none">
             <line x1="36" y1="22" x2="176" y2="22" stroke="#0f5241" stroke-opacity=".26" stroke-width="1.5"/>
             <line x1="184" y1="22" x2="324" y2="22" stroke="#0f5241" stroke-opacity=".26" stroke-width="1.5"/>
@@ -706,8 +683,8 @@
       </div>
     </section>
 
-    <!-- 屏 5 -->
-    <section class="promo-slide promo-s5" data-slide-idx="4" data-theme="dark" aria-label="第 5 屏">
+    <!-- 屏 4 -->
+    <section class="promo-slide promo-s4" data-slide-idx="3" data-theme="dark" aria-label="第 4 屏">
       <div class="promo-art" aria-hidden="true">
         <svg viewBox="0 0 600 600" width="600" height="600" style="width:min(700px,115vw);height:auto;opacity:.45;" fill="none">
           <circle cx="300" cy="300" r="210" stroke="#fff" stroke-opacity=".10" stroke-width="1"/>
