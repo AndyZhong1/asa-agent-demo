@@ -905,7 +905,7 @@
           <div class="flex flex-wrap items-center gap-1" id="versionTabs" role="group" aria-label="版本"></div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button id="toggleCoverBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none">隱藏封面</button>
-            <button id="printPlanBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none">匯出 A4 PDF</button>
+            <button id="printPlanBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none">下載 A4 PDF</button>
             <button id="goStep3Btn" type="button" class="btn btn-primary font-semibold w-full sm:w-auto justify-center">下一步：作業與報告 →</button>
           </div>
         </div>
@@ -975,7 +975,7 @@
             <button data-bk="parent" type="button">家長報告</button>
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <button id="exportBookletBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none">匯出 PDF</button>
+            <button id="exportBookletBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none">下載 PDF</button>
             <button id="copyParentMsgBtn" type="button" class="hidden btn btn-primary flex-1 sm:flex-none">複製 WhatsApp 訊息</button>
           </div>
         </div>
@@ -1287,9 +1287,9 @@
       return `<div class="eq-scroll"><table class="eq"><tbody>${rows.map(([lhs, op, rhs, tag]) => `<tr><td class="lhs">${fmtMath(lhs, l)}</td><td class="op">${fmtMath(op || "", l)}</td><td class="rhs">${fmtMath(rhs, l)}</td><td class="tag">${tag ? `[${tag}]` : ""}</td></tr>`).join("")}</tbody></table></div>`;
     }
 
-    function showToast(msg) {
+    function showToast(msg, ms = 2800) {
       const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
-      clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 2800);
+      clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), ms);
     }
     function hkDate() {
       try {
@@ -1908,11 +1908,11 @@ Rules:
       const d = state.delivery, ok = d && d.approved && !state.deliveryDirty;
       $("taBadge").textContent = ok ? "已發布" : "待審核";
       $("taBadge").className = `px-2 py-0.5 rounded text-[12px] font-semibold ${ok ? "bg-[#e6f1ec] text-[#0a3c2f] border border-[#b9d6ca]" : "bg-[#fff7ed] text-[#7c2d12] border border-[#fed7aa]"}`;
-      $("taHint").textContent = ok ? `已於 ${d.approvedAt} 審核，可匯出及發送給家長。` : state.deliveryDirty ? "請先按「更新交付物」，再審核。" : "審核後才可匯出 PDF 及複製家長訊息。換題後需重新審核。";
+      $("taHint").textContent = ok ? `已於 ${d.approvedAt} 審核，可下載及發送給家長。` : state.deliveryDirty ? "請先按「更新交付物」，再審核。" : "審核後才可下載 PDF 及複製家長訊息。換題後需重新審核。";
       $("taApproveBtn").disabled = !d || ok || state.deliveryDirty;
       $("taApproveBtn").textContent = ok ? "已發布" : "審核無誤，發布";
       $("exportBookletBtn").disabled = !ok; $("copyParentMsgBtn").disabled = !ok;
-      $("exportBookletBtn").title = ok ? "" : "助教審核後可匯出"; $("copyParentMsgBtn").title = ok ? "" : "助教審核後可複製";
+      $("exportBookletBtn").title = ok ? "" : "助教審核後可下載"; $("copyParentMsgBtn").title = ok ? "" : "助教審核後可複製";
     }
 
     function renderBooklet() {
@@ -2058,21 +2058,582 @@ Rules:
       return lang === "en" ? en : lang === "zh" ? zh : `${zh}\n\n${en}`;
     }
 
-    // ==================== EXPORT ====================
-    function exportA4(containerId, docTag, suffix) {
-      const plan = activePlan(), prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
-      const pageCss = `@page{size:A4 portrait;margin:15mm 16mm 17mm 16mm;@bottom-left{content:"${prefix}-${docTag}-" counter(page);font-family:"Times New Roman",serif;font-size:8.5pt;font-weight:700;color:#000}@bottom-center{content:counter(page);font-family:"Times New Roman",serif;font-size:10pt;color:#000}@bottom-right{content:"AstraSight Academy";font-family:"Times New Roman",serif;font-size:8.5pt;font-weight:700;color:#222}}${docTag === "N" || docTag === "HW" ? `@page :first{@bottom-left{content:none}@bottom-center{content:none}@bottom-right{content:none}}` : ""}`;
-      if (window.self === window.top) {
-        let s = document.getElementById("asa-dyn-page"); if (!s) { s = document.createElement("style"); s.id = "asa-dyn-page"; document.head.appendChild(s); }
-        s.textContent = pageCss; window.print(); return;
+    // ==================== EXPORT (Direct Client-Side PDF) ====================
+    const PDF_CDN_SOURCES = {
+      html2canvas: [
+        "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+        "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+        "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"
+      ],
+      jspdf: [
+        "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+        "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+        "https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"
+      ]
+    };
+    let _pdfLibsPromise = null;
+    let _pdfExportBusy = false;
+
+    function _isIOSDevice() {
+      return /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
+    function _loadScriptWithTimeout(url, timeoutMs = 10000) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = url;
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          s.remove();
+          reject(new Error(`載入超時：${url}`));
+        }, timeoutMs);
+        s.onload = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve();
+        };
+        s.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          s.remove();
+          reject(new Error(`載入失敗：${url}`));
+        };
+        document.head.appendChild(s);
+      });
+    }
+
+    async function _ensureLib(checkFn, urls, libName) {
+      if (checkFn()) return;
+      let lastErr = null;
+      for (const url of urls) {
+        try {
+          await _loadScriptWithTimeout(url, 10000);
+          if (checkFn()) return;
+          lastErr = new Error(`${libName} 載入後未正確初始化`);
+        } catch (err) {
+          lastErr = err;
+        }
       }
-      const title = `${titleOf(plan.topicCodes.map(topicByCode)).zh}_${suffix}.html`;
-      const css = document.querySelector("style").textContent;
-      const doc = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>${title}</title><style>${pageCss}${css}html,body{background:#fff;margin:0}.a4-paper{box-shadow:none;border:none;max-width:100%;margin:0 auto}.no-print{display:none!important}</style></head><body>${$(containerId).innerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script></body></html>`;
-      const url = URL.createObjectURL(new Blob([doc], { type: "text/html;charset=utf-8" }));
-      const a = document.createElement("a"); a.href = url; a.download = title; document.body.appendChild(a); a.click();
-      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 600);
-      showToast(`預覽窗口不能直接列印，已下載「${title}」，用 Chrome / Edge 打開即可另存 PDF。`);
+      throw lastErr || new Error(`${libName} 載入失敗`);
+    }
+
+    function _ensurePdfLibs() {
+      if (typeof window.html2canvas === "function" && window.jspdf && typeof window.jspdf.jsPDF === "function") {
+        return Promise.resolve();
+      }
+      if (!_pdfLibsPromise) {
+        _pdfLibsPromise = Promise.all([
+          _ensureLib(() => typeof window.html2canvas === "function", PDF_CDN_SOURCES.html2canvas, "html2canvas"),
+          _ensureLib(() => !!(window.jspdf && typeof window.jspdf.jsPDF === "function"), PDF_CDN_SOURCES.jspdf, "jsPDF")
+        ]).catch(err => {
+          _pdfLibsPromise = null;
+          throw err;
+        });
+      }
+      return _pdfLibsPromise;
+    }
+
+    function _sanitizeFilenamePart(raw, maxLen = 40) {
+      const cleaned = String(raw || "")
+        .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "-")
+        .replace(/\s+/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/-+/g, "-")
+        .replace(/^[._\s-]+|[._\s-]+$/g, "");
+      return cleaned.slice(0, maxLen) || "doc";
+    }
+
+    function _buildPdfFilename(plan, docTag, suffix) {
+      const st = plan.student || {};
+      const studentPart = docTag === "RPT" ? (st.masked_name || "Student") : (st.name || st.masked_name || "Student");
+      const docPart = docTag === "N"
+        ? `${suffix}_${state.edition === "teacher" ? "教師詳解版" : "學生版"}`
+        : suffix;
+      const topicPart = titleOf(plan.topicCodes.map(topicByCode)).zh;
+      const datePart = hkDate();
+      return [
+        "ASA",
+        _sanitizeFilenamePart(studentPart, 32),
+        _sanitizeFilenamePart(docPart, 32),
+        _sanitizeFilenamePart(topicPart, 36),
+        datePart
+      ].join("_") + ".pdf";
+    }
+
+    function _createPdfRenderIframe() {
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute("aria-hidden", "true");
+      iframe.setAttribute("tabindex", "-1");
+      iframe.style.cssText = "position:fixed;left:-10000px;top:0;width:1280px;height:1400px;border:0;opacity:0;pointer-events:none;z-index:-1;background:#fff;";
+      document.body.appendChild(iframe);
+      return iframe;
+    }
+
+    function _populatePdfIframe(iframe, papers) {
+      const idoc = iframe.contentDocument;
+      const fontLinks = [...document.querySelectorAll('link[rel="stylesheet"], link[rel="preconnect"]')]
+        .map(el => el.outerHTML).join("\n");
+      const mainStyle = [...document.querySelectorAll("head style")]
+        .map(el => el.textContent || "").join("\n");
+      const resetAndOverrideCss = `
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+          margin: 0 !important; padding: 0 !important; background: #fff !important;
+          width: 1280px !important; height: auto !important; overflow: visible !important;
+          font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", "Noto Sans TC", "PingFang TC", sans-serif;
+          font-size: 14px; color: #14201b; -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+        ul, ol { padding: 0; list-style: none; }
+        table { border-collapse: collapse; }
+        .pdf-render-host { width: 794px; background: #fff; margin: 0; padding: 0; }
+        .no-print, .sheet-tools, .asa-footer, .src-editor, .editor-hint { display: none !important; }
+        .draft-mark::after { display: none !important; content: none !important; }
+        .eq-scroll, .tbl-wrap { overflow: visible !important; scrollbar-width: none !important; }
+        .a4-paper {
+          display: block !important; width: 794px !important; max-width: 794px !important; min-width: 794px !important;
+          border: none !important; box-shadow: none !important; margin: 0 !important;
+          background: #fff !important; color: #111 !important;
+        }
+        .a4-paper.a4-cover {
+          display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+          width: 794px !important; height: 1123px !important; min-height: 1123px !important; max-height: 1123px !important;
+          padding: 52px 56px 48px !important; overflow: hidden !important;
+        }
+        .a4-paper.a4-inner {
+          padding: 0 56px 12px !important;
+        }
+        .a4-paper.a4-inner > .sec { margin-bottom: 18px !important; }
+        .a4-paper.a4-inner > .sec:last-of-type { margin-bottom: 0 !important; }
+        .a4-paper .cover-kicker { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 3px 16px 7px !important; line-height: 1.25 !important; }
+        .a4-paper .pill { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 2px 8px 6px !important; line-height: 1.2 !important; }
+        .a4-paper .tbl th, .a4-paper .tbl td { padding: 4px 8px 7px !important; }
+        .a4-paper .mc-opts { grid-template-columns: repeat(2, 1fr) !important; padding-left: 26px !important; }
+        .a4-paper .rpt-pair-grid { grid-template-columns: 1fr 1fr !important; }
+        .a4-paper .work-lines { background: none !important; background-image: none !important; min-height: 0 !important; }
+        .a4-paper table.eq { margin: 6px 0 6px 14px !important; width: calc(100% - 14px) !important; }
+        .a4-paper .rpt-prog-tbl { min-width: 0 !important; }
+      `;
+      idoc.open();
+      idoc.write(`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">${fontLinks}<style>${mainStyle}\n${resetAndOverrideCss}</style></head><body><div class="pdf-render-host" id="pdfRenderHost"></div></body></html>`);
+      idoc.close();
+
+      const host = idoc.getElementById("pdfRenderHost");
+      const clones = papers.map(p => {
+        const c = idoc.importNode(p, true);
+        c.querySelectorAll(".no-print, .sheet-tools, .asa-footer, .src-editor, .editor-hint").forEach(el => el.remove());
+        host.appendChild(c);
+        return c;
+      });
+      return { idoc, iwin: iframe.contentWindow, clones };
+    }
+
+    async function _waitForRenderReady(idoc, iwin) {
+      try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+      try { if (idoc.fonts && idoc.fonts.ready) await idoc.fonts.ready; } catch {}
+      await new Promise(r => iwin.requestAnimationFrame(() => iwin.requestAnimationFrame(() => setTimeout(r, 60))));
+    }
+
+    function _normalizeCloneForCanvas(idoc, paperEl) {
+      // 1) Convert .work-lines gradient into crisp explicit ruled rows (html2canvas ignores/drops faint repeating-linear-gradient)
+      paperEl.querySelectorAll(".work-lines").forEach(wl => {
+        const inlineMin = parseInt(wl.style.minHeight || "0", 10);
+        const targetH = Math.min(inlineMin > 0 ? inlineMin : 104, 108);
+        const rows = Math.max(2, Math.round(targetH / 28));
+        wl.style.minHeight = "0";
+        wl.style.height = "auto";
+        wl.innerHTML = Array.from({ length: rows }, () => `<div style="height:26px;border-bottom:1px solid #d1d5db;"></div>`).join("");
+      });
+      // 2) Replace .mfrac border-bottom with explicit divider bar to avoid html2canvas numerator clipping
+      paperEl.querySelectorAll(".mfrac").forEach(mf => {
+        const num = mf.querySelector(".num");
+        const den = mf.querySelector(".den");
+        if (!num || !den) return;
+        const wrap = idoc.createElement("span");
+        wrap.style.cssText = "display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:.9em;line-height:1.15;";
+        const top = idoc.createElement("span");
+        top.style.cssText = "display:block;padding:0 3px 4px;line-height:1.1;";
+        top.innerHTML = num.innerHTML;
+        const bar = idoc.createElement("span");
+        bar.style.cssText = "display:block;width:100%;height:1px;background:#111;margin:4px 0 1px;";
+        const bot = idoc.createElement("span");
+        bot.style.cssText = "display:block;padding:0 3px 2px;line-height:1.1;";
+        bot.innerHTML = den.innerHTML;
+        wrap.appendChild(top); wrap.appendChild(bar); wrap.appendChild(bot);
+        mf.replaceWith(wrap);
+      });
+    }
+
+    async function _rasterizeInlineSvgs(idoc, paperEl) {
+      const svgs = [...paperEl.querySelectorAll("svg")];
+      for (const svg of svgs) {
+        const rect = svg.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width || Number(svg.getAttribute("width")) || 0));
+        const h = Math.max(1, Math.round(rect.height || Number(svg.getAttribute("height")) || 0));
+        if (!w || !h) continue;
+        svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        svg.setAttribute("width", String(w));
+        svg.setAttribute("height", String(h));
+        // Only rasterize diagram SVGs via native browser SVG engine to prevent html2canvas clipping/transform bugs
+        if (w < 40 && h < 40) continue;
+        try {
+          const xml = new XMLSerializer().serializeToString(svg);
+          const svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(svgBlob);
+          const imgEl = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = url;
+          });
+          const dpr = 3;
+          const c = idoc.createElement("canvas");
+          c.width = w * dpr;
+          c.height = h * dpr;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          const out = idoc.createElement("img");
+          out.src = c.toDataURL("image/png");
+          out.alt = svg.getAttribute("aria-label") || "";
+          out.style.cssText = svg.getAttribute("style") || "";
+          out.style.width = w + "px";
+          out.style.height = h + "px";
+          svg.replaceWith(out);
+        } catch {
+          // Keep original SVG if serialization fails
+        }
+      }
+    }
+
+    function _collectBreakHints(paperEl, maxSliceCssPx) {
+      const baseTop = paperEl.getBoundingClientRect().top;
+      const avoid = [];
+      const headings = [];
+      const avoidSel = ".ex-box, .hw-q, .fbox, .inst-box, .tbl-wrap, .tbl, .tbl tr, table.eq tr, svg, img, li, .rpt-pair-grid, .ans-line, .cover-student-tbl";
+      paperEl.querySelectorAll(avoidSel).forEach(el => {
+        const r = el.getBoundingClientRect();
+        const top = r.top - baseTop;
+        const bottom = r.bottom - baseTop;
+        const h = bottom - top;
+        if (h > 4 && h <= maxSliceCssPx * 0.9) avoid.push({ top, bottom, h });
+      });
+      paperEl.querySelectorAll(".sec-banner").forEach(el => {
+        const r = el.getBoundingClientRect();
+        headings.push({ top: r.top - baseTop, bottom: r.bottom - baseTop });
+      });
+      return { avoid, headings };
+    }
+
+    function _isRowNearlyBlank(data, rowOffset, width, step, threshold) {
+      let nonWhite = 0;
+      let sampled = 0;
+      for (let x = 0; x < width; x += step) {
+        const i = rowOffset + x * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        sampled++;
+        if (a > 16 && (r < threshold || g < threshold || b < threshold)) {
+          nonWhite++;
+          if (nonWhite > 1) return false;
+        }
+      }
+      return nonWhite === 0 || nonWhite / Math.max(1, sampled) < 0.002;
+    }
+
+    function _findBlankCutRow(ctx, canvasWidth, targetY, minY, maxY) {
+      const startY = Math.max(minY, 0);
+      const endY = Math.min(maxY, targetY);
+      const h = Math.max(0, Math.floor(endY - startY));
+      if (h < 4) return Math.floor(targetY);
+
+      let img;
+      try { img = ctx.getImageData(0, Math.floor(startY), canvasWidth, h); }
+      catch { return Math.floor(targetY); }
+      const data = img.data;
+      const step = Math.max(1, Math.floor(canvasWidth / 400));
+
+      // Prefer the widest contiguous blank band closest to targetY (scanning upward).
+      let bestStart = -1, bestLen = 0;
+      let curEnd = -1, curLen = 0;
+      for (let ry = h - 1; ry >= 0; ry--) {
+        const blank = _isRowNearlyBlank(data, ry * canvasWidth * 4, canvasWidth, step, 244);
+        if (blank) {
+          if (curLen === 0) curEnd = ry;
+          curLen++;
+          if (curLen >= 6) {
+            bestStart = curEnd - curLen + 1;
+            bestLen = curLen;
+            break;
+          }
+          if (curLen > bestLen) {
+            bestStart = curEnd - curLen + 1;
+            bestLen = curLen;
+          }
+        } else {
+          curLen = 0;
+        }
+      }
+      if (bestStart >= 0 && bestLen >= 2) {
+        return Math.floor(startY + bestStart + bestLen / 2);
+      }
+      return Math.floor(targetY);
+    }
+
+    function _isCanvasRegionBlank(ctx, y, h, width) {
+      if (h <= 0) return true;
+      let img;
+      try { img = ctx.getImageData(0, y, width, h); }
+      catch { return false; }
+      const data = img.data;
+      const stepX = Math.max(1, Math.floor(width / 160));
+      const stepY = Math.max(1, Math.floor(h / 40));
+      for (let ry = 0; ry < h; ry += stepY) {
+        const rowOff = ry * width * 4;
+        for (let x = 0; x < width; x += stepX) {
+          const i = rowOff + x * 4;
+          if (data[i + 3] > 16 && (data[i] < 246 || data[i + 1] < 246 || data[i + 2] < 246)) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function _computeSlices(canvas, hints, cssToCanvas, maxSliceCssPx) {
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const totalH = canvas.height;
+      const maxSlicePx = Math.floor(maxSliceCssPx * cssToCanvas);
+      const minAdvancePx = Math.floor(maxSlicePx * 0.25);
+      const searchUpPx = Math.floor(140 * cssToCanvas);
+      const orphanGuardPx = Math.floor(110 * cssToCanvas);
+      const slices = [];
+      let y = 0;
+
+      while (y < totalH - Math.ceil(6 * cssToCanvas)) {
+        let endY = Math.min(totalH, y + maxSlicePx);
+        if (endY < totalH) {
+          let chosenCssY = null;
+          const idealCssY = endY / cssToCanvas;
+          const minCssY = (y + minAdvancePx) / cssToCanvas;
+
+          // 1) Avoid slicing inside indivisible blocks (ex-box, hw-q, fbox, tr, svg, etc.)
+          let bestBlockTop = null;
+          for (const b of hints.avoid) {
+            if (b.top > minCssY && b.top < idealCssY && b.bottom > idealCssY + 2) {
+              if (bestBlockTop === null || b.top < bestBlockTop) bestBlockTop = b.top;
+            }
+          }
+          if (bestBlockTop !== null) {
+            chosenCssY = Math.max(minCssY, bestBlockTop - 4);
+          }
+
+          // 2) Keep section banners with the content immediately following them
+          const cutCssRef = chosenCssY !== null ? chosenCssY : idealCssY;
+          for (const hd of hints.headings) {
+            if (hd.top > minCssY && hd.top < cutCssRef && (cutCssRef - hd.top) * cssToCanvas < orphanGuardPx) {
+              chosenCssY = Math.max(minCssY, hd.top - 4);
+              break;
+            }
+          }
+
+          if (chosenCssY !== null) {
+            const snapped = Math.floor(chosenCssY * cssToCanvas);
+            endY = _findBlankCutRow(ctx, canvas.width, snapped, Math.max(y + minAdvancePx, snapped - Math.floor(24 * cssToCanvas)), Math.min(totalH, snapped + Math.floor(12 * cssToCanvas)));
+          } else {
+            // 3) Blank-row scan upward from ideal page break
+            endY = _findBlankCutRow(ctx, canvas.width, endY, Math.max(y + minAdvancePx, endY - searchUpPx), endY);
+          }
+
+          if (endY <= y + 16) endY = Math.min(totalH, y + maxSlicePx);
+        }
+
+        const sliceH = Math.floor(endY - y);
+        if (sliceH >= Math.ceil(6 * cssToCanvas) && !_isCanvasRegionBlank(ctx, Math.floor(y), sliceH, canvas.width)) {
+          slices.push({ y: Math.floor(y), h: sliceH });
+        }
+        y = Math.floor(endY);
+      }
+
+      if (!slices.length) slices.push({ y: 0, h: Math.min(totalH, maxSlicePx) });
+      return slices;
+    }
+
+    function _drawPdfFooter(pdf, prefix, docTag, pageNum) {
+      pdf.setDrawColor(204, 204, 204);
+      pdf.setLineWidth(0.2);
+      pdf.line(15, 285, 195, 285);
+      pdf.setTextColor(0, 0, 0);
+      pdf.setFont("times", "bold");
+      pdf.setFontSize(8.5);
+      pdf.text(`${prefix}-${docTag}-${pageNum}`, 15, 290, { align: "left" });
+      pdf.setFont("times", "normal");
+      pdf.setFontSize(10);
+      pdf.text(String(pageNum), 105, 290, { align: "center" });
+      pdf.setTextColor(34, 34, 34);
+      pdf.setFont("times", "bold");
+      pdf.setFontSize(8.5);
+      pdf.text("AstraSight Academy", 195, 290, { align: "right" });
+    }
+
+    async function _deliverPdfBlob(blob, filename, pageCount) {
+      if (_isIOSDevice() && typeof File === "function" && navigator.canShare) {
+        try {
+          const pdfFile = new File([blob], filename, { type: "application/pdf" });
+          if (navigator.canShare({ files: [pdfFile] })) {
+            await navigator.share({ files: [pdfFile], title: filename });
+            showToast(`已生成「${filename}」（共 ${pageCount} 頁）`, 3800);
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          // Fall through to Blob URL preview when transient user activation expires.
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      if (_isIOSDevice()) {
+        const opened = window.open(url, "_blank", "noopener");
+        if (!opened) {
+          const a = document.createElement("a");
+          a.href = url; a.target = "_blank"; a.rel = "noopener"; a.style.display = "none";
+          document.body.appendChild(a); a.click(); a.remove();
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        showToast(`已開啟 PDF 預覽（共 ${pageCount} 頁），請點擊分享並選「儲存到檔案」。`, 5500);
+        return;
+      }
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
+      showToast(`已下載「${filename}」（共 ${pageCount} 頁）`, 3800);
+    }
+
+    async function exportA4(containerId, docTag, suffix) {
+      if (_pdfExportBusy) return;
+      const plan = activePlan();
+      const container = $(containerId);
+      if (!plan || !container) {
+        showToast("暫無可下載的文檔內容", 3800);
+        return;
+      }
+      const papers = [...container.querySelectorAll(".a4-paper")];
+      if (!papers.length) {
+        showToast("暫無可下載的頁面內容", 3800);
+        return;
+      }
+
+      const btn = containerId === "lessonPlanStack" ? $("printPlanBtn") : $("exportBookletBtn");
+      const origText = btn ? btn.textContent : "";
+      _pdfExportBusy = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.setAttribute("aria-busy", "true");
+        btn.textContent = "生成中…";
+      }
+
+      let iframe = null;
+      try {
+        await _ensurePdfLibs();
+        const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
+        const filename = _buildPdfFilename(plan, docTag, suffix);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+
+        const A4_W_MM = 210;
+        const A4_H_MM = 297;
+        const MARGIN_TOP_MM = 14;
+        const MARGIN_BOTTOM_MM = 17;
+        const CONTENT_H_MM = A4_H_MM - MARGIN_TOP_MM - MARGIN_BOTTOM_MM; // 266mm
+        const DESKTOP_W_PX = 794;
+        const PX_PER_MM = DESKTOP_W_PX / A4_W_MM; // ~3.781 px/mm
+        const MAX_SLICE_CSS_PX = CONTENT_H_MM * PX_PER_MM; // ~1005.7 px
+        const maxArea = _isIOSDevice() ? 14_000_000 : 32_000_000;
+
+        iframe = _createPdfRenderIframe();
+        const { idoc, iwin, clones } = _populatePdfIframe(iframe, papers);
+        await _waitForRenderReady(idoc, iwin);
+
+        const sliceCanvas = document.createElement("canvas");
+        const sliceCtx = sliceCanvas.getContext("2d");
+        let pdfPage = 0;
+
+        for (const clone of clones) {
+          _normalizeCloneForCanvas(idoc, clone);
+          await _rasterizeInlineSvgs(idoc, clone);
+          const isCover = clone.classList.contains("a4-cover");
+          const rect = clone.getBoundingClientRect();
+          const elW = Math.max(DESKTOP_W_PX, Math.ceil(rect.width));
+          const elH = Math.max(100, Math.ceil(clone.scrollHeight || rect.height));
+          const scale = Math.max(1, Math.min(2, Math.sqrt(maxArea / Math.max(1, elW * elH))));
+          const hints = isCover ? { avoid: [], headings: [] } : _collectBreakHints(clone, MAX_SLICE_CSS_PX);
+
+          const canvas = await window.html2canvas(clone, {
+            scale,
+            backgroundColor: "#ffffff",
+            useCORS: true,
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: 1280,
+            windowHeight: Math.max(1200, elH + 100)
+          });
+
+          if (isCover) {
+            pdfPage++;
+            if (pdfPage > 1) pdf.addPage("a4", "portrait");
+            const imgData = canvas.toDataURL("image/jpeg", 0.92);
+            const drawH = Math.min(A4_H_MM, (canvas.height / canvas.width) * A4_W_MM);
+            pdf.addImage(imgData, "JPEG", 0, 0, A4_W_MM, drawH, undefined, "FAST");
+          } else {
+            const cssToCanvas = canvas.width / elW;
+            const slices = _computeSlices(canvas, hints, cssToCanvas, MAX_SLICE_CSS_PX);
+            for (const sl of slices) {
+              pdfPage++;
+              if (pdfPage > 1) pdf.addPage("a4", "portrait");
+              sliceCanvas.width = canvas.width;
+              sliceCanvas.height = sl.h;
+              sliceCtx.fillStyle = "#ffffff";
+              sliceCtx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+              sliceCtx.drawImage(canvas, 0, sl.y, canvas.width, sl.h, 0, 0, canvas.width, sl.h);
+              const imgData = sliceCanvas.toDataURL("image/jpeg", 0.92);
+              const sliceMm = Math.min(CONTENT_H_MM, (sl.h / canvas.width) * A4_W_MM);
+              pdf.addImage(imgData, "JPEG", 0, MARGIN_TOP_MM, A4_W_MM, sliceMm, undefined, "FAST");
+              _drawPdfFooter(pdf, prefix, docTag, pdfPage);
+            }
+          }
+          // Release intermediate backing store promptly for mobile Safari memory safety
+          canvas.width = 0; canvas.height = 0;
+        }
+        sliceCanvas.width = 0; sliceCanvas.height = 0;
+
+        const blob = pdf.output("blob");
+        await _deliverPdfBlob(blob, filename, pdfPage);
+      } catch (err) {
+        console.error("[ASA PDF export failed]", err);
+        showToast("PDF 生成失敗，請檢查網絡連線後重試。", 4500);
+      } finally {
+        if (iframe) iframe.remove();
+        _pdfExportBusy = false;
+        if (btn) {
+          btn.textContent = origText;
+          btn.removeAttribute("aria-busy");
+          if (btn === $("exportBookletBtn")) updateTa();
+          else btn.disabled = false;
+        }
+      }
     }
 
     // ==================== WIRING ====================
