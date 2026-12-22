@@ -155,10 +155,50 @@
     .chip > button.del:hover { color: var(--red); }
     .dir-box { border: 1px solid var(--line); background: #faf9f6; border-radius: 10px; padding: 8px 10px; }
     .dir-list { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 0; padding: 0; list-style: none; }
-    .dir-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid rgba(15, 82, 65, 0.25); background: #edf6f2; color: var(--brand-ink); border-radius: 8px; padding: 2px 4px 2px 10px; font-size: 12.5px; font-weight: 600; min-width: 0; }
+    .dir-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid rgba(15, 82, 65, 0.25); background: #edf6f2; color: var(--brand-ink); border-radius: 8px; padding: 6px 6px 6px 9px; font-size: 12.5px; font-weight: 600; min-width: 0; }
     .dir-item > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dir-item > button { flex: none; min-height: 36px; min-width: 44px; padding: 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); border-radius: 6px; cursor: pointer; }
     .dir-item > button:hover { color: var(--red); background: #fff; }
+    .brief-input-wrap { position: relative; min-width: 0; }
+    .brief-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brief-add-btn { min-height: 34px; padding: 0 12px; font-size: 12.5px; font-weight: 600; }
+    @media (max-width: 639px) { .brief-add-btn { min-height: 40px; } }
+    .tag-ac-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; max-height: 276px; display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); box-shadow: 0 10px 28px rgba(16, 24, 20, 0.14); }
+    @media (max-width: 767px) { .tag-ac-menu { max-height: 248px; } }
+    .tag-ac-menu.hidden { display: none; }
+    .tag-ac-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--line-soft); background: #faf9f6; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .tag-ac-close { flex: none; min-width: 28px; min-height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; color: var(--muted); cursor: pointer; }
+    .tag-ac-close:hover { background: var(--bg-hover); color: var(--ink); }
+    .tag-ac-list { list-style: none; margin: 0; padding: 4px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 2px; }
+    .tag-ac-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; border-radius: 7px; text-align: left; cursor: pointer; min-width: 0; transition: background .12s ease, color .12s ease; }
+    .tag-ac-item:hover, .tag-ac-item.is-active { background: #edf6f2; color: #0a3c2f; }
+    .tag-ac-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+    .tag-ac-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .tag-ac-tag { font-size: 12.5px; font-weight: 650; overflow-wrap: anywhere; }
+    .tag-ac-src { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tag-ac-heat { flex: none; font-size: 11px; font-weight: 600; color: var(--muted); background: #ebe8e0; border-radius: 999px; padding: 2px 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tag-ac-empty { padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .tag-ac-foot { flex: none; padding: 6px 10px; border-top: 1px solid var(--line-soft); background: #faf9f6; font-size: 11px; line-height: 1.4; color: var(--muted); }
+    .dir-item-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .dir-item-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .dir-cat-badge { flex: none; display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1.45; border: 1px solid rgba(15, 82, 65, 0.25); background: #fff; color: #0f5241; white-space: nowrap; }
+    .dir-tag-text { font-size: 12.5px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .dir-src-sub { font-size: 11px; font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dir-actions { flex: none; display: inline-flex; align-items: center; gap: 2px; }
+    .dir-fav-btn { flex: none; min-height: 34px; min-width: 32px; padding: 0 4px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; color: var(--muted); cursor: pointer; transition: background .12s ease, color .12s ease; }
+    .dir-fav-btn:hover { background: #fff; color: var(--amber); }
+    .dir-fav-btn.is-faved { color: var(--amber); }
+    .dir-revoke-btn { flex: none; min-height: 34px; min-width: 38px; padding: 0 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); border-radius: 6px; cursor: pointer; transition: background .12s ease, color .12s ease; }
+    .dir-revoke-btn:hover { color: var(--red); background: #fff; }
+    .fav-box { border: 1px solid var(--line); background: #faf9f6; border-radius: 10px; padding: 8px 10px; min-width: 0; }
+    .fav-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .fav-chip { display: inline-flex; align-items: stretch; max-width: 100%; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; overflow: hidden; min-width: 0; transition: border-color .12s ease; }
+    .fav-chip:hover { border-color: var(--brand); }
+    .fav-apply { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 8px; min-width: 0; text-align: left; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; }
+    .fav-apply:hover { background: #f8f7f3; }
+    .fav-apply-tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 165px; }
+    .fav-unstar { flex: none; min-height: 32px; min-width: 32px; border-left: 1px solid var(--line-soft); color: var(--amber); font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .fav-unstar:hover { background: #fef2f2; color: var(--red); }
     .stepper button { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #3d4a44; cursor: pointer; white-space: nowrap; transition: all .16s ease; }
     .stepper button:hover:not([aria-selected="true"]) { color: #102a22; background: #f3f1ea; }
     .stepper button .num { width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #d4cfc2; color: #151b18; flex-shrink: 0; }
@@ -1084,6 +1124,70 @@ select.field option {
   color: var(--red-text);
   background: var(--bg-surface);
 }
+.tag-ac-menu {
+  border-color: var(--line);
+  background: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(16, 24, 20, 0.14);
+}
+:root[data-theme="dark"] .tag-ac-menu {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.tag-ac-head {
+  border-bottom-color: var(--line-soft);
+  background: var(--bg-elevated);
+  color: var(--muted);
+}
+.tag-ac-close { color: var(--muted); }
+.tag-ac-close:hover { background: var(--bg-hover); color: var(--ink); }
+.tag-ac-item { color: var(--ink); }
+.tag-ac-item:hover,
+.tag-ac-item.is-active {
+  background: var(--brand-soft);
+  color: var(--brand-soft-text);
+}
+.tag-ac-src { color: var(--muted); }
+.tag-ac-heat {
+  color: var(--muted);
+  background: var(--bg-subtle);
+}
+.tag-ac-empty { color: var(--muted); }
+.tag-ac-foot {
+  border-top-color: var(--line-soft);
+  background: var(--bg-elevated);
+  color: var(--muted);
+}
+.dir-cat-badge {
+  border-color: var(--brand-soft-border);
+  background: var(--bg-surface);
+  color: var(--brand-text);
+}
+.dir-src-sub { color: var(--muted); }
+.dir-fav-btn { color: var(--muted); }
+.dir-fav-btn:hover { background: var(--bg-surface); color: var(--amber-text); }
+.dir-fav-btn.is-faved { color: var(--amber-text); }
+.dir-revoke-btn { color: var(--muted); }
+.dir-revoke-btn:hover { color: var(--red-text); background: var(--bg-surface); }
+.fav-box {
+  border-color: var(--line);
+  background: var(--bg-elevated);
+}
+.fav-chip {
+  border-color: var(--line);
+  background: var(--bg-surface);
+  color: var(--ink);
+}
+.fav-chip:hover { border-color: var(--brand-text); }
+.fav-apply { color: var(--ink); }
+.fav-apply:hover { background: var(--bg-surface-hover); }
+.fav-unstar {
+  border-left-color: var(--line-soft);
+  color: var(--amber-text);
+}
+.fav-unstar:hover {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
 
 .stepper button { color: var(--muted); }
 .stepper button:hover:not([aria-selected="true"]) {
@@ -1979,7 +2083,15 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
             <label for="tutorBriefInput" class="t-label" data-i18n="briefLabel">教學要求（可選）</label>
             <span id="briefCharCount" class="text-[12px] t-muted tabular-nums">0/300</span>
           </div>
-          <textarea id="tutorBriefInput" maxlength="300" rows="3" placeholder="例：略過基礎推導，加重 k ≠ 0 扣分陷阱與應用題驗根" data-i18n-placeholder="briefPh" class="field resize-none leading-relaxed"></textarea>
+          <div class="brief-input-wrap">
+            <textarea id="tutorBriefInput" maxlength="300" rows="3" placeholder="例：略過基礎推導，加重 k ≠ 0 扣分陷阱與應用題驗根" data-i18n-placeholder="briefPh" aria-autocomplete="list" aria-expanded="false" aria-controls="tagSuggestMenu" class="field resize-none leading-relaxed"></textarea>
+            <div id="tagSuggestMenu" class="tag-ac-menu hidden" role="listbox" aria-label="推薦教學要求標籤" data-i18n-aria="tagSuggestAria"></div>
+          </div>
+          <div class="brief-action-row">
+            <span class="text-[11px] t-muted leading-snug min-w-0 flex-1" data-i18n="tagInputHint">輸入 # 或關鍵字可選推薦標籤</span>
+            <button type="button" id="addDirectiveBtn" class="btn btn-secondary brief-add-btn shrink-0" data-i18n="addDirBtn">加入要求</button>
+          </div>
+          <p id="tagHeatNote" class="text-[11px] t-muted leading-snug" data-i18n="tagHeatDisclaimer">熱度只計這部裝置上的使用次數（演示模擬，無後端統計）</p>
           <div id="guardrailAlert" class="hidden notice notice-red"></div>
           <div class="space-y-1.5 pt-1">
             <div class="flex items-center justify-between">
@@ -1997,6 +2109,13 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
             <p id="directiveEmpty" class="text-[12px] t-muted mt-1.5" data-i18n="dirEmpty"></p>
             <p id="directivePending" class="hidden text-[12px] mt-1.5" style="color:#92400e;" aria-live="polite" data-i18n="dirPending"></p>
             <p class="text-[11.5px] t-muted mt-1.5 leading-snug" data-i18n="dirHint"></p>
+          </div>
+          <div id="favTagsBox" class="fav-box" role="region" aria-labelledby="favTagsTitle">
+            <div class="flex items-center justify-between gap-2">
+              <span id="favTagsTitle" class="text-[12px] font-semibold"></span>
+            </div>
+            <div id="favTagsList" class="fav-list"></div>
+            <p id="favTagsEmpty" class="text-[12px] t-muted mt-1.5 leading-snug" data-i18n="favEmpty"></p>
           </div>
         </div>
 
@@ -8373,6 +8492,65 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       dirHint: "每次生成會把新要求併入此清單；同一維度的新要求會覆蓋舊要求，其餘保留。單輪輸入上限 300 字，累積清單不受限。",
       dirPending: "清單已變更，請重新生成講義以反映最新要求。",
       dirItemTrap: "強化陷阱", dirItemWord: "應用坡度", dirItemSkip: "略過推導", dirItemDetail: "詳細推導", dirItemNote: "自訂要求",
+      dirItemDiffHard: "難度進階", dirItemDiffEasy: "基礎鞏固",
+      addDirBtn: "加入要求",
+      addDirEmpty: "請先輸入一條教學要求",
+      toastDirAdded: t => `已加入要求：${t}`,
+      toastDirOffApplied: t => `已移除對應要求：${t}`,
+      toastDirOffNoop: t => `目前沒有啟用中的對應要求，已維持不變（${t}）`,
+      favTitle: n => `收藏要求（${n}）`,
+      favEmpty: "尚未收藏任何要求，點選上方要求旁的星號即可收藏。",
+      favAddAria: t => `收藏要求：${t}`,
+      favRemoveAria: t => `取消收藏：${t}`,
+      favApplyAria: t => `套用收藏要求：${t}`,
+      toastFavAdded: t => `已收藏「${t}」`,
+      toastFavRemoved: t => `已取消收藏「${t}」`,
+      toastFavDup: "此要求已在收藏清單中",
+      toastFavApplied: t => `已套用收藏要求：${t}`,
+      tagSuggestAria: "推薦教學要求標籤",
+      tagSuggestHead: "推薦要求（按本機熱度排序）",
+      tagSuggestCloseAria: "關閉推薦清單",
+      tagSuggestEmpty: "沒有相符的常用標籤，可直接按「加入要求」新增。",
+      tagHeatCount: n => `${n} 次`,
+      tagHeatDisclaimer: "熱度只計這部裝置上的使用次數（演示模擬，無後端統計）",
+      tagInputHint: "輸入 # 或關鍵字可選推薦標籤",
+      tagCat_trap: "陷阱",
+      tagCat_difficulty: "難度",
+      tagCat_scaffold: "坡度",
+      tagCat_derive: "推導",
+      tagCat_apply: "應用",
+      tagCat_verify: "驗根",
+      tagCat_volume: "題量",
+      tagCat_hint: "提示",
+      tagCat_other: "其他",
+      pt_trap_tag: "#陷阱加強",
+      pt_trap_text: "強化高頻扣分陷阱與 DSE 常見錯法提醒（如 k ≠ 0、負數反轉不等號）。",
+      pt_diff_up_tag: "#難度進階",
+      pt_diff_up_text: "提高題目難度，加入進階變式與綜合思維要求。",
+      pt_scaffold_tag: "#坡度漸進",
+      pt_scaffold_text: "例題與練習按由淺入深坡度編排，每步拆解清晰。",
+      pt_derive_step_tag: "#逐步推導",
+      pt_derive_step_text: "保留完整基礎推導與逐步說明，切勿跳步。",
+      pt_word_app_tag: "#生活應用",
+      pt_word_app_text: "偏重生活情境與文字應用題，強化設元列式步驟。",
+      pt_verify_tag: "#驗根檢查",
+      pt_verify_text: "強調每題解後驗根與捨去不合題意解 (rej.) 的檢查步驟。",
+      pt_basics_tag: "#多練基礎",
+      pt_basics_text: "降低難度，多練基礎題型與基本功鞏固。",
+      pt_challenge_tag: "#挑戰題",
+      pt_challenge_text: "加入高階挑戰題與壓軸變式，訓練奪星解題能力。",
+      pt_derive_skip_tag: "#略過推導",
+      pt_derive_skip_text: "略過基礎公式推導，保留精簡速覽並直攻例題演練。",
+      pt_hint_fade_tag: "#提示漸退",
+      pt_hint_fade_text: "例題先給關鍵提示，後續練習逐步減少提示以訓練獨立作答。",
+      pt_visual_tag: "#圖形輔助",
+      pt_visual_text: "配合圖像與幾何草圖講解，幫助建立數形結合直覺。",
+      pt_timed_tag: "#限時訓練",
+      pt_timed_text: "按考場節奏安排限時訓練，標註建議作答時間。",
+      pt_retry_tag: "#錯題重做",
+      pt_retry_text: "針對常見錯題安排同型重做與自查反思位。",
+      pt_no_trap_tag: "#精簡干擾",
+      pt_no_trap_text: "減少額外陷阱干擾，先集中建立標準解題流程。",
       toastDirRevoked: l => `已撤銷「${l}」，請重新生成講義`, toastDirCleared: "已清空所有要求，下次生成將回到預設",
         presetDup: "常用要求中已存在相同內容，無需重複儲存",
         presetSaved: lbl => `已存為常用：「${lbl}」`,
@@ -8559,6 +8737,65 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       dirHint: "每次生成会把新要求并入此清单；同一维度的新要求会覆盖旧要求，其余保留。单轮输入上限 300 字，累积清单不受限。",
       dirPending: "清单已变更，请重新生成讲义以反映最新要求。",
       dirItemTrap: "强化陷阱", dirItemWord: "应用坡度", dirItemSkip: "略过推导", dirItemDetail: "详细推导", dirItemNote: "自定义要求",
+      dirItemDiffHard: "难度进阶", dirItemDiffEasy: "基础巩固",
+      addDirBtn: "加入要求",
+      addDirEmpty: "请先输入一条教学要求",
+      toastDirAdded: t => `已加入要求：${t}`,
+      toastDirOffApplied: t => `已移除对应要求：${t}`,
+      toastDirOffNoop: t => `当前没有启用中的对应要求，已维持不变（${t}）`,
+      favTitle: n => `收藏要求（${n}）`,
+      favEmpty: "尚未收藏任何要求，点击上方要求旁的星号即可收藏。",
+      favAddAria: t => `收藏要求：${t}`,
+      favRemoveAria: t => `取消收藏：${t}`,
+      favApplyAria: t => `套用收藏要求：${t}`,
+      toastFavAdded: t => `已收藏“${t}”`,
+      toastFavRemoved: t => `已取消收藏“${t}”`,
+      toastFavDup: "此要求已在收藏清单中",
+      toastFavApplied: t => `已套用收藏要求：${t}`,
+      tagSuggestAria: "推荐教学要求标签",
+      tagSuggestHead: "推荐要求（按本机热度排序）",
+      tagSuggestCloseAria: "关闭推荐清单",
+      tagSuggestEmpty: "没有相符的常用标签，可直接点击“加入要求”新增。",
+      tagHeatCount: n => `${n} 次`,
+      tagHeatDisclaimer: "热度只计这部设备上的使用次数（演示模拟，无后端统计）",
+      tagInputHint: "输入 # 或关键字可选推荐标签",
+      tagCat_trap: "陷阱",
+      tagCat_difficulty: "难度",
+      tagCat_scaffold: "坡度",
+      tagCat_derive: "推导",
+      tagCat_apply: "应用",
+      tagCat_verify: "验根",
+      tagCat_volume: "题量",
+      tagCat_hint: "提示",
+      tagCat_other: "其他",
+      pt_trap_tag: "#陷阱加强",
+      pt_trap_text: "强化高频扣分陷阱与 DSE 常见错法提醒（如 k ≠ 0、负数反转不等号）。",
+      pt_diff_up_tag: "#难度进阶",
+      pt_diff_up_text: "提高题目难度，加入进阶变式与综合思维要求。",
+      pt_scaffold_tag: "#坡度渐进",
+      pt_scaffold_text: "例题与练习按由浅入深坡度编排，每步拆解清晰。",
+      pt_derive_step_tag: "#逐步推导",
+      pt_derive_step_text: "保留完整基础推导与逐步说明，切勿跳步。",
+      pt_word_app_tag: "#生活应用",
+      pt_word_app_text: "偏重生活情境与文字应用题，强化设元列式步骤。",
+      pt_verify_tag: "#验根检查",
+      pt_verify_text: "强调每题解后验根与舍去不合题意解 (rej.) 的检查步骤。",
+      pt_basics_tag: "#多练基础",
+      pt_basics_text: "降低难度，多练基础题型与基本功巩固。",
+      pt_challenge_tag: "#挑战题",
+      pt_challenge_text: "加入高阶挑战题与压轴变式，训练夺星解题能力。",
+      pt_derive_skip_tag: "#略过推导",
+      pt_derive_skip_text: "略过基础公式推导，保留精简速览并直攻例题演练。",
+      pt_hint_fade_tag: "#提示渐退",
+      pt_hint_fade_text: "例题先给关键提示，后续练习逐步减少提示以训练独立作答。",
+      pt_visual_tag: "#图形辅助",
+      pt_visual_text: "配合图像与几何草图讲解，帮助建立数形结合直觉。",
+      pt_timed_tag: "#限时训练",
+      pt_timed_text: "按考场节奏安排限时训练，标注建议作答时间。",
+      pt_retry_tag: "#错题重做",
+      pt_retry_text: "针对常见错题安排同型重做与自查反思位。",
+      pt_no_trap_tag: "#精简干扰",
+      pt_no_trap_text: "减少额外陷阱干扰，先集中建立标准解题流程。",
       toastDirRevoked: l => `已撤销“${l}”，请重新生成讲义`, toastDirCleared: "已清空所有要求，下次生成将回到默认",
         presetDup: "常用要求中已存在相同内容，无需重复保存",
         presetSaved: lbl => `已存为常用：“${lbl}”`,
@@ -8745,6 +8982,65 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       dirHint: "Each generation merges new requirements into this list. A newer requirement overrides the older one in the same area; the rest stay. Each round is limited to 300 characters; the accumulated list is not.",
       dirPending: "The list has changed. Regenerate the notes to reflect the latest requirements.",
       dirItemTrap: "Pitfall focus", dirItemWord: "Word-problem scaffolding", dirItemSkip: "Skip derivation", dirItemDetail: "Full derivation", dirItemNote: "Custom note",
+      dirItemDiffHard: "Higher difficulty", dirItemDiffEasy: "Core basics",
+      addDirBtn: "Add Requirement",
+      addDirEmpty: "Enter a teaching requirement first",
+      toastDirAdded: t => `Added requirement: ${t}`,
+      toastDirOffApplied: t => `Removed matching requirement: ${t}`,
+      toastDirOffNoop: t => `No matching active requirement to remove (${t})`,
+      favTitle: n => `Saved Tags (${n})`,
+      favEmpty: "No saved tags yet. Click the star next to any active requirement to save it.",
+      favAddAria: t => `Save requirement: ${t}`,
+      favRemoveAria: t => `Remove from saved: ${t}`,
+      favApplyAria: t => `Apply saved requirement: ${t}`,
+      toastFavAdded: t => `Saved "${t}"`,
+      toastFavRemoved: t => `Removed "${t}" from saved`,
+      toastFavDup: "This requirement is already saved",
+      toastFavApplied: t => `Applied saved requirement: ${t}`,
+      tagSuggestAria: "Suggested requirement tags",
+      tagSuggestHead: "Suggested tags (sorted by local use)",
+      tagSuggestCloseAria: "Close suggestions",
+      tagSuggestEmpty: "No matching tags. Click \"Add Requirement\" to add your own.",
+      tagHeatCount: n => `${n}×`,
+      tagHeatDisclaimer: "Counts reflect usage on this device only (demo simulation, no server tracking).",
+      tagInputHint: "Type # or keywords for tag suggestions",
+      tagCat_trap: "Pitfalls",
+      tagCat_difficulty: "Difficulty",
+      tagCat_scaffold: "Pacing",
+      tagCat_derive: "Derivation",
+      tagCat_apply: "Application",
+      tagCat_verify: "Root Check",
+      tagCat_volume: "Practice",
+      tagCat_hint: "Guidance",
+      tagCat_other: "Other",
+      pt_trap_tag: "#PitfallFocus",
+      pt_trap_text: "Emphasise high-frequency DSE pitfalls and sign/inequality errors.",
+      pt_diff_up_tag: "#StepUpDifficulty",
+      pt_diff_up_text: "Increase difficulty with harder variations and multi-step reasoning.",
+      pt_scaffold_tag: "#GradualPace",
+      pt_scaffold_text: "Pace examples gradually from basic to complex with clear scaffolding.",
+      pt_derive_step_tag: "#StepByStep",
+      pt_derive_step_text: "Keep full step-by-step derivation and explain every transition.",
+      pt_word_app_tag: "#WordProblems",
+      pt_word_app_text: "Focus on real-life word problems and equation setup steps.",
+      pt_verify_tag: "#RootCheck",
+      pt_verify_text: "Require root verification and explicit rejection (rej.) checks.",
+      pt_basics_tag: "#CoreBasics",
+      pt_basics_text: "Lower difficulty and focus on core foundational drills.",
+      pt_challenge_tag: "#ChallengeItem",
+      pt_challenge_text: "Add high-tier challenge questions targeting top-grade mastery.",
+      pt_derive_skip_tag: "#SkipDerivation",
+      pt_derive_skip_text: "Skip basic derivation; keep a concise formula summary and jump to examples.",
+      pt_hint_fade_tag: "#FadingHints",
+      pt_hint_fade_text: "Provide guided hints early, then fade hints in later drills.",
+      pt_visual_tag: "#VisualAid",
+      pt_visual_text: "Pair explanations with diagrams and graph sketches for visual intuition.",
+      pt_timed_tag: "#TimedDrill",
+      pt_timed_text: "Structure practice as timed drills with suggested exam pacing.",
+      pt_retry_tag: "#ErrorRetry",
+      pt_retry_text: "Include retry items targeting frequent mistakes with self-check spaces.",
+      pt_no_trap_tag: "#FewerTraps",
+      pt_no_trap_text: "Remove extra pitfall distractions and focus on standard procedure first.",
       toastDirRevoked: l => `Revoked "${l}". Regenerate the notes to apply.`, toastDirCleared: "All requirements cleared. The next generation uses the default layout.",
         presetDup: "An identical preset already exists",
         presetSaved: lbl => `Saved preset: "${lbl}"`,
@@ -9606,6 +9902,64 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
 
     // ==================== STATE ====================
     const BRIEF_MAX_LEN = 300;
+    const TAG_FAV_KEY = "asa_tutor_fav_tags_v1";
+    const TAG_HEAT_KEY = "asa_tutor_tag_heat_v1";
+    const TAG_HIST_KEY = "asa_tutor_tag_hist_v1";
+    const TAG_HIST_LIMIT = 30;
+    const PRESET_TAGS = [
+      { id: "pt_trap",        cat: "trap",       initHeat: 18, dims: [{ key: "trap", val: "on" }] },
+      { id: "pt_diff_up",     cat: "difficulty", initHeat: 16, dims: [{ key: "difficulty", val: "hard" }] },
+      { id: "pt_scaffold",    cat: "scaffold",   initHeat: 15, dims: [{ key: "word", val: "on" }] },
+      { id: "pt_derive_step", cat: "derive",     initHeat: 14, dims: [{ key: "derive", val: "detail" }] },
+      { id: "pt_word_app",    cat: "apply",      initHeat: 13, dims: [{ key: "word", val: "on" }] },
+      { id: "pt_verify",      cat: "verify",     initHeat: 12, dims: [{ key: "word", val: "on" }] },
+      { id: "pt_basics",      cat: "difficulty", initHeat: 11, dims: [{ key: "difficulty", val: "easy" }] },
+      { id: "pt_challenge",   cat: "difficulty", initHeat: 10, dims: [{ key: "difficulty", val: "hard" }] },
+      { id: "pt_derive_skip", cat: "derive",     initHeat: 9,  dims: [{ key: "derive", val: "skip" }] },
+      { id: "pt_hint_fade",   cat: "hint",       initHeat: 8,  dims: [] },
+      { id: "pt_visual",      cat: "hint",       initHeat: 8,  dims: [] },
+      { id: "pt_timed",       cat: "volume",     initHeat: 7,  dims: [] },
+      { id: "pt_retry",       cat: "volume",     initHeat: 7,  dims: [] },
+      { id: "pt_no_trap",     cat: "trap",       initHeat: 6,  dims: [{ key: "trap", val: "off" }] }
+    ];
+    const PRESET_TAG_MAP = Object.fromEntries(PRESET_TAGS.map((p, idx) => [p.id, { ...p, _ord: idx }]));
+    const buildInitHeat = () => {
+      const base = {};
+      PRESET_TAGS.forEach(p => { base[p.id] = p.initHeat; });
+      return base;
+    };
+    const loadFavTags = () => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(TAG_FAV_KEY) || "[]");
+        if (!Array.isArray(arr)) return [];
+        const seen = new Set();
+        return arr.filter(x => x && typeof x.normKey === "string" && !seen.has(x.normKey) && (seen.add(x.normKey), true));
+      } catch { return []; }
+    };
+    const saveFavTags = list => { try { localStorage.setItem(TAG_FAV_KEY, JSON.stringify(list)); } catch {} };
+    const loadTagHeat = () => {
+      const base = buildInitHeat();
+      try {
+        const raw = JSON.parse(localStorage.getItem(TAG_HEAT_KEY) || "{}");
+        if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+          Object.keys(raw).forEach(k => {
+            const n = Number(raw[k]);
+            if (Number.isFinite(n) && n >= 0) base[k] = Math.floor(n);
+          });
+        }
+      } catch {}
+      return base;
+    };
+    const saveTagHeat = map => { try { localStorage.setItem(TAG_HEAT_KEY, JSON.stringify(map)); } catch {} };
+    const loadTagHistory = () => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(TAG_HIST_KEY) || "[]");
+        if (!Array.isArray(arr)) return [];
+        return arr.filter(x => x && typeof x.normKey === "string" && typeof x.src === "string").slice(0, TAG_HIST_LIMIT);
+      } catch { return []; }
+    };
+    const saveTagHistory = list => { try { localStorage.setItem(TAG_HIST_KEY, JSON.stringify(list.slice(0, TAG_HIST_LIMIT))); } catch {} };
+
     const getBuiltInPresets = () => [
       { id: "p1", label: tr("presetP1Label"), text: tr("presetP1Text"), builtIn: true },
       { id: "p2", label: tr("presetP2Label"), text: tr("presetP2Text"), builtIn: true }
@@ -9630,6 +9984,12 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       tutorNoteCustomized: false,
       presets: [],
       directives: [],
+      favTags: loadFavTags(),
+      tagHeat: loadTagHeat(),
+      tagHistory: loadTagHistory(),
+      acOpen: false,
+      acItems: [],
+      acIndex: -1,
       selectedPresetIds: [],
       lastStatusMeta: null
     };
@@ -9748,6 +10108,8 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       applyStaticI18n();
       renderPresets();
       renderDirectives();
+      renderFavTags();
+      if (state.acOpen) renderTagSuggest();
       if (prevLang !== nextLang || syncDoc) {
         renderStep1();
         if (activePlan()) {
@@ -9961,22 +10323,154 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
     }
     function setStatus(text, busy) { const el = $("genStatus"); el.classList.toggle("busy", !!busy); el.innerHTML = text ? `<span class="dot" aria-hidden="true"></span><span>${text}</span>` : ""; }
 
-    // ---- Cumulative tutor directives (fix2c): each instruction is parsed into dimensions;
-    // a newer value in the same dimension overrides the older one, other dimensions are kept.
+    // ---- Cumulative tutor directives + classification + favourites + hashtag recommendations ----
     const CL = "[^，。；;,.\\n]";
     const NEG = "(?:不要|不需要|不需|不用|無需|无需|去掉|去除|取消|移除|減少|减少|別|别|remove|drop|without|no more)";
     const DIR_RULES = {
       trap: {
         off: new RegExp(`${NEG}${CL}{0,6}(?:陷阱|扣分|易錯|易错|錯法|错法|trap|pitfall)`, "i"),
-        on: /trap|pitfall|陷阱|錯法|错法|扣分|k ?≠ ?0|常見錯誤|常见错误|易錯|易错|sign error/i
+        on: /trap|pitfall|陷阱|伏位|粗心|錯法|错法|扣分|k ?≠ ?0|常見錯誤|常见错误|易錯|易错|sign error|careless/i
       },
       word: {
         off: new RegExp(`${NEG}${CL}{0,6}(?:應用|应用|文字題|文字题|坡度|驗根|验根|word|scaffold)`, "i"),
-        on: /應用|应用|文字|生活|坡度|驗根|验根|word|pace|slow|scaffold|reject/i
+        on: /應用|应用|文字|生活|情境|實際|实际|坡度|梯度|循序|漸進|渐进|由淺入深|由浅入深|驗根|验根|捨去|舍去|檢驗|检验|驗算|验算|word|pace|slow|scaffold|gradual|stepwise|reject|rej\.?|check root|extraneous/i
       }
     };
-    const DERIVE_DETAIL = new RegExp(`(?:詳細|详细|詳盡|详尽|完整|細講|细讲|保留|逐步|多講|多讲|full|detailed|thorough|complete|step[- ]by[- ]step)${CL}{0,6}(?:推導|推导|derivation)|(?:推導|推导)${CL}{0,4}(?:詳細|详细|完整|詳盡|详尽)|(?:不要|別|别|不可|勿|不能|不用)${CL}{0,3}(?:跳過|跳过|略過|略过|略去|省略)`, "i");
-    const DERIVE_SKIP = /跳過|跳过|略過|略过|略去|省略|直攻|推導|推导|skip|omit|condens|derivation/i;
+    const DERIVE_DETAIL = new RegExp(`(?:詳細|详细|詳盡|详尽|完整|細講|细讲|保留|逐步|多講|多讲|full|detailed|thorough|complete|step[- ]by[- ]step)${CL}{0,8}(?:推導|推导|步驟|步骤|derivation|steps?)|(?:推導|推导|步驟|步骤)${CL}{0,4}(?:詳細|详细|完整|詳盡|详尽|逐步)|(?:不要|別|别|不可|勿|不能|不用)${CL}{0,3}(?:跳過|跳过|略過|略过|略去|省略)`, "i");
+    const DERIVE_SKIP = /跳過|跳过|略過|略过|略去|省略|精簡|精简|直攻|skip|omit|condens/i;
+    const DERIVE_ANY = /推導|推导|derivation/i;
+    const DIFF_CLAUSE_SPLIT = /[，。；;,.!！?？\n]+|(?:但是|不過|不过|然而|但|而是|反而|而且|並且|并且|同時|同时|以及|\bbut\b|\bhowever\b|\binstead\b)/i;
+    const DIFF_NEG_RE = /(?:不要|不需要|不需|不用|無需|无需|不可|不能|不應|不应|不必|勿|莫|別|别|避免|取消|去掉|去除|移除|唔好|唔要|唔使|不(?=[再太夠够很更過过算會会提調调加升增降減减低高難难])|沒|没|未|do\s*n[o']t|cannot|can't|avoid|stop|skip|never|without|no\s+more|not\b|no\b)/i;
+    const DIFF_N = "(?:難度|难度)";
+    const DIFF_UP_CORE = "(?:提高|提升|調高|调高|拉高|加高|上調|上调|加大|增加|升高|升一?點|升一?点|變高|变高|上升|高啲|高一點|高一点|更高|更難|更难|難啲|难啲|難一點|难一点)";
+    const DIFF_DN_CORE = "(?:降低|調低|调低|減低|减低|減少|减少|下調|下调|放低|壓低|压低|下降|降下來|降下来|降一?點|降一?点|降些|降啲|變低|变低|變容易|变容易|低啲|低一點|低一点|更低|容易啲|容易一點|容易一点|簡單啲|简单啲|簡單一點|简单一点|淺啲|浅啲|淺一點|浅一点)";
+    const DIFF_HARD = new RegExp(
+      `${DIFF_N}${CL}{0,4}(?:${DIFF_UP_CORE}|高(?![度級级層层頻频])|[難难](?![度易]))` +
+      `|${DIFF_UP_CORE}${CL}{0,4}${DIFF_N}` +
+      `|高啲|進階|进阶|挑戰|挑战|拔高|加深|壓軸|压轴|奪星|夺星` +
+      `|\\bdifficulty\\b(?:\\s+\\S+){0,3}\\s+(?:higher|up|harder|increased?|raised?|raises?|increases?)\\b` +
+      `|\\b(?:raise|increase|bump(?:\\s+up)?|step\\s+up|higher)\\b(?:\\s+\\S+){0,3}\\s+\\bdifficulty\\b` +
+      `|harder|challenge|advanced|higher difficulty|more difficult|step up`,
+      "i"
+    );
+    const DIFF_EASY = new RegExp(
+      `${DIFF_N}${CL}{0,4}(?:${DIFF_DN_CORE}|低(?![級级層层年]))` +
+      `|${DIFF_DN_CORE}${CL}{0,4}${DIFF_N}` +
+      `|多練基礎|多练基础|基礎題|基础题|基礎鞏固|基础巩固|基本功|淺啲|浅啲|容易|簡單啲|简单啲` +
+      `|\\bdifficulty\\b(?:\\s+\\S+){0,3}\\s+(?:lower|down|easier|reduced?|decreased?|reduces?|decreases?)\\b` +
+      `|\\b(?:lower|reduce|decrease|ease|less)\\b(?:\\s+\\S+){0,3}\\s+\\bdifficulty\\b` +
+      `|basic drill|foundational|easier|lower difficulty|less difficult|core basics`,
+      "i"
+    );
+    const DIFF_HARD_G = new RegExp(DIFF_HARD.source, "gi");
+    const DIFF_EASY_G = new RegExp(DIFF_EASY.source, "gi");
+    const DIFF_CHALLENGE_RE = /挑戰|挑战|壓軸|压轴|challenge/i;
+    function parseDifficulty(text) {
+      const clauses = String(text || "").split(DIFF_CLAUSE_SPLIT);
+      let result = null;
+      for (const rawClause of clauses) {
+        const clause = rawClause.trim();
+        if (!clause) continue;
+        let best = null;
+        const scan = (reG, val) => {
+          reG.lastIndex = 0;
+          let m;
+          while ((m = reG.exec(clause)) !== null) {
+            const prefix = clause.slice(0, m.index);
+            if (!DIFF_NEG_RE.test(prefix) && !DIFF_NEG_RE.test(m[0])) {
+              if (!best || m.index > best.index || (m.index === best.index && m[0].length > best.len)) {
+                best = {
+                  index: m.index,
+                  len: m[0].length,
+                  val,
+                  challenge: val === "hard" && DIFF_CHALLENGE_RE.test(m[0])
+                };
+              }
+            }
+            if (m[0].length === 0) reG.lastIndex++;
+          }
+        };
+        scan(DIFF_HARD_G, "hard");
+        scan(DIFF_EASY_G, "easy");
+        if (best) result = { val: best.val, challenge: best.challenge };
+      }
+      return result;
+    }
+    const CAT_VERIFY_RE = /驗根|验根|捨去|舍去|檢驗|检验|驗算|验算|reject|rej\.?|check root|extraneous/i;
+    const CAT_SCAFFOLD_RE = /坡度|梯度|放慢|循序|漸進|渐进|由淺入深|由浅入深|scaffold|gradual|slow pace|stepwise/i;
+    const CAT_APPLY_RE = /應用|应用|情境|生活|文字題|文字题|實際|实际|word problem|real[- ]life|context/i;
+    const CAT_VOLUME_TIMED_RE = /限時|限时|計時|计时|timed/i;
+    const CAT_VOLUME_RETRY_RE = /錯題重做|错题重做|同型重做|retry|error retry/i;
+    const CAT_VOLUME_RE = /題量|题量|多出幾題|多出几题|加題|加题|more practice|extra drill/i;
+    const CAT_HINT_VISUAL_RE = /圖形|图形|畫圖|画图|圖像|图像|草圖|草图|visual|diagram|graph/i;
+    const CAT_HINT_RE = /提示|腳手架|脚手架|引導|引导|漸退|渐退|hint|fading/i;
+
+    function normSrcKey(src) {
+      return String(src || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+    function cleanOtherTag(raw) {
+      const s = String(raw || "")
+        .replace(/[，。、！？,.!?;；:：#「」『』""''（）()\[\]【】]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!s) return "#note";
+      const hasCjk = /[\u4e00-\u9fff]/.test(s);
+      const maxLen = hasCjk ? 8 : 18;
+      const compact = hasCjk ? s.replace(/\s+/g, "") : s;
+      return "#" + (compact.length > maxLen ? compact.slice(0, maxLen) + "…" : compact);
+    }
+    function classifyDirective(rawText, presetId) {
+      if (presetId && PRESET_TAG_MAP[presetId]) {
+        const p = PRESET_TAG_MAP[presetId];
+        return { cat: p.cat, presetId: p.id, tagKey: `${p.id}_tag`, tagText: null };
+      }
+      const t = String(rawText || "").trim();
+      if (DIR_RULES.trap.off.test(t)) return { cat: "trap", presetId: null, tagKey: "pt_no_trap_tag", tagText: null };
+      if (DIR_RULES.trap.on.test(t)) return { cat: "trap", presetId: null, tagKey: "pt_trap_tag", tagText: null };
+      if (CAT_VERIFY_RE.test(t)) return { cat: "verify", presetId: null, tagKey: "pt_verify_tag", tagText: null };
+      if (DERIVE_DETAIL.test(t)) return { cat: "derive", presetId: null, tagKey: "pt_derive_step_tag", tagText: null };
+      if (DERIVE_SKIP.test(t) || DERIVE_ANY.test(t)) return { cat: "derive", presetId: null, tagKey: "pt_derive_skip_tag", tagText: null };
+      if (CAT_SCAFFOLD_RE.test(t)) return { cat: "scaffold", presetId: null, tagKey: "pt_scaffold_tag", tagText: null };
+      if (CAT_APPLY_RE.test(t)) return { cat: "apply", presetId: null, tagKey: "pt_word_app_tag", tagText: null };
+      const diff = parseDifficulty(t);
+      if (diff?.val === "hard") return { cat: "difficulty", presetId: null, tagKey: diff.challenge ? "pt_challenge_tag" : "pt_diff_up_tag", tagText: null };
+      if (diff?.val === "easy") return { cat: "difficulty", presetId: null, tagKey: "pt_basics_tag", tagText: null };
+      if (CAT_VOLUME_TIMED_RE.test(t)) return { cat: "volume", presetId: null, tagKey: "pt_timed_tag", tagText: null };
+      if (CAT_VOLUME_RETRY_RE.test(t)) return { cat: "volume", presetId: null, tagKey: "pt_retry_tag", tagText: null };
+      if (CAT_VOLUME_RE.test(t)) return { cat: "volume", presetId: null, tagKey: "pt_timed_tag", tagText: null };
+      if (CAT_HINT_VISUAL_RE.test(t)) return { cat: "hint", presetId: null, tagKey: "pt_visual_tag", tagText: null };
+      if (CAT_HINT_RE.test(t)) return { cat: "hint", presetId: null, tagKey: "pt_hint_fade_tag", tagText: null };
+      return { cat: "other", presetId: null, tagKey: null, tagText: cleanOtherTag(t) };
+    }
+    function resolveTagLabel(item, langOverride) {
+      if (!item) return "";
+      const dict = langOverride ? (I18N[langOverride] || I18N["zh-Hant"]) : null;
+      const pick = k => dict ? (dict[k] ?? "") : tr(k);
+      if (item.presetId && PRESET_TAG_MAP[item.presetId]) return pick(`${item.presetId}_tag`);
+      if (item.tagKey) return pick(item.tagKey);
+      return item.tagText || item.tag || cleanOtherTag(item.src);
+    }
+    function resolveItemSrc(item) {
+      if (!item) return "";
+      if (item.presetId && PRESET_TAG_MAP[item.presetId]) return tr(`${item.presetId}_text`);
+      return item.src || "";
+    }
+    function getDirectiveNormKey(item) {
+      if (!item) return "";
+      if (item.normKey) return item.normKey;
+      if (item.presetId && PRESET_TAG_MAP[item.presetId]) return item.presetId;
+      return `custom::${item.cat || "other"}::${normSrcKey(item.src)}`;
+    }
+    function dimMetaFor(d, cls) {
+      if (d.key === "trap") return { cat: "trap", tagKey: d.val === "off" ? "pt_no_trap_tag" : "pt_trap_tag" };
+      if (d.key === "derive") return { cat: "derive", tagKey: d.val === "detail" ? "pt_derive_step_tag" : "pt_derive_skip_tag" };
+      if (d.key === "difficulty") return { cat: "difficulty", tagKey: d.val === "easy" ? "pt_basics_tag" : "pt_diff_up_tag" };
+      if (d.key === "word") {
+        if (cls.cat === "verify" || cls.cat === "scaffold" || cls.cat === "apply") return { cat: cls.cat, tagKey: cls.tagKey };
+        return { cat: "apply", tagKey: "pt_word_app_tag" };
+      }
+      return { cat: cls.cat || "other", tagKey: cls.tagKey || null };
+    }
     function parseDirectiveDims(text) {
       const t = String(text || ""), out = [];
       ["trap", "word"].forEach(k => {
@@ -9985,50 +10479,393 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         else if (r.on.test(t)) out.push({ key: k, val: "on" });
       });
       if (DERIVE_DETAIL.test(t)) out.push({ key: "derive", val: "detail" });
-      else if (DERIVE_SKIP.test(t)) out.push({ key: "derive", val: "skip" });
+      else if (DERIVE_SKIP.test(t) || DERIVE_ANY.test(t)) out.push({ key: "derive", val: "skip" });
+      const diff = parseDifficulty(t);
+      if (diff) out.push({ key: "difficulty", val: diff.val });
       return out;
     }
     let _dirSeq = 0;
-    function mergeDirectives(list, text) {
+    function mergeDirectives(list, text, meta) {
       const src = String(text || "").trim();
       let next = (list || []).slice();
       if (!src) return next;
-      const dims = parseDirectiveDims(src);
+      const preset = meta?.presetId && PRESET_TAG_MAP[meta.presetId] ? PRESET_TAG_MAP[meta.presetId] : null;
+      const cls = classifyDirective(src, preset ? preset.id : null);
+      const dims = preset ? preset.dims : parseDirectiveDims(src);
+      const normKey = preset ? preset.id : `custom::${cls.cat}::${normSrcKey(src)}`;
       if (!dims.length) {
-        if (!next.some(i => i.key === "note" && i.src === src)) next.push({ id: `note-${++_dirSeq}`, key: "note", val: "on", src });
+        if (!next.some(i => i.key === "note" && ((preset && i.presetId === preset.id) || normSrcKey(i.src) === normSrcKey(src)))) {
+          next.push({
+            id: `note-${++_dirSeq}`,
+            key: "note",
+            val: "on",
+            src,
+            cat: cls.cat,
+            presetId: preset ? preset.id : null,
+            tagKey: cls.tagKey,
+            tagText: cls.tagText,
+            normKey
+          });
+        }
         return next;
       }
+      const multi = dims.length > 1;
       dims.forEach(d => {
         next = next.filter(i => i.key !== d.key);
-        if (d.val !== "off") next.push({ id: d.key, key: d.key, val: d.val, src });
+        if (d.val !== "off") {
+          const dm = multi ? dimMetaFor(d, cls) : { cat: cls.cat, tagKey: cls.tagKey };
+          next.push({
+            id: d.key,
+            key: d.key,
+            val: d.val,
+            src,
+            cat: dm.cat,
+            presetId: !multi && preset ? preset.id : null,
+            tagKey: dm.tagKey,
+            tagText: cls.tagText,
+            normKey: !multi ? normKey : `custom::${dm.cat}::${normSrcKey(src)}`
+          });
+        }
       });
       return next;
     }
     function prefsFromDirectives(list) {
       const get = k => (list || []).find(i => i.key === k);
-      const dv = get("derive");
-      return { trap: Boolean(get("trap")), word: Boolean(get("word")), skip: dv?.val === "skip", detail: dv?.val === "detail" };
+      const dv = get("derive"), df = get("difficulty");
+      return {
+        trap: Boolean(get("trap")),
+        word: Boolean(get("word")),
+        skip: dv?.val === "skip",
+        detail: dv?.val === "detail",
+        difficulty: df?.val === "hard" ? "hard" : (df?.val === "easy" ? "easy" : "")
+      };
     }
     const directivesBrief = list => [...new Set((list || []).map(i => i.src))].join(" ");
-    const directiveSig = list => (list || []).map(i => `${i.key}:${i.val}:${i.key === "note" ? i.src : ""}`).sort().join("|");
+    const directiveSig = list => (list || []).map(i => `${i.key}:${i.val}:${i.key === "note" ? i.src : (i.presetId || i.tagKey || "")}`).sort().join("|");
     function dirLabel(i) {
+      if (i.presetId || i.tagKey || i.tagText) return resolveTagLabel(i);
       if (i.key === "trap") return tr("dirItemTrap");
       if (i.key === "word") return tr("dirItemWord");
       if (i.key === "derive") return i.val === "detail" ? tr("dirItemDetail") : tr("dirItemSkip");
+      if (i.key === "difficulty") return i.val === "easy" ? tr("dirItemDiffEasy") : tr("dirItemDiffHard");
       return i.src.length > 24 ? i.src.slice(0, 24) + "…" : i.src;
+    }
+    function bumpTagHeat(heatKey) {
+      if (!heatKey) return;
+      state.tagHeat[heatKey] = (Number(state.tagHeat[heatKey]) || 0) + 1;
+      saveTagHeat(state.tagHeat);
+    }
+    function recordTagHistory(entry) {
+      if (!entry || entry.presetId) return;
+      const nk = entry.normKey;
+      const rest = state.tagHistory.filter(x => x.normKey !== nk);
+      state.tagHistory = [{
+        normKey: nk,
+        cat: entry.cat || "other",
+        tagKey: entry.tagKey || null,
+        tagText: entry.tagText || null,
+        src: entry.src,
+        lastUsed: Date.now()
+      }, ...rest].slice(0, TAG_HIST_LIMIT);
+      saveTagHistory(state.tagHistory);
+    }
+    function toggleFavFromDirective(it) {
+      const normKey = getDirectiveNormKey(it);
+      const tagLbl = resolveTagLabel(it);
+      const idx = state.favTags.findIndex(f => f.normKey === normKey);
+      if (idx >= 0) {
+        state.favTags.splice(idx, 1);
+        saveFavTags(state.favTags);
+        renderDirectives();
+        renderFavTags();
+        showToast(tr("toastFavRemoved", tagLbl));
+        return;
+      }
+      state.favTags.unshift({
+        id: "fav_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        presetId: it.presetId || null,
+        cat: it.cat || "other",
+        tagKey: it.tagKey || null,
+        tagText: it.tagText || (it.tagKey ? null : tagLbl),
+        tag: tagLbl,
+        src: it.src || resolveItemSrc(it),
+        normKey,
+        createdAt: Date.now()
+      });
+      saveFavTags(state.favTags);
+      renderDirectives();
+      renderFavTags();
+      showToast(tr("toastFavAdded", tagLbl));
+    }
+    function applyTagEntry(entry, { toastKey = "toastDirAdded", closeMenu = true, clearInput = true } = {}) {
+      const preset = entry?.presetId && PRESET_TAG_MAP[entry.presetId] ? PRESET_TAG_MAP[entry.presetId] : null;
+      const src = preset ? tr(`${preset.id}_text`) : String(entry?.src || "").trim();
+      if (!src) return false;
+      const cls = classifyDirective(src, preset ? preset.id : null);
+      const dims = preset ? preset.dims : parseDirectiveDims(src);
+      const isPureOff = dims.length > 0 && dims.every(d => d.val === "off");
+      const prevCount = state.directives.length;
+      const prevSig = directiveSig(state.directives);
+      const normKey = preset ? preset.id : (entry?.normKey || `custom::${cls.cat}::${normSrcKey(src)}`);
+      state.directives = mergeDirectives(state.directives, src, preset ? { presetId: preset.id } : null);
+      const changed = state.directives.length !== prevCount || directiveSig(state.directives) !== prevSig;
+      bumpTagHeat(normKey);
+      if (!preset) {
+        recordTagHistory({ normKey, cat: cls.cat, tagKey: cls.tagKey, tagText: cls.tagText, src });
+      }
+      if (clearInput) {
+        const ta = $("tutorBriefInput");
+        if (ta) {
+          ta.value = "";
+          $("briefCharCount").textContent = `0/${BRIEF_MAX_LEN}`;
+        }
+        $("guardrailAlert").classList.add("hidden");
+        syncPresetChipsUI();
+      }
+      if (closeMenu) closeTagSuggest();
+      renderDirectives();
+      renderFavTags();
+      const displayTag = resolveTagLabel({ presetId: preset ? preset.id : null, tagKey: cls.tagKey, tagText: cls.tagText, src });
+      if (isPureOff) {
+        showToast(tr(changed ? "toastDirOffApplied" : "toastDirOffNoop", displayTag), changed ? 2800 : 3600);
+      } else {
+        showToast(tr(toastKey, displayTag));
+      }
+      return true;
+    }
+    function addDirectiveFromInput() {
+      const ta = $("tutorBriefInput");
+      const raw = (ta ? ta.value : "").trim();
+      if (!raw) {
+        showToast(tr("addDirEmpty"));
+        if (ta) ta.focus();
+        return false;
+      }
+      const g = checkGuard(raw);
+      if (!g.ok) {
+        $("guardrailAlert").textContent = g.reason;
+        $("guardrailAlert").classList.remove("hidden");
+        return false;
+      }
+      $("guardrailAlert").classList.add("hidden");
+      const matchedPreset = PRESET_TAGS.find(p =>
+        ["zh-Hant", "zh-Hans", "en"].some(lg => {
+          const d = I18N[lg];
+          return d && (d[`${p.id}_text`] === g.clean || d[`${p.id}_tag`] === g.clean);
+        })
+      );
+      if (matchedPreset) {
+        return applyTagEntry({ presetId: matchedPreset.id }, { toastKey: "toastDirAdded", closeMenu: true, clearInput: true });
+      }
+      return applyTagEntry({ src: g.clean }, { toastKey: "toastDirAdded", closeMenu: true, clearInput: true });
+    }
+    function renderFavTags() {
+      const box = $("favTagsBox"); if (!box) return;
+      const list = state.favTags;
+      $("favTagsTitle").textContent = tr("favTitle", list.length);
+      $("favTagsEmpty").classList.toggle("hidden", list.length > 0);
+      const wrap = $("favTagsList");
+      wrap.innerHTML = list.map(f => {
+        const tagLbl = resolveTagLabel(f);
+        const catLbl = tr(`tagCat_${f.cat || "other"}`);
+        const srcFull = resolveItemSrc(f);
+        return `<span class="fav-chip" data-fav-key="${esc(f.normKey)}" title="${esc(srcFull)}">
+          <button type="button" class="fav-apply" data-fav-apply="${esc(f.normKey)}" aria-label="${esc(tr("favApplyAria", tagLbl))}">
+            <span class="dir-cat-badge">${esc(catLbl)}</span>
+            <span class="fav-apply-tag">${esc(tagLbl)}</span>
+          </button>
+          <button type="button" class="fav-unstar" data-fav-del="${esc(f.normKey)}" aria-label="${esc(tr("favRemoveAria", tagLbl))}">×</button>
+        </span>`;
+      }).join("");
+      wrap.querySelectorAll("[data-fav-apply]").forEach(btn => btn.addEventListener("click", () => {
+        const item = state.favTags.find(x => x.normKey === btn.dataset.favApply);
+        if (!item) return;
+        applyTagEntry(item, { toastKey: "toastFavApplied", closeMenu: true, clearInput: false });
+      }));
+      wrap.querySelectorAll("[data-fav-del]").forEach(btn => btn.addEventListener("click", () => {
+        const nk = btn.dataset.favDel;
+        const item = state.favTags.find(x => x.normKey === nk);
+        if (!item) return;
+        const tagLbl = resolveTagLabel(item);
+        state.favTags = state.favTags.filter(x => x.normKey !== nk);
+        saveFavTags(state.favTags);
+        renderDirectives();
+        renderFavTags();
+        showToast(tr("toastFavRemoved", tagLbl));
+      }));
+    }
+    function getTagCandidates() {
+      const seen = new Set();
+      const out = [];
+      PRESET_TAGS.forEach((p, idx) => {
+        if (seen.has(p.id)) return;
+        seen.add(p.id);
+        const tag = tr(`${p.id}_tag`);
+        const src = tr(`${p.id}_text`);
+        const searchBlob = [
+          p.id,
+          p.cat,
+          ...["zh-Hant", "zh-Hans", "en"].flatMap(lg => {
+            const d = I18N[lg] || {};
+            return [d[`${p.id}_tag`] || "", d[`${p.id}_text`] || "", d[`tagCat_${p.cat}`] || ""];
+          })
+        ].join(" ").toLowerCase();
+        out.push({
+          normKey: p.id,
+          presetId: p.id,
+          cat: p.cat,
+          tagKey: `${p.id}_tag`,
+          tagText: null,
+          tag,
+          src,
+          heat: Number(state.tagHeat[p.id] ?? p.initHeat) || 0,
+          _ord: idx,
+          searchBlob
+        });
+      });
+      const addCustom = (item, offset) => {
+        const nk = item.normKey;
+        if (!nk || seen.has(nk)) return;
+        seen.add(nk);
+        const tag = resolveTagLabel(item);
+        const cat = item.cat || "other";
+        const src = item.src || "";
+        const searchBlob = [tag, src, cat, tr(`tagCat_${cat}`)].join(" ").toLowerCase();
+        out.push({
+          normKey: nk,
+          presetId: null,
+          cat,
+          tagKey: item.tagKey || null,
+          tagText: item.tagText || null,
+          tag,
+          src,
+          heat: Number(state.tagHeat[nk] ?? 0) || 0,
+          _ord: offset,
+          searchBlob
+        });
+      };
+      state.favTags.forEach((f, i) => addCustom(f, 100 + i));
+      state.tagHistory.forEach((h, i) => addCustom(h, 200 + i));
+      return out;
+    }
+    function extractSuggestQuery(raw) {
+      const s = String(raw || "");
+      const hashIdx = s.lastIndexOf("#");
+      if (hashIdx >= 0) return s.slice(hashIdx + 1).trim().toLowerCase();
+      return s.trim().toLowerCase();
+    }
+    function renderTagSuggest() {
+      const menu = $("tagSuggestMenu"), ta = $("tutorBriefInput");
+      if (!menu || !ta) return;
+      const q = extractSuggestQuery(ta.value);
+      const pool = getTagCandidates();
+      const matched = (q ? pool.filter(c => c.searchBlob.includes(q)) : pool)
+        .sort((a, b) => (b.heat - a.heat) || (a._ord - b._ord));
+      state.acItems = matched;
+      if (!matched.length) state.acIndex = -1;
+      else if (state.acIndex >= matched.length) state.acIndex = 0;
+
+      const listHtml = matched.length
+        ? `<ul class="tag-ac-list">${matched.map((item, idx) => {
+            const active = idx === state.acIndex;
+            const catLbl = tr(`tagCat_${item.cat || "other"}`);
+            return `<li role="option" id="tag-ac-opt-${idx}" data-ac-idx="${idx}" data-ac-key="${esc(item.normKey)}" data-ac-heat="${item.heat}" aria-selected="${active}" class="tag-ac-item${active ? " is-active" : ""}">
+              <div class="tag-ac-main">
+                <div class="tag-ac-top">
+                  <span class="dir-cat-badge">${esc(catLbl)}</span>
+                  <span class="tag-ac-tag">${esc(item.tag)}</span>
+                </div>
+                <span class="tag-ac-src" title="${esc(item.src)}">${esc(item.src)}</span>
+              </div>
+              <span class="tag-ac-heat">${esc(tr("tagHeatCount", item.heat))}</span>
+            </li>`;
+          }).join("")}</ul>`
+        : `<div class="tag-ac-empty">${esc(tr("tagSuggestEmpty"))}</div>`;
+
+      menu.innerHTML = `<div class="tag-ac-head"><span>${esc(tr("tagSuggestHead"))}</span><button type="button" class="tag-ac-close" id="tagSuggestCloseBtn" aria-label="${esc(tr("tagSuggestCloseAria"))}">×</button></div>${listHtml}<div class="tag-ac-foot">${esc(tr("tagHeatDisclaimer"))}</div>`;
+      menu.classList.remove("hidden");
+      ta.setAttribute("aria-expanded", "true");
+      if (state.acIndex >= 0 && matched[state.acIndex]) {
+        ta.setAttribute("aria-activedescendant", `tag-ac-opt-${state.acIndex}`);
+      } else {
+        ta.removeAttribute("aria-activedescendant");
+      }
+      const closeBtn = $("tagSuggestCloseBtn");
+      if (closeBtn) {
+        closeBtn.addEventListener("mousedown", e => e.preventDefault());
+        closeBtn.addEventListener("click", () => closeTagSuggest());
+      }
+      menu.querySelectorAll("[data-ac-idx]").forEach(el => {
+        el.addEventListener("mousedown", e => e.preventDefault());
+        el.addEventListener("click", () => {
+          const item = state.acItems[Number(el.dataset.acIdx)];
+          if (!item) return;
+          applyTagEntry(item, { toastKey: "toastDirAdded", closeMenu: true, clearInput: true });
+        });
+      });
+    }
+    function openTagSuggest() {
+      state.acOpen = true;
+      renderTagSuggest();
+    }
+    function closeTagSuggest() {
+      state.acOpen = false;
+      state.acIndex = -1;
+      const menu = $("tagSuggestMenu"), ta = $("tutorBriefInput");
+      if (menu) menu.classList.add("hidden");
+      if (ta) {
+        ta.setAttribute("aria-expanded", "false");
+        ta.removeAttribute("aria-activedescendant");
+      }
+    }
+    function syncActiveAcDOM() {
+      const menu = $("tagSuggestMenu"), ta = $("tutorBriefInput");
+      if (!menu || !ta) return;
+      menu.querySelectorAll("[data-ac-idx]").forEach(el => {
+        const active = Number(el.dataset.acIdx) === state.acIndex;
+        el.classList.toggle("is-active", active);
+        el.setAttribute("aria-selected", String(active));
+        if (active) {
+          ta.setAttribute("aria-activedescendant", el.id);
+          if (typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "nearest" });
+        }
+      });
+      if (state.acIndex < 0) ta.removeAttribute("aria-activedescendant");
     }
     function renderDirectives() {
       const box = $("directiveBox"); if (!box) return;
       const list = state.directives;
       $("directiveTitle").textContent = tr("dirTitle", list.length);
       $("directiveList").innerHTML = list.map(i => {
-        const label = dirLabel(i);
-        return `<li class="dir-item" data-dir-key="${esc(i.key)}" data-dir-val="${esc(i.val)}" title="${esc(i.src)}"><span>${esc(i.key === "note" ? label : uiZh(label))}</span><button type="button" data-dir-revoke="${esc(i.id)}" aria-label="${esc(tr("dirRevokeAria", label))}">${esc(tr("dirRevoke"))}</button></li>`;
+        const cat = i.cat || "other";
+        const catLbl = tr(`tagCat_${cat}`);
+        const tagLbl = resolveTagLabel(i);
+        const nk = getDirectiveNormKey(i);
+        const faved = state.favTags.some(f => f.normKey === nk);
+        const srcText = String(resolveItemSrc(i) || tagLbl);
+        const subText = srcText === tagLbl.replace(/^#/, "") ? srcText : `${srcText} → ${tagLbl}`;
+        return `<li class="dir-item" data-dir-key="${esc(i.key)}" data-dir-val="${esc(i.val)}" data-dir-cat="${esc(cat)}" data-dir-tag="${esc(tagLbl)}" title="${esc(srcText)}">
+          <div class="dir-item-main">
+            <div class="dir-item-top">
+              <span class="dir-cat-badge">${esc(catLbl)}</span>
+              <span class="dir-tag-text">${esc(tagLbl)}</span>
+            </div>
+            <span class="dir-src-sub" title="${esc(subText)}">${esc(subText)}</span>
+          </div>
+          <div class="dir-actions">
+            <button type="button" class="dir-fav-btn${faved ? " is-faved" : ""}" data-dir-fav="${esc(i.id)}" aria-pressed="${faved}" aria-label="${esc(faved ? tr("favRemoveAria", tagLbl) : tr("favAddAria", tagLbl))}" title="${esc(faved ? tr("favRemoveAria", tagLbl) : tr("favAddAria", tagLbl))}">${faved ? "★" : "☆"}</button>
+            <button type="button" class="dir-revoke-btn" data-dir-revoke="${esc(i.id)}" aria-label="${esc(tr("dirRevokeAria", tagLbl))}">${esc(tr("dirRevoke"))}</button>
+          </div>
+        </li>`;
       }).join("");
       $("directiveEmpty").classList.toggle("hidden", list.length > 0);
       $("clearDirectivesBtn").disabled = !list.length && !$("tutorBriefInput").value;
       const plan = activePlan();
       $("directivePending").classList.toggle("hidden", !plan || (plan.dirSig ?? "") === directiveSig(list));
+      document.querySelectorAll("[data-dir-fav]").forEach(b => b.addEventListener("click", () => {
+        const it = state.directives.find(x => x.id === b.dataset.dirFav); if (!it) return;
+        toggleFavFromDirective(it);
+      }));
       document.querySelectorAll("[data-dir-revoke]").forEach(b => b.addEventListener("click", () => {
         const it = state.directives.find(x => x.id === b.dataset.dirRevoke); if (!it) return;
         const label = dirLabel(it);
@@ -10051,12 +10888,18 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       $("guardrailAlert").classList.add("hidden");
       // Commit this round's instruction into the cumulative list (new overrides old per dimension), then clear the input for the next round.
       if (guard.clean) {
+        const cls = classifyDirective(guard.clean, null);
+        const nk = `custom::${cls.cat}::${normSrcKey(guard.clean)}`;
         state.directives = mergeDirectives(state.directives, guard.clean);
+        bumpTagHeat(nk);
+        recordTagHistory({ normKey: nk, cat: cls.cat, tagKey: cls.tagKey, tagText: cls.tagText, src: guard.clean });
         const ta = $("tutorBriefInput"); ta.value = ""; $("briefCharCount").textContent = `0/${BRIEF_MAX_LEN}`; syncPresetChipsUI();
+        closeTagSuggest();
       }
       renderDirectives();
       const mergedBrief = directivesBrief(state.directives), mergedPrefs = prefsFromDirectives(state.directives);
       const dirSnapshot = state.directives.map(i => ({ ...i }));
+      const noteItems = dirSnapshot.filter(i => i.key === "note").slice(0, 4);
 
       const st = studentById(state.studentId), live = !isInit && isLiveConfigured();
       state.busy = true; const btn = $("generatePlanBtn"); btn.disabled = true;
@@ -10066,11 +10909,11 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
 
       let ov, engineUsed = live ? state.engine : "sandbox";
       if (live) {
-        try { const r = await callLiveLLM(st, sps, mergedBrief, mergedPrefs); ov = r.overlay; }
-        catch (err) { ov = buildSandbox(st, sps, mergedBrief, mergedPrefs); engineUsed = "sandbox"; showToast(tr("toastLiveFallback", err.message)); }
+        try { const r = await callLiveLLM(st, sps, mergedBrief, mergedPrefs, noteItems); ov = r.overlay; }
+        catch (err) { ov = buildSandbox(st, sps, mergedBrief, mergedPrefs, noteItems); engineUsed = "sandbox"; showToast(tr("toastLiveFallback", err.message)); }
       } else {
         if (!isInit) await new Promise(r => setTimeout(r, 180));
-        ov = buildSandbox(st, sps, mergedBrief, mergedPrefs);
+        ov = buildSandbox(st, sps, mergedBrief, mergedPrefs, noteItems);
       }
 
       const now = new Date();
@@ -10090,33 +10933,27 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       if (!isInit) showToast(tr("toastGenDone", plan.version, appHint));
     }
 
-    function buildSandbox(st, sps, brief, prefsIn) {
+    function appendPrefFlowTags(prefs, noteItems, flowCmi, flowEmi, tagsCmi, tagsEmi) {
+      if (prefs.skip) { flowCmi.push("已略過基礎推導，保留精簡公式速覽"); flowEmi.push("Basic derivation condensed to key formula summary"); tagsCmi.push("略過推導"); tagsEmi.push("Condensed formulas"); }
+      if (prefs.detail) { flowCmi.push("已保留完整基礎推導與逐步說明"); flowEmi.push("Full basic derivation with step-by-step explanation kept"); tagsCmi.push("詳細推導"); tagsEmi.push("Full derivation"); }
+      if (prefs.trap) { flowCmi.push("已強化高頻扣分陷阱與易錯提醒框"); flowEmi.push("Common pitfalls & error-check callouts highlighted"); tagsCmi.push("強化陷阱"); tagsEmi.push("Pitfall checks"); }
+      if (prefs.word) { flowCmi.push("已加入應用題四步坡度與驗根指引"); flowEmi.push("Step-by-step scaffolding & root-check guide added"); tagsCmi.push("應用坡度"); tagsEmi.push("Scaffolding"); }
+      if (prefs.difficulty === "hard") { flowCmi.push("已提高題目難度，加入進階挑戰與變式要求"); flowEmi.push("Difficulty raised with advanced variations & challenge items"); tagsCmi.push("難度進階"); tagsEmi.push("Higher difficulty"); }
+      if (prefs.difficulty === "easy") { flowCmi.push("已降低難度，聚焦基礎題型與基本功鞏固"); flowEmi.push("Difficulty lowered to focus on core foundational drills"); tagsCmi.push("基礎鞏固"); tagsEmi.push("Core basics"); }
+      (noteItems || []).slice(0, 4).forEach(ni => {
+        const cTag = resolveTagLabel(ni, "zh-Hant");
+        const eTag = resolveTagLabel(ni, "en");
+        if (cTag) { flowCmi.push(`已納入：${cTag}`); tagsCmi.push(cTag); }
+        if (eTag) { flowEmi.push(`Included: ${eTag}`); tagsEmi.push(eTag); }
+      });
+    }
+    function buildSandbox(st, sps, brief, prefsIn, noteItemsIn) {
       const prefs = prefsIn || parseBriefPrefs(brief);
-      const { trap, word, skip, detail } = prefs;
+      const { skip, trap, word } = prefs;
       const weak = sps.filter(sp => (st.mastery[sp.id] ?? 3) <= 3);
       const sp0 = sps[0], sp1 = sps[1];
-      const flowCmi = [], flowEmi = [];
-      if (skip) {
-        flowCmi.push("已略過基礎推導，保留精簡公式速覽");
-        flowEmi.push("Basic derivation condensed to key formula summary");
-      }
-      if (detail) {
-        flowCmi.push("已保留完整基礎推導與逐步說明");
-        flowEmi.push("Full basic derivation with step-by-step explanation kept");
-      }
-      if (trap) {
-        flowCmi.push("已強化高頻扣分陷阱與易錯提醒框");
-        flowEmi.push("Common pitfalls & error-check callouts highlighted");
-      }
-      if (word) {
-        flowCmi.push("已加入應用題四步坡度與驗根指引");
-        flowEmi.push("Step-by-step scaffolding & root-check guide added");
-      }
-      const tagsCmi = [], tagsEmi = [];
-      if (skip) { tagsCmi.push("略過推導"); tagsEmi.push("Condensed formulas"); }
-      if (detail) { tagsCmi.push("詳細推導"); tagsEmi.push("Full derivation"); }
-      if (trap) { tagsCmi.push("強化陷阱"); tagsEmi.push("Pitfall checks"); }
-      if (word) { tagsCmi.push("應用坡度"); tagsEmi.push("Scaffolding"); }
+      const flowCmi = [], flowEmi = [], tagsCmi = [], tagsEmi = [];
+      appendPrefFlowTags(prefs, noteItemsIn, flowCmi, flowEmi, tagsCmi, tagsEmi);
       const applied = {
         cmi: tagsCmi.length ? `已套用：${tagsCmi.join("、")}` : "",
         emi: tagsEmi.length ? `Applied: ${tagsEmi.join(", ")}` : ""
@@ -10128,12 +10965,19 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       const wa = (skip || !sp1) ? `(a) ${sp0.warm_ans}` : `(a) ${sp0.warm_ans}；(b) ${sp1.warm_ans}`;
       const flow = { cmi: flowCmi, emi: flowEmi };
       const drillSp = (word && sps.find(s => s.id === "QUAD-04" || s.id === "LOG-03")) || (trap && sps.find(s => s.id === "QUAD-02" || s.id === "LOG-03")) || weak[0] || sp0;
-      const exIdx = state.planHistory.length % drillSp.exercises.length;
+      let exIdx = state.planHistory.length % drillSp.exercises.length;
+      if (prefs.difficulty === "hard" || prefs.difficulty === "easy") {
+        const marksArr = drillSp.exercises.map(e => Number(e.marks) || 0);
+        const target = prefs.difficulty === "hard" ? Math.max(...marksArr) : Math.min(...marksArr);
+        const cands = drillSp.exercises.map((e, i) => ({ m: Number(e.marks) || 0, i }))
+          .filter(x => prefs.difficulty === "hard" ? x.m >= target - 1 : x.m <= target + 1);
+        if (cands.length) exIdx = cands[state.planHistory.length % cands.length].i;
+      }
       const drill = { ...exToItem(drillSp.exercises[exIdx], drillSp, exIdx), level: { cmi: `隨堂練習（${drillSp.name_cmi}）`, emi: `Custom drill (${drillSp.name_emi})` } };
       return { prefs, applied, warmup: { q: wq, ans: pair(wa) }, flow, drill };
     }
 
-    async function callLiveLLM(st, sps, brief, prefsIn) {
+    async function callLiveLLM(st, sps, brief, prefsIn, noteItemsIn) {
       const sys = `You are the Senior HKDSE Mathematics Curriculum Editor at AstraSight Academy (知星數理). Output VALID JSON ONLY. Every human-readable field MUST be an object {"cmi": "...", "emi": "..."} where cmi = Hong Kong Traditional Chinese (HKEAA terms) and emi = concise academic English, so the tutor can switch language without another call.
 Schema (exact keys):
 {
@@ -10156,7 +11000,7 @@ Rules:
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         json = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-        return { overlay: normalizeOverlay(json, brief, prefsIn) };
+        return { overlay: normalizeOverlay(json, brief, prefsIn, noteItemsIn) };
       }
       const isCustom = state.engine === "custom";
       const base = isCustom && state.customBaseUrl ? state.customBaseUrl.replace(/\/+$/, "") : "https://api.deepseek.com";
@@ -10169,16 +11013,13 @@ Rules:
       const data = await resp.json();
       const content = (data.choices?.[0]?.message?.content || "{}").replace(/^```json\s*/i, "").replace(/\s*```$/i, "").trim();
       json = JSON.parse(content);
-      return { overlay: normalizeOverlay(json, brief, prefsIn) };
+      return { overlay: normalizeOverlay(json, brief, prefsIn, noteItemsIn) };
     }
-    function normalizeOverlay(j, brief = "", prefsIn) {
+    function normalizeOverlay(j, brief = "", prefsIn, noteItemsIn) {
       const prefs = prefsIn || parseBriefPrefs(brief);
       const w = j.warmup_exercise || j.warmup_diagnostic || {}, d = j.custom_drill_question || {};
       const flowCmi = [], flowEmi = [], tagsCmi = [], tagsEmi = [];
-      if (prefs.skip) { flowCmi.push("已略過基礎推導，保留精簡公式速覽"); flowEmi.push("Basic derivation condensed to key formula summary"); tagsCmi.push("略過推導"); tagsEmi.push("Condensed formulas"); }
-      if (prefs.detail) { flowCmi.push("已保留完整基礎推導與逐步說明"); flowEmi.push("Full basic derivation with step-by-step explanation kept"); tagsCmi.push("詳細推導"); tagsEmi.push("Full derivation"); }
-      if (prefs.trap) { flowCmi.push("已強化高頻扣分陷阱與易錯提醒框"); flowEmi.push("Common pitfalls & error-check callouts highlighted"); tagsCmi.push("強化陷阱"); tagsEmi.push("Pitfall checks"); }
-      if (prefs.word) { flowCmi.push("已加入應用題四步坡度與驗根指引"); flowEmi.push("Step-by-step scaffolding & root-check guide added"); tagsCmi.push("應用坡度"); tagsEmi.push("Scaffolding"); }
+      appendPrefFlowTags(prefs, noteItemsIn, flowCmi, flowEmi, tagsCmi, tagsEmi);
       return {
         prefs,
         applied: { cmi: tagsCmi.length ? `已套用：${tagsCmi.join("、")}` : "", emi: tagsEmi.length ? `Applied: ${tagsEmi.join(", ")}` : "" },
@@ -10342,7 +11183,7 @@ Rules:
       const drillHeadLabel = teacher ? `Drill${d.spId ? `　[${d.spId}]` : ""}` : (isEmi ? "Practice Drill" : zhText("隨堂練習"));
       const drillAside = teacher ? inlineL(d.level, moi) : (isEmi ? "Consolidation" : zhText("即時鞏固"));
 
-      html += `<div class="a4-paper a4-inner" data-feats="${[prefs.trap && "trap", prefs.word && "word", prefs.skip && "skip", prefs.detail && "detail"].filter(Boolean).join(" ")}">
+      html += `<div class="a4-paper a4-inner" data-feats="${[prefs.trap && "trap", prefs.word && "word", prefs.skip && "skip", prefs.detail && "detail", prefs.difficulty && `diff-${prefs.difficulty}`].filter(Boolean).join(" ")}">
         ${flowBox}
         <section class="sec">
           <div class="sec-banner"><h3>Part 1　${isEmi ? "Warm-up" : L === "cmi" ? zhText("課前熱身") : zhText("課前熱身 Warm-up")}</h3>${prefs.skip ? `<span class="aside">${isEmi ? "Condensed" : zhText("精簡導入")}</span>` : ""}</div>
@@ -11851,7 +12692,51 @@ Rules:
       $("clearDirectivesBtn").disabled = !state.directives.length && !v;
       const g = checkGuard(v); $("guardrailAlert").classList.toggle("hidden", g.ok); if (!g.ok) $("guardrailAlert").textContent = g.reason;
       syncPresetChipsUI();
+      if (v.includes("#") || v.trim().length >= 1) openTagSuggest();
+      else closeTagSuggest();
     });
+    $("tutorBriefInput").addEventListener("focus", () => {
+      const v = $("tutorBriefInput").value;
+      if (v.includes("#") || v.trim().length >= 1) openTagSuggest();
+    });
+    $("tutorBriefInput").addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (state.acOpen) {
+          e.preventDefault();
+          closeTagSuggest();
+        }
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        if (!state.acOpen) {
+          e.preventDefault();
+          openTagSuggest();
+          if (state.acItems.length) { state.acIndex = 0; syncActiveAcDOM(); }
+          return;
+        }
+        if (state.acItems.length) {
+          e.preventDefault();
+          state.acIndex = (state.acIndex + 1) % state.acItems.length;
+          syncActiveAcDOM();
+        }
+        return;
+      }
+      if (e.key === "ArrowUp" && state.acOpen && state.acItems.length) {
+        e.preventDefault();
+        state.acIndex = state.acIndex <= 0 ? state.acItems.length - 1 : state.acIndex - 1;
+        syncActiveAcDOM();
+        return;
+      }
+      if (e.key === "Enter" && state.acOpen && state.acIndex >= 0 && state.acItems[state.acIndex]) {
+        e.preventDefault();
+        applyTagEntry(state.acItems[state.acIndex], { toastKey: "toastDirAdded", closeMenu: true, clearInput: true });
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!state.acOpen) return;
+      if (!e.target.closest || !e.target.closest(".brief-input-wrap")) closeTagSuggest();
+    });
+    $("addDirectiveBtn").addEventListener("click", () => addDirectiveFromInput());
     $("savePresetBtn").addEventListener("click", () => {
       const raw = $("tutorBriefInput").value.trim();
       if (!raw) { showToast(tr("presetEmpty")); $("tutorBriefInput").focus(); return; }
@@ -11865,6 +12750,7 @@ Rules:
       state.directives = [];
       const ta = $("tutorBriefInput"); ta.value = ""; $("briefCharCount").textContent = `0/${BRIEF_MAX_LEN}`;
       $("guardrailAlert").classList.add("hidden");
+      closeTagSuggest();
       syncPresetChipsUI(); renderDirectives();
       showToast(tr("toastDirCleared"));
     });
@@ -12184,6 +13070,7 @@ Rules:
     applyStaticI18n();
     syncDefaultTutorNote(true);
     renderPresets();
+    renderFavTags();
     const initQs = new URLSearchParams(location.search);
     const directDemo = initQs.get("view") === "demo" || initQs.has("step");
     if (directDemo) {
