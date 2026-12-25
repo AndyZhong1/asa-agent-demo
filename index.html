@@ -2935,6 +2935,55 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
   align-items: center;
   gap: 6px;
 }
+.other-topics-panel {
+  border-radius: 12px;
+  border: 1px solid #d7d1c5;
+  background: #faf9f6;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.other-topics-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.other-grade-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eae6dd;
+  border: 1px solid #d8d2c6;
+  align-self: flex-start;
+}
+.other-grade-pills button {
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: #4f5d57;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.other-grade-pills button[aria-pressed="true"] {
+  background: #fff;
+  color: #0a3c2f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.other-topics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
 .sp-meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -3097,6 +3146,19 @@ html[data-theme="dark"] .unlearned-list { border-top-color: rgba(251, 191, 36, 0
 html[data-theme="dark"] .unlearned-row {
   background: var(--bg-elevated);
   border-color: var(--line);
+}
+html[data-theme="dark"] .other-topics-panel {
+  background: var(--bg-card);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .other-grade-pills {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .other-grade-pills button { color: var(--muted); }
+html[data-theme="dark"] .other-grade-pills button[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  color: var(--brand-soft-text);
 }
 html[data-theme="dark"] .sp-meta-row { color: var(--muted); }
 html[data-theme="dark"] .s1-empty-card {
@@ -3480,6 +3542,7 @@ html[data-theme="dark"] .s1-empty-card {
         </div>
         <div id="aheadWarningBanner" class="hidden notice notice-amber flex flex-wrap items-center justify-between gap-2"></div>
         <div id="weakBar" class="hidden s1-weak-bar"></div>
+        <div id="otherTopicsPanel" class="hidden other-topics-panel"></div>
         <div id="subpointGrid" class="grid grid-cols-1 gap-2.5"></div>
         <div id="unlearnedDrawerWrap" class="hidden"></div>
         <div id="otherSelected" class="hidden t-body"></div>
@@ -10395,6 +10458,16 @@ html[data-theme="dark"] .s1-empty-card {
         s1OptLearned: n => `已學課題（${n}）`,
         s1OptCurrent: (yr, n) => `本年級常規 · ${yr}（${n}）`,
         s1OptAhead: "超前預習 · 未學",
+        s1OptOtherGroup: "其他進度（學校提前教／非本年級）",
+        s1OptOtherTrigger: n => `＋ 其他課題（選取該校已教或非本年級課題 · ${n} 個）…`,
+        s1OtherPanelTitle: "其他課題（學校提前教／跨年級進度）",
+        s1OtherPanelSub: "不同學校教學次序各有差異：可把本校已教的課題一鍵加入「已學課題」，或先預覽選題。",
+        s1OtherBackBtn: "← 返回目前單元",
+        s1OtherGradeAll: n => `全部 (${n})`,
+        s1AdoptLearnedBtn: "本校已教 · 選用",
+        s1AdoptedToast: t => `已將「${t}」加入已學課題並切換至此單元`,
+        s1DeferTopicBtn: "延後未教",
+        s1DeferredToast: t => `已將「${t}」標記為本校尚未教授，移入「其他課題」`,
         s1UnlearnedDrawerSummary: (n, range) => `未學課題（${n} 個${range ? ` · 預計 ${range}` : ""}）`,
         s1UnlearnedDrawerHint: "預設收起防超綱",
         s1AheadBanner: yr => `此單元屬高年級進度（預計 ${yr}），目前標記為「未學」。如學校已教授，請點「標記已學」。`,
@@ -10728,6 +10801,16 @@ html[data-theme="dark"] .s1-empty-card {
         s1OptLearned: n => `已学课题（${n}）`,
         s1OptCurrent: (yr, n) => `本年级常规 · ${yr}（${n}）`,
         s1OptAhead: "超前预习 · 未学",
+        s1OptOtherGroup: "其他进度（学校提前教／非本年级）",
+        s1OptOtherTrigger: n => `＋ 其他课题（选取该校已教或非本年级课题 · ${n} 个）…`,
+        s1OtherPanelTitle: "其他课题（学校提前教／跨年级进度）",
+        s1OtherPanelSub: "不同学校教学次序各有差异：可将本校已教课题一键加入“已学课题”，或先预览选题。",
+        s1OtherBackBtn: "← 返回当前单元",
+        s1OtherGradeAll: n => `全部 (${n})`,
+        s1AdoptLearnedBtn: "本校已教 · 选用",
+        s1AdoptedToast: t => `已将“${t}”加入已学课题并切换至此单元`,
+        s1DeferTopicBtn: "延后未教",
+        s1DeferredToast: t => `已将“${t}”标记为本校尚未教授，移入“其他课题”`,
         s1UnlearnedDrawerSummary: (n, range) => `未学课题（${n} 个${range ? ` · 预计 ${range}` : ""}）`,
         s1UnlearnedDrawerHint: "默认收起防超纲",
         s1AheadBanner: yr => `此单元属高年级进度（预计 ${yr}），当前标记为“未学”。如学校已教授，请点击“标记已学”。`,
@@ -11061,6 +11144,16 @@ html[data-theme="dark"] .s1-empty-card {
         s1OptLearned: n => `Learned (${n})`,
         s1OptCurrent: (yr, n) => `Current Grade · ${yr} (${n})`,
         s1OptAhead: "Pre-study · Unlearned",
+        s1OptOtherGroup: "Other Progress (School-Custom / Off-Grade)",
+        s1OptOtherTrigger: n => `+ Other Topics (Early-Taught / Off-Grade · ${n})…`,
+        s1OtherPanelTitle: "Other Topics (Early-Taught / Off-Grade)",
+        s1OtherPanelSub: "School pacing varies: mark an early-taught unit as Learned to adopt it immediately, or preview it for pre-study.",
+        s1OtherBackBtn: "← Back to Unit",
+        s1OtherGradeAll: n => `All (${n})`,
+        s1AdoptLearnedBtn: "Taught · Adopt",
+        s1AdoptedToast: t => `Added "${t}" to Learned and opened unit`,
+        s1DeferTopicBtn: "Not taught yet",
+        s1DeferredToast: t => `Marked "${t}" as not yet taught and moved to Other Topics`,
         s1UnlearnedDrawerSummary: (n, range) => `Unlearned topics (${n}${range ? ` · est. ${range}` : ""})`,
         s1UnlearnedDrawerHint: "Collapsed to avoid ahead-of-grade prep",
         s1AheadBanner: yr => `This unit is typically taught in ${yr} and marked Unlearned. If already covered in school, click "Mark learned".`,
@@ -12279,6 +12372,8 @@ html[data-theme="dark"] .s1-empty-card {
       moduleFilter: "CP",
       step1View: "unit",
       topicSearch: "",
+      otherPickerOpen: false,
+      otherGradeFilter: "ALL",
       editingProfileTags: false,
       opencodeManifest: null
     };
@@ -12497,6 +12592,7 @@ html[data-theme="dark"] .s1-empty-card {
 
     // ==================== STEP 1 ====================
     const PL_LABEL = { zh: "繁體中文", en: "English", bi: "中英對照" };
+    const OTHER_TOPICS_VALUE = "__OTHER_TOPICS__";
     function renderModPillsHtml(mods) {
       return mods.map(m => {
         const cls = m === "M1" ? " is-m1" : m === "M2" ? " is-m2" : "";
@@ -12505,7 +12601,6 @@ html[data-theme="dark"] .s1-empty-card {
     }
     function buildTopicStatusBadgesHtml(topic, stt) {
       if (!topic) return "";
-      const isEnUi = state.uiLang === "en";
       const yr = topic.year_range || `S${topic.year_num || 4}`;
       const parts = [];
       if (stt === "learned") {
@@ -12523,6 +12618,9 @@ html[data-theme="dark"] .s1-empty-card {
       }
       if (stt === "learned") {
         parts.push(`<button type="button" class="s1-mini-btn" data-toggle-learned="${topic.code}" data-next-learned="0">${esc(tr("s1MarkUnlearnedBtn"))}</button>`);
+      } else if (stt === "current") {
+        parts.push(`<button type="button" class="s1-mini-btn" data-toggle-learned="${topic.code}" data-next-learned="1">${esc(tr("s1MarkLearnedBtn"))}</button>`);
+        parts.push(`<button type="button" class="s1-mini-btn" data-toggle-learned="${topic.code}" data-next-learned="0" data-deferred="1">${esc(tr("s1DeferTopicBtn"))}</button>`);
       } else {
         parts.push(`<button type="button" class="s1-mini-btn" data-toggle-learned="${topic.code}" data-next-learned="1">${esc(tr("s1MarkLearnedBtn"))}</button>`);
       }
@@ -12613,6 +12711,8 @@ html[data-theme="dark"] .s1-empty-card {
         state.studentId = b.dataset.sid;
         state.editingProfileTags = false;
         state.topicSearch = "";
+        state.otherPickerOpen = false;
+        state.otherGradeFilter = "ALL";
         const si = $("topicSearchInput"); if (si) si.value = "";
         const nextSt = studentById(state.studentId);
         const nextMods = getStudentModules(nextSt);
@@ -12642,6 +12742,8 @@ html[data-theme="dark"] .s1-empty-card {
           }).join("");
           mfGroup.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
             state.moduleFilter = b.dataset.mod;
+            state.otherPickerOpen = false;
+            state.otherGradeFilter = "ALL";
             const nextDef = pickDefaultTopicForModule(cur, state.moduleFilter);
             if (nextDef) state.topicCode = nextDef.code;
             renderStep1();
@@ -12683,11 +12785,17 @@ html[data-theme="dark"] .s1-empty-card {
         const label = isEnUi ? `${modTag}${t.name_emi}${yrTag}${bankMark}` : `${modTag}${uiZh(t.name_cmi)} · ${t.name_emi}${yrTag}${bankMark}`;
         return `<option value="${t.code}" ${t.code === state.topicCode ? "selected" : ""}>${esc(label)}</option>`;
       };
+      if (!unlearnedTopics.length) state.otherPickerOpen = false;
       const optGroups = [];
       if (learnedTopics.length) optGroups.push(`<optgroup label="${esc(tr("s1OptLearned", learnedTopics.length))}">${learnedTopics.map(fmtOpt).join("")}</optgroup>`);
       if (currentTopics.length) optGroups.push(`<optgroup label="${esc(tr("s1OptCurrent", `S${cur.grade_level || 4}`, currentTopics.length))}">${currentTopics.map(fmtOpt).join("")}</optgroup>`);
-      const activeUnlearned = unlearnedTopics.find(t => t.code === state.topicCode);
-      if (activeUnlearned) optGroups.push(`<optgroup label="${esc(tr("s1OptAhead"))}">${fmtOpt(activeUnlearned)}</optgroup>`);
+      if (unlearnedTopics.length) {
+        const activeUnlearned = unlearnedTopics.find(t => t.code === state.topicCode);
+        const otherOpts = [];
+        if (activeUnlearned && !state.otherPickerOpen) otherOpts.push(fmtOpt(activeUnlearned));
+        otherOpts.push(`<option value="${OTHER_TOPICS_VALUE}" ${state.otherPickerOpen ? "selected" : ""}>${esc(tr("s1OptOtherTrigger", unlearnedTopics.length))}</option>`);
+        optGroups.push(`<optgroup label="${esc(tr("s1OptOtherGroup"))}">${otherOpts.join("")}</optgroup>`);
+      }
       $("topicSelect").innerHTML = optGroups.join("");
 
       renderSubpoints();
@@ -12704,18 +12812,36 @@ html[data-theme="dark"] .s1-empty-card {
         e.preventDefault(); e.stopPropagation();
         const code = btn.dataset.toggleLearned;
         const learned = btn.dataset.nextLearned === "1";
+        const isDeferred = btn.dataset.deferred === "1";
         const t = topicByCode(code);
         setTopicLearned(st, code, learned);
         if (!learned && state.topicCode === code) {
           const fallbackTopic = pickDefaultTopicForModule(st, state.moduleFilter);
           if (fallbackTopic) state.topicCode = fallbackTopic.code;
         }
-        if (t) showToast(tr(learned ? "s1MarkedLearnedToast" : "s1MarkedUnlearnedToast", state.uiLang === "en" ? t.name_emi : uiZh(t.name_cmi)));
+        if (t) {
+          const tTitle = state.uiLang === "en" ? t.name_emi : uiZh(t.name_cmi);
+          showToast(tr(learned ? "s1MarkedLearnedToast" : (isDeferred ? "s1DeferredToast" : "s1MarkedUnlearnedToast"), tTitle));
+        }
+        renderStep1();
+      }));
+      document.querySelectorAll("[data-adopt-learned]").forEach(btn => btn.addEventListener("click", e => {
+        e.preventDefault(); e.stopPropagation();
+        const code = btn.dataset.adoptLearned;
+        const t = topicByCode(code);
+        if (!t) return;
+        setTopicLearned(st, code, true);
+        state.topicCode = code;
+        state.otherPickerOpen = false;
+        state.step1View = "unit";
+        const tTitle = state.uiLang === "en" ? t.name_emi : uiZh(t.name_cmi);
+        showToast(tr("s1AdoptedToast", tTitle));
         renderStep1();
       }));
       document.querySelectorAll("[data-preview-topic]").forEach(btn => btn.addEventListener("click", e => {
         e.preventDefault(); e.stopPropagation();
         state.topicCode = btn.dataset.previewTopic;
+        state.otherPickerOpen = false;
         state.step1View = "unit";
         renderStep1();
       }));
@@ -12740,6 +12866,7 @@ html[data-theme="dark"] .s1-empty-card {
       const metaRow = $("topicMetaRow");
       const aheadBanner = $("aheadWarningBanner");
       const weakBar = $("weakBar");
+      const otherPanel = $("otherTopicsPanel");
       const drawerWrap = $("unlearnedDrawerWrap");
       const grid = $("subpointGrid");
 
@@ -12749,7 +12876,9 @@ html[data-theme="dark"] .s1-empty-card {
         if (metaRow) metaRow.classList.add("hidden");
         if (aheadBanner) aheadBanner.classList.add("hidden");
         if (weakBar) weakBar.classList.add("hidden");
+        if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
         if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
+        grid.classList.remove("hidden");
 
         const ql = q.toLowerCase();
         const rankMap = { learned: 0, current: 1, unlearned: 2 };
@@ -12781,7 +12910,9 @@ html[data-theme="dark"] .s1-empty-card {
         if (unitCtrl) unitCtrl.classList.add("hidden");
         if (metaRow) metaRow.classList.add("hidden");
         if (aheadBanner) aheadBanner.classList.add("hidden");
+        if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
         if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
+        grid.classList.remove("hidden");
 
         const weakList = getWeakLearnedSubpoints(st, state.moduleFilter);
         if (!weakList.length) {
@@ -12809,10 +12940,88 @@ html[data-theme="dark"] .s1-empty-card {
         return;
       }
 
+      // Path B.5: Other Topics picker (school-custom / early-taught / deferred off-grade units)
+      if (state.otherPickerOpen) {
+        const unlearnedList = getUnlearnedTopicsForStudent(st, state.moduleFilter).sort((a, b) => (a.year_num || 6) - (b.year_num || 6));
+        if (!unlearnedList.length) {
+          state.otherPickerOpen = false;
+        } else {
+          if (unitCtrl) unitCtrl.classList.remove("hidden");
+          if (metaRow) metaRow.classList.add("hidden");
+          if (aheadBanner) aheadBanner.classList.add("hidden");
+          if (weakBar) weakBar.classList.add("hidden");
+          if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
+          grid.classList.add("hidden");
+
+          const years = [...new Set(unlearnedList.map(t => String(t.year_num || 5)))].sort();
+          if (state.otherGradeFilter !== "ALL" && !years.includes(String(state.otherGradeFilter))) {
+            state.otherGradeFilter = "ALL";
+          }
+          const filteredUnlearned = state.otherGradeFilter === "ALL"
+            ? unlearnedList
+            : unlearnedList.filter(t => String(t.year_num || 5) === String(state.otherGradeFilter));
+
+          const gradePillsHtml = years.length >= 2
+            ? `<div class="other-grade-pills" role="group" aria-label="Grade filter">
+                <button type="button" data-other-grade="ALL" aria-pressed="${state.otherGradeFilter === "ALL"}">${esc(tr("s1OtherGradeAll", unlearnedList.length))}</button>
+                ${years.map(y => {
+                  const cnt = unlearnedList.filter(t => String(t.year_num || 5) === y).length;
+                  return `<button type="button" data-other-grade="${y}" aria-pressed="${String(state.otherGradeFilter) === y}">${esc(`S${y} (${cnt})`)}</button>`;
+                }).join("")}
+              </div>`
+            : "";
+
+          if (otherPanel) {
+            otherPanel.classList.remove("hidden");
+            otherPanel.innerHTML = `
+              <div class="other-topics-head">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[14px] font-bold">${esc(tr("s1OtherPanelTitle"))}</div>
+                  <p class="text-[12px] t-muted mt-0.5 leading-relaxed">${esc(tr("s1OtherPanelSub"))}</p>
+                </div>
+                <button type="button" id="closeOtherTopicsBtn" class="s1-mini-btn shrink-0">${esc(tr("s1OtherBackBtn"))}</button>
+              </div>
+              ${gradePillsHtml}
+              <div class="other-topics-list">
+                ${filteredUnlearned.map(t => {
+                  const yr = t.year_range || `S${t.year_num || 5}`;
+                  const title = isEnUi ? t.name_emi : `${uiZh(t.name_cmi)} · ${t.name_emi}`;
+                  return `<div class="unlearned-row">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                      <span class="text-[13px] font-semibold">${esc(title)}</span>
+                      ${t.borderline
+                        ? `<span class="topic-status-pill is-borderline">${esc(tr("s1BorderlineBadge", yr))}</span>`
+                        : `<span class="topic-status-pill is-unlearned">${esc(yr)}</span>`}
+                      ${t.high_risk_ahead ? `<span class="topic-status-pill is-ahead-risk">${esc(tr("s1HighRiskAhead"))}</span>` : ""}
+                    </div>
+                    <div class="unlearned-row-actions">
+                      <button type="button" class="s1-mini-btn is-primary" data-adopt-learned="${t.code}">${esc(tr("s1AdoptLearnedBtn"))}</button>
+                      <button type="button" class="s1-mini-btn" data-preview-topic="${t.code}">${esc(tr("s1PreviewTopicBtn"))}</button>
+                    </div>
+                  </div>`;
+                }).join("")}
+              </div>`;
+            $("closeOtherTopicsBtn")?.addEventListener("click", () => {
+              state.otherPickerOpen = false;
+              renderStep1();
+            });
+            otherPanel.querySelectorAll("[data-other-grade]").forEach(btn => btn.addEventListener("click", () => {
+              state.otherGradeFilter = btn.dataset.otherGrade || "ALL";
+              renderSubpoints();
+            }));
+          }
+          wireSubpointActions(st);
+          updateSelectionFooter();
+          return;
+        }
+      }
+
       // Path C: Unit Browse (Default)
       if (unitCtrl) unitCtrl.classList.remove("hidden");
       if (metaRow) metaRow.classList.remove("hidden");
       if (weakBar) weakBar.classList.add("hidden");
+      if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
+      grid.classList.remove("hidden");
 
       const topic = topicByCode(state.topicCode);
       const stt = getTopicStatus(st, topic);
@@ -17401,11 +17610,13 @@ Exact JSON schema:
     $("step1ViewGroup")?.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
       state.step1View = b.dataset.view || "unit";
       state.topicSearch = "";
+      state.otherPickerOpen = false;
       const si = $("topicSearchInput"); if (si) si.value = "";
       renderStep1();
     }));
     $("topicSearchInput")?.addEventListener("input", e => {
       state.topicSearch = e.target.value || "";
+      if (state.topicSearch.trim()) state.otherPickerOpen = false;
       const scBtn = $("topicSearchClearBtn");
       if (scBtn) scBtn.classList.toggle("hidden", !state.topicSearch.trim());
       renderSubpoints();
@@ -17415,7 +17626,17 @@ Exact JSON schema:
       const si = $("topicSearchInput"); if (si) { si.value = ""; si.focus(); }
       renderStep1();
     });
-    $("topicSelect").addEventListener("change", e => { state.topicCode = e.target.value; renderSubpoints(); });
+    $("topicSelect").addEventListener("change", e => {
+      if (e.target.value === OTHER_TOPICS_VALUE) {
+        state.otherPickerOpen = true;
+        state.otherGradeFilter = "ALL";
+        renderStep1();
+      } else {
+        state.otherPickerOpen = false;
+        state.topicCode = e.target.value;
+        renderStep1();
+      }
+    });
     $("recommendBtn").addEventListener("click", () => { recommend(); showToast(tr("toastRecommend")); });
     $("goStep2Btn").addEventListener("click", () => {
       const plan = activePlan();
@@ -17681,6 +17902,8 @@ Exact JSON schema:
         state.moduleFilter = (modFromTopic && enrolled.includes(modFromTopic)) ? modFromTopic : enrolled[0];
         state.step1View = "unit";
         state.topicSearch = "";
+        state.otherPickerOpen = false;
+        state.otherGradeFilter = "ALL";
         state.editingProfileTags = false;
         if (!state.moiManual) state.moi = acc.moi || (state.uiLang === "en" ? "EMI" : "CMI");
         state.tutorNoteCustomized = false;
@@ -17915,6 +18138,8 @@ Exact JSON schema:
       const rMod = topicByCode(restoredUser.topicCode)?.module;
       const rEnrolled = getStudentModules(rSt);
       state.moduleFilter = (rMod && rEnrolled.includes(rMod)) ? rMod : rEnrolled[0];
+      state.otherPickerOpen = false;
+      state.otherGradeFilter = "ALL";
       syncRoleUI();
       promoCtrl.skipModalOnDirectEntry();
       promoCtrl.showDemo();
