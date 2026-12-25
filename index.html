@@ -2516,6 +2516,138 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
 }
 .img-attach-btn:disabled { opacity: 0.65; cursor: wait; }
 
+/* ==================== v6.6 Full 33-Topic HKDSE Catalog & OpenCode v2 L4 UI ==================== */
+.mod-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mod-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eae6dd;
+  border: 1px solid #d8d2c6;
+}
+.mod-seg button {
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: #4f5d57;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.mod-seg button[aria-pressed="true"] {
+  background: #fff;
+  color: #0a3c2f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.bank-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #e6f1ec;
+  color: #0a3c2f;
+  border: 1px solid #b9d6ca;
+  max-width: 100%;
+}
+.bank-status-pill.is-ai {
+  background: #eff6ff;
+  color: #1e40af;
+  border-color: #bfdbfe;
+}
+.l4-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.l4-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  background: #f2f8f5;
+  color: #1d4a3d;
+  border: 1px solid #d1e4dc;
+  line-height: 1.4;
+}
+.l4-chip strong { font-family: Consolas, ui-monospace, monospace; font-size: 10.5px; color: #0a3c2f; }
+.sp-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #5a6761;
+}
+.sp-qcnt-pill {
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: #e6f1ec;
+  color: #0a3c2f;
+  border: 1px solid #b9d6ca;
+}
+.mc-distractor-note {
+  margin-top: 3px;
+  padding: 3px 8px;
+  border-left: 2pt solid #b45309;
+  background: #fffaf2;
+  font-size: 8.6pt;
+  color: #7c2d12;
+  border-radius: 0 4px 4px 0;
+}
+html[data-theme="dark"] .mod-seg {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .mod-seg button { color: var(--muted); }
+html[data-theme="dark"] .mod-seg button[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  color: var(--brand-soft-text);
+}
+html[data-theme="dark"] .bank-status-pill {
+  background: var(--brand-soft);
+  color: var(--brand-soft-text);
+  border-color: var(--brand-soft-border);
+}
+html[data-theme="dark"] .bank-status-pill.is-ai {
+  background: rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+html[data-theme="dark"] .l4-chip {
+  background: var(--brand-soft);
+  color: var(--ink);
+  border-color: var(--brand-soft-border);
+}
+html[data-theme="dark"] .l4-chip strong { color: var(--brand-soft-text); }
+html[data-theme="dark"] .sp-meta-row { color: var(--muted); }
+html[data-theme="dark"] .sp-qcnt-pill {
+  background: var(--brand-soft);
+  color: var(--brand-soft-text);
+  border-color: var(--brand-soft-border);
+}
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col in-promo">
@@ -2871,6 +3003,15 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
             <select id="topicSelect" class="field w-full sm:w-auto min-w-0 flex-1 max-w-full"></select>
             <button id="recommendBtn" type="button" class="btn btn-secondary text-[#0f5241] w-full sm:w-auto shrink-0" data-i18n="recommendBtn">推薦薄弱細項</button>
           </div>
+        </div>
+        <div class="mod-filter-bar">
+          <div id="moduleFilterGroup" class="mod-seg" role="group" aria-label="Curriculum module" data-i18n-aria="modFilterAria">
+            <button type="button" data-mod="ALL" aria-pressed="true">全部 33</button>
+            <button type="button" data-mod="CP" aria-pressed="false">必修 CP 16</button>
+            <button type="button" data-mod="M1" aria-pressed="false">M1 9</button>
+            <button type="button" data-mod="M2" aria-pressed="false">M2 8</button>
+          </div>
+          <span id="topicBankBadge" class="bank-status-pill"></span>
         </div>
         <div id="subpointGrid" class="grid grid-cols-1 gap-2.5"></div>
         <div id="otherSelected" class="hidden t-body"></div>
@@ -9125,6 +9266,170 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
     };
 
     // ==================== GLOBAL I18N (zh-Hans / zh-Hant / en) & T2S MAP ====================
+
+    // ==================== v6.6 FULL HKDSE CURRICULUM BREAKDOWN (33 UNITS: CP 16 + M1 9 + M2 8) ====================
+    (function tagBaseTopics() {
+      for (const t of KB.topics) {
+        t.module = "CP";
+        t.bankSource = t.code === "S4_MATH_QUAD" ? "opencode_v2" : "verified_kb";
+      }
+    })();
+
+    const _mkSp = (id, name_cmi, name_emi, weight, year, scope, hero_cmi, hero_emi, warm_cmi, warm_emi, warm_ans_cmi, warm_ans_emi, action_cmi, action_emi, forbidden = []) => ({
+      id, name_cmi, name_emi, exam_weight: weight, typical_year: year, dse_scope: scope,
+      hero_cmi, hero_emi,
+      warm: { cmi: warm_cmi, emi: warm_emi },
+      warm_ans: { cmi: warm_ans_cmi, emi: warm_ans_emi },
+      action_cmi, action_emi,
+      forbidden_topics: forbidden,
+      examples: [], exercises: [], mc: [], micro_skills: []
+    });
+
+    const HKDSE_EXTENDED_TOPICS = [
+      // --- 14 Additional Compulsory Part (CP) Units ---
+      { code: "S4_MATH_FUNC", module: "CP", short: "FUNC", name_cmi: "函數與圖像", name_emi: "Functions and Graphs", subpoints: [
+        _mkSp("FUNC-01", "函數記法與求值", "Function Notation & Evaluation", "P1 甲部 / P2 基礎", "S4-T1", "P1-A1", "y = f(x) ⇒ 代入 x 得唯一輸出值", "y = f(x) ⇒ unique output for each input", "若 f(x) = 3x - 2，求 f(4) 及 f(-1)。", "If f(x) = 3x - 2, find f(4) and f(-1).", "f(4) = 10；f(-1) = -5", "f(4) = 10; f(-1) = -5", "辨識定義域、值域並代入求複合式", "Evaluate f(x) and algebraic substitutions"),
+        _mkSp("FUNC-02", "二次函數圖像特徵", "Features of Quadratic Graphs", "P1 甲部 / P2 必考", "S4-T1", "P1-A2", "y = a(x - h)^2 + k：頂點 (h, k)，對稱軸 x = h", "y = a(x - h)^2 + k: vertex (h, k), axis x = h", "寫出 y = 2(x - 1)^2 - 3 的開口方向與頂點。", "State the opening direction and vertex of y = 2(x - 1)^2 - 3.", "向上；(1, -3)", "Upward; (1, -3)", "由圖讀出開口、頂點、y 軸截距與符號", "Read vertex, intercepts and coefficient signs from graph"),
+        _mkSp("FUNC-03", "函數圖像變換", "Transformations of Graphs", "P2 乙部必考", "S5-T1", "P2-B", "f(x-h)+k 平移；kf(x)／f(kx) 伸縮；-f(x)／f(-x) 反射", "Translate, reflect and scale y = f(x)", "把 y = x^2 向右平移 3 單位，寫出新方程。", "Translate y = x^2 right by 3 units and write the new equation.", "y = (x - 3)^2", "y = (x - 3)^2", "組合平移、反射與伸縮並追蹤關鍵點", "Track vertices/intercepts under graph transformations")
+      ]},
+      { code: "S4_MATH_POLY", module: "CP", short: "POLY", name_cmi: "續多項式（餘式／因式定理）", name_emi: "More about Polynomials", subpoints: [
+        _mkSp("POLY-01", "多項式除法與餘式定理", "Division & Remainder Theorem", "P1 甲部 / P2 必考", "S4-T2", "P1-A2", "f(x) ÷ (ax - b) 的餘數 = f([[frac:b|a]])", "Remainder of f(x) ÷ (ax - b) is f([[frac:b|a]])", "求 f(x) = x^3 - 2x + 5 除以 (x - 2) 的餘數。", "Find the remainder when f(x) = x^3 - 2x + 5 is divided by (x - 2).", "f(2) = 9", "f(2) = 9", "運用餘式定理求餘數及反求未知係數", "Apply Remainder Theorem directly for unknown coefficients"),
+        _mkSp("POLY-02", "因式定理與分解三次式", "Factor Theorem & Factorising Cubics", "P1 甲部必考", "S4-T2", "P1-A2", "(ax - b) 為因式 ⇔ f([[frac:b|a]]) = 0", "(ax - b) is a factor ⇔ f([[frac:b|a]]) = 0", "檢驗 (x - 1) 是否 x^3 - 4x + 3 的因式。", "Test whether (x - 1) is a factor of x^3 - 4x + 3.", "f(1) = 0，是", "f(1) = 0, yes", "先找一次因式再長除分解為全因式", "Find a linear factor and fully factorise cubic polynomials"),
+        _mkSp("POLY-03", "HCF 與 LCM 及有理分式", "HCF, LCM & Rational Expressions", "P2 甲部常考", "S4-T2", "P2-A", "先全部因式分解 → HCF 取共同最低次，LCM 取所有最高次", "Factorise first → HCF min powers, LCM max powers", "化簡 [[frac:x^2 - 9|x - 3]] (x ≠ 3)。", "Simplify [[frac:x^2 - 9|x - 3]] (x ≠ 3).", "x + 3", "x + 3", "多項式 HCF/LCM 及分式通分化簡", "Compute polynomial HCF/LCM and simplify rational expressions")
+      ]},
+      { code: "S4_MATH_LINE", module: "CP", short: "LINE", name_cmi: "直線方程", name_emi: "Equations of Straight Lines", subpoints: [
+        _mkSp("LINE-01", "斜率與平行／垂直條件", "Slope, Parallel & Perpendicular Lines", "P1 甲部 / P2 必考", "S4-T1", "P1-A1", "平行：m_1 = m_2；垂直：m_1 · m_2 = -1", "Parallel: m_1 = m_2; Perpendicular: m_1 · m_2 = -1", "求斜率 2 的直線的垂直線斜率。", "Find the slope of a line perpendicular to slope 2.", "-[[frac:1|2]]", "-[[frac:1|2]]", "計算斜率並判斷平行、垂直與共線", "Use slope relations for parallel/perpendicular lines"),
+        _mkSp("LINE-02", "直線方程各形式互換", "Forms of Straight Line Equations", "P1 甲部必考", "S4-T1", "P1-A2", "y - y_1 = m(x - x_1) ⇔ Ax + By + C = 0", "Point-slope & general form conversion", "求過 (1, 4) 且斜率為 3 的直線方程。", "Find the equation of the line through (1, 4) with slope 3.", "y = 3x + 1", "y = 3x + 1", "寫出一般式、斜截式並讀出截距與斜率", "Convert between line forms and read intercepts"),
+        _mkSp("LINE-03", "兩直線交點與距離公式", "Intersections & Distance Formula", "P1 / P2 常考", "S4-T1", "P2-A", "d = √((x_2 - x_1)^2 + (y_2 - y_1)^2)", "Solve simultaneously for intersection point", "求 y = 2x + 1 與 y = 7 的交點。", "Find the intersection of y = 2x + 1 and y = 7.", "(3, 7)", "(3, 7)", "聯立求交點、垂足與點線幾何關係", "Find intersections, midpoints and distances")
+      ]},
+      { code: "S4_MATH_TRIG", module: "CP", short: "TRIG", name_cmi: "基本三角學與三角方程", name_emi: "Basic Trigonometry & Equations", subpoints: [
+        _mkSp("TRIG-01", "任意角三角比與 ASTC", "General Angles & ASTC Sign Rule", "P2 甲部必考", "S4-T2", "P2-A", "sin^2 θ + cos^2 θ = 1；tan θ = [[frac:sin θ|cos θ]]", "ASTC signs and fundamental identities", "已知 θ 在第二象限，判斷 cos θ 的符號。", "Given θ is in Quadrant II, state the sign of cos θ.", "負（< 0）", "Negative (< 0)", "利用參考角與 ASTC 簡化三角表達式", "Simplify trigonometric ratios using ASTC & identities"),
+        _mkSp("TRIG-02", "三角圖像與最值", "Graphs & Extreme Values", "P2 乙部必考", "S4-T2", "P2-B", "-1 ≤ sin θ ≤ 1；-1 ≤ cos θ ≤ 1", "Amplitude, period and max/min of trig graphs", "求 3 - 2 sin θ 的極大值與極小值。", "Find the max and min values of 3 - 2 sin θ.", "極大 5；極小 1", "Max 5; min 1", "求周期、振幅及含三角比函數最值", "Determine max/min and periods of trig expressions"),
+        _mkSp("TRIG-03", "解基本三角方程（0°–360°）", "Solving Trigonometric Equations", "P1 / P2 常考", "S4-T2", "P1-A2", "先找參考角 → 按正負取兩個象限角", "Find reference angle → list all valid quadrants", "解 sin θ = [[frac:1|2]]（0° ≤ θ < 360°）。", "Solve sin θ = [[frac:1|2]] for 0° ≤ θ < 360°.", "30° 或 150°", "30° or 150°", "解線性與可分解二次三角方程", "Solve linear and quadratic trig equations in [0°, 360°]")
+      ]},
+      { code: "S5_MATH_CIRCLE", module: "CP", short: "CIRC", name_cmi: "圓的基本性質", name_emi: "Basic Properties of Circles", subpoints: [
+        _mkSp("CIRC-01", "弦與圓心距性質", "Chords & Perpendicular Bisector", "P1 甲部 / P2 必考", "S5-T1", "P1-A2", "圓心垂直弦平分該弦；等弦對等距", "Perpendicular from centre bisects chord", "半徑 5 cm，圓心距弦 3 cm，求弦長。", "Radius 5 cm, distance from centre to chord 3 cm. Find chord length.", "8 cm", "8 cm", "結合畢氏定理求弦長、半徑與弓形", "Apply chord properties with Pythagoras' theorem"),
+        _mkSp("CIRC-02", "圓心角與圓周角定理", "Angle at Centre & Circumference", "P1 / P2 每年必考", "S5-T1", "P1-A2", "圓心角 = 2 × 同弧圓周角；半圓圓周角 = 90°", "Angle at centre = 2 × angle at circumference", "同弧圓周角為 38°，求圓心角。", "If angle at circumference is 38°, find angle at centre.", "76°", "76°", "辨識同弧角與直徑所對直角完成幾何推理", "Find angles using arc-angle and semicircle theorems"),
+        _mkSp("CIRC-03", "圓內接四邊形", "Cyclic Quadrilaterals", "P1 甲部 / P2 必考", "S5-T1", "P1-A2", "對角互補（sum = 180°）；外角 = 內對角", "Opposite angles sum to 180°; ext. angle = int. opp.", "圓內接四邊形 ABCD 中 ∠A = 105°，求 ∠C。", "In cyclic quad ABCD, ∠A = 105°. Find ∠C.", "75°", "75°", "證明四點共圓及利用對角互補求未知角", "Prove concyclic points and solve angle problems")
+      ]},
+      { code: "S5_MATH_TANGENT", module: "CP", short: "TANG", name_cmi: "圓的切線與圓方程", name_emi: "Tangents & Equations of Circles", subpoints: [
+        _mkSp("TANG-01", "切線性質與交錯弓形角", "Tangent Properties & Alternate Segment", "P1 乙部 / P2 必考", "S5-T1", "P2-B", "切線 ⊥ 過切點半徑；交錯弓形內圓周角相等", "Tangent ⊥ radius; alternate segment theorem", "由圓外一點 P 作兩切線 PA、PB，若 PA = 7 cm，求 PB。", "Two tangents PA, PB from external P; if PA = 7 cm, find PB.", "7 cm", "7 cm", "利用切線等長與弦切角完成幾何證明", "Use tangent lengths and alternate segment theorem"),
+        _mkSp("TANG-02", "圓方程（標準式與一般式）", "Equation of a Circle", "P1 乙部 / P2 每年必考", "S5-T2", "P1-B", "(x-h)^2 + (y-k)^2 = r^2；一般式圓心 (-[[frac:D|2]], -[[frac:E|2]])", "Centre (-D/2, -E/2), r = √((D/2)^2 + (E/2)^2 - F)", "寫出圓心 (2, -1)、半徑 5 的圓方程。", "Write the circle equation with centre (2, -1) and radius 5.", "(x - 2)^2 + (y + 1)^2 = 25", "(x - 2)^2 + (y + 1)^2 = 25", "互換標準/一般式並求圓心半徑及位置關係", "Convert circle forms and locate points/circles"),
+        _mkSp("TANG-03", "直線與圓相交／相切", "Line–Circle Intersections", "P1 乙部壓軸常考", "S5-T2", "P1-B", "聯立消元 → Δ > 0 / = 0 / < 0 判交點", "Substitute line into circle → check discriminant", "判別圓 x^2 + y^2 = 9 與 y = 3 是否相切。", "Determine if y = 3 is tangent to x^2 + y^2 = 9.", "相切於 (0, 3)", "Yes, tangent at (0, 3)", "結合垂距或 Δ=0 求切線與弦長", "Find tangency parameters and chord lengths")
+      ]},
+      { code: "S5_MATH_LOCUS", module: "CP", short: "LOCS", name_cmi: "軌跡", name_emi: "Locus", subpoints: [
+        _mkSp("LOCS-01", "幾何軌跡文字描述", "Geometric Description of Locus", "P1 甲部 / P2 基礎", "S5-T2", "P1-A2", "定點等距→圓；兩定點等距→垂直平分線；平行→平行線", "Identify circle, perpendicular bisector, angle bisector", "動點 P 與定點 O 恆距 4 cm，寫出軌跡。", "A moving point P stays 4 cm from fixed O. Describe its locus.", "以 O 為圓心、半徑 4 cm 的圓", "A circle centred at O, radius 4 cm", "準確敘述並區分點距與線距軌跡", "Describe standard geometric loci precisely"),
+        _mkSp("LOCS-02", "代數法求軌跡方程", "Equation of a Locus", "P1 甲部 / P2 必考", "S5-T2", "P1-A2", "設 P(x, y) → 列幾何距離/斜率等式 → 化簡", "Set P(x, y) → translate condition → simplify", "設 P(x, y) 到 A(0, 0) 與 B(4, 0) 等距，求軌跡方程。", "Find the locus equation of P(x, y) equidistant from A(0, 0) and B(4, 0).", "x = 2", "x = 2", "列式化簡垂直平分線、圓與平行線方程", "Derive algebraic locus equations cleanly")
+      ]},
+      { code: "S5_MATH_INEQ", module: "CP", short: "INEQ", name_cmi: "線性規劃與續不等式", name_emi: "Linear Programming", subpoints: [
+        _mkSp("INEQ-01", "二元一次不等式區域", "Systems of Linear Inequalities", "P1 乙部 / P2 必考", "S5-T2", "P2-B", "虛線 (<, >)／實線 (≤, ≥) + 原點試點法", "Dashed vs solid boundary + test-point shading", "點 (1, 1) 是否滿足 x + y ≤ 3？", "Does (1, 1) satisfy x + y ≤ 3?", "是（2 ≤ 3）", "Yes (2 ≤ 3)", "由聯立不等式鎖定可行域與頂點", "Identify feasible regions and vertices"),
+        _mkSp("INEQ-02", "目標函數最值與整數點", "Optimising Objective Functions", "P1 乙部必考", "S5-T2", "P1-B", "代全部頂點求 P = ax + by 最大/最小值", "Evaluate P = ax + by at vertices / sliding line", "若 x, y ≥ 0 及 x + y ≤ 4，求 2x + y 最大值。", "For x, y ≥ 0 and x + y ≤ 4, maximise 2x + y.", "8（於 (4, 0)）", "8 (at (4, 0))", "用平行線平移或頂點法求最值並驗證整數約束", "Optimise linear targets over feasible polygons")
+      ]},
+      { code: "S5_MATH_VAR", module: "CP", short: "VARI", name_cmi: "變分", name_emi: "Variations", subpoints: [
+        _mkSp("VARI-01", "正變與反變", "Direct & Inverse Variations", "P1 甲部 / P2 必考", "S4-T2", "P1-A2", "正變 y = kx；反變 y = [[frac:k|x]]", "Direct: y = kx; Inverse: y = [[frac:k|x]]", "y 正變於 x，x = 3 時 y = 12，求 x = 5 時的 y。", "y varies directly as x; y = 12 when x = 3. Find y when x = 5.", "20", "20", "先寫變分常數 k 再求值及百分比變化", "Find constant k and evaluate percentage changes"),
+        _mkSp("VARI-02", "聯變與部分變", "Joint & Partial Variations", "P1 甲部每年必考", "S4-T2", "P1-A2", "部分變：y = k_1 + k_2 x（需用兩組數據解聯立）", "Partial variation: two constants solved simultaneously", "y 一部分為常數，另一部分正變於 x，寫出通式。", "y is partly constant and partly varies directly as x. Write its form.", "y = k_1 + k_2 x", "y = k_1 + k_2 x", "列聯立方程求 k_1, k_2 並結合二次極值", "Solve simultaneous equations for partial variations")
+      ]},
+      { code: "S5_MATH_PERM", module: "CP", short: "PERM", name_cmi: "排列與組合", name_emi: "Permutations and Combinations", subpoints: [
+        _mkSp("PERM-01", "排列 P(n, r) 與相鄰／分隔", "Permutations & Restrictions", "P1 乙部 / P2 必考", "S5-T2", "P2-B", "有序用 P^n_r = [[frac:n!|(n-r)!]]；相鄰捆綁、不鄰插空", "Order matters → P(n, r); bundle vs gap method", "4 人排成一列，共有多少種排法？", "How many ways can 4 people stand in a line?", "4! = 24", "4! = 24", "解決相鄰、分離與排首位限制問題", "Count arrangements with adjacency/separation rules"),
+        _mkSp("PERM-02", "組合 C(n, r) 與分組問題", "Combinations & Selection", "P1 乙部 / P2 必考", "S5-T2", "P2-B", "無序用 C^n_r = [[frac:n!|r!(n-r)!]]；「至少」用補集", "Order irrelevant → C(n, r); 'at least' via complement", "由 5 人中選出 2 人組隊，有多少種選法？", "Choose 2 students from 5 to form a team.", "C^5_2 = 10", "C^5_2 = 10", "分清 P 與 C 並處理男女配額／至少一條件", "Apply C(n, r) for committee/quota selections")
+      ]},
+      { code: "S5_MATH_PROB", module: "CP", short: "PROB", name_cmi: "續概率", name_emi: "More about Probability", subpoints: [
+        _mkSp("PROB-01", "互斥、獨立與加減乘律", "Addition & Multiplication Laws", "P1 乙部 / P2 必考", "S5-T2", "P2-B", "P(A ∪ B) = P(A)+P(B)-P(A ∩ B)；獨立：P(A ∩ B)=P(A)P(B)", "Union, complement and independence rules", "擲一公平骰子，求點數為偶數或 5 的概率。", "Roll a fair die. Find P(even or 5).", "[[frac:4|6]] = [[frac:2|3]]", "[[frac:4|6]] = [[frac:2|3]]", "運用補事件與互斥/獨立判別求複合概率", "Compute compound probabilities accurately"),
+        _mkSp("PROB-02", "條件概率與結合排列組合", "Conditional Probability & Counting", "P1 乙部壓軸常考", "S5-T2", "P1-B", "P(A | B) = [[frac:P(A ∩ B)|P(B)]]", "Conditional probability via tree / C(n, r)", "袋中有 2 紅 3 藍球，不放回抽兩球均為紅的概率？", "2 red and 3 blue balls. Draw 2 without replacement. P(both red)?", "[[frac:2|5]] × [[frac:1|4]] = [[frac:1|10]]", "[[frac:2|5]] × [[frac:1|4]] = [[frac:1|10]]", "配合排列組合計算抽球／分組／條件概率", "Combine counting methods with conditional probability")
+      ]},
+      { code: "S5_MATH_DISP", module: "CP", short: "DISP", name_cmi: "離差量度與標準分", name_emi: "Measures of Dispersion & z-score", subpoints: [
+        _mkSp("DISP-01", "分佈域、四分位間距與箱形圖", "Range, IQR & Box-and-Whisker", "P1 甲部 / P2 必考", "S5-T2", "P1-A2", "IQR = Q_3 - Q_1；分佈域 = Max - Min", "IQR measures middle 50% spread", "數據 {2, 4, 6, 8, 10} 的分佈域與中位數為何？", "Find the range and median of {2, 4, 6, 8, 10}.", "分佈域 8；中位數 6", "Range 8; median 6", "判讀箱形圖／幹葉圖並分析刪添數據影響", "Read box plots and track changes in IQR/SD"),
+        _mkSp("DISP-02", "標準差、標準分與數據變換", "SD, Standard Score & Linear Effect", "P1 / P2 必考", "S5-T2", "P2-A", "z = [[frac:x - x̄|σ]]；y = ax + b ⇒ σ_y = |a|σ_x", "z-score compares relative position; +b leaves SD unchanged", "若每項數據加 10 分，標準差如何變化？", "If 10 is added to every datum, how does SD change?", "不變", "Unchanged", "計算標準分比較表現及套用線性變換性質", "Compute z-scores and effect of scaling/shifting")
+      ]},
+      { code: "S6_MATH_SEQ", module: "CP", short: "SEQS", name_cmi: "等差與等比數列", name_emi: "Arithmetic & Geometric Sequences", subpoints: [
+        _mkSp("SEQS-01", "等差數列通項與前 n 項和", "AS General Term & Sum", "P1 乙部 / P2 必考", "S6-T1", "P1-B", "T_n = a + (n-1)d；S_n = [[frac:n|2]](2a + (n-1)d)", "AS nth term and sum formulas", "等差數列 3, 7, 11, ... 的第 10 項為何？", "Find the 10th term of the AS 3, 7, 11, ...", "39", "39", "求首項、公差與指定範圍項數之和", "Find a, d and sums of arithmetic sequences"),
+        _mkSp("SEQS-02", "等比數列與無限項和", "GS & Sum to Infinity", "P1 乙部 / P2 必考", "S6-T1", "P1-B", "T_n = ar^(n-1)；|r| < 1 時 S_∞ = [[frac:a|1 - r]]", "GS finite sum and sum to infinity (|r| < 1)", "求 8 + 4 + 2 + ... 的無限項和。", "Find the sum to infinity of 8 + 4 + 2 + ...", "16", "16", "處理等比條件、收斂判別與分期付款/幾何應用", "Solve convergence and finance/geometry GS problems")
+      ]},
+      { code: "S6_MATH_3DTRIG", module: "CP", short: "3DTR", name_cmi: "三角學在立體中的應用", name_emi: "Applications of Trigonometry in 3D", subpoints: [
+        _mkSp("3DTR-01", "正弦／餘弦公式與面積", "Sine/Cosine Rules & Area", "P1 乙部必考", "S5-T1", "P1-B", "Area = [[frac:1|2]]ab sin C；a^2 = b^2 + c^2 - 2bc cos A", "Apply sine and cosine laws in oblique triangles", "△ABC 中 a=6, b=8, C=30°，求面積。", "In △ABC, a=6, b=8, C=30°. Find area.", "12", "12", "解斜三角形並留意正弦公式兩解情形", "Solve triangles including ambiguous sine-rule cases"),
+        _mkSp("3DTR-02", "線面夾角與二面角", "Line–Plane & Inter-plane Angles", "P1 乙部壓軸必考", "S5-T2", "P1-B", "先作垂直投影找夾角三角形 → 再用正/餘弦公式", "Locate orthogonal projection before computing angle", "長方體對角線與底面的夾角應連哪兩條邊？", "Which two segments define the angle between a cuboid diagonal and base?", "對角線與其在底面的投影", "The diagonal and its projection on the base", "定位投影與公垂線求二面角及立體距離", "Compute angles between planes and lines in 3D solids")
+      ]},
+
+      // --- 9 Extended Part Module 1 (M1: Calculus & Statistics) Units ---
+      { code: "M1_BINOMIAL_EXP", module: "M1", short: "M1BN", name_cmi: "二項展式與 e^x／ln", name_emi: "Binomial Expansion & e^x / ln", subpoints: [
+        _mkSp("M1BN-01", "二項展式與指定項係數", "Binomial Expansion Coefficients", "M1 Sec A 必考", "S4-T1", "M1-A", "(1+ax)^n = 1 + nax + [[frac:n(n-1)|2]]a^2x^2 + ...", "Expand up to x^3 and solve for unknowns", "求 (1 + 2x)^4 展式中 x^2 的係數。", "Find the coefficient of x^2 in (1 + 2x)^4.", "24", "24", "展開至 x^3 並求常數係數", "Find expansion terms and unknown parameters"),
+        _mkSp("M1BN-02", "自然指數 e^x 與 ln 方程", "Exponential e^x & Natural Log", "M1 Sec A / B 必考", "S4-T2", "M1-A", "e^(ln u) = u；ln(ab) = ln a + ln b", "Solve e^x / ln x equations and growth models", "解方程 e^(2x) = 5。", "Solve e^(2x) = 5.", "x = [[frac:ln 5|2]]", "x = [[frac:ln 5|2]]", "建立指數增長衰減與線性化回歸模型", "Model exponential growth/decay using e and ln")
+      ]},
+      { code: "M1_DIFF", module: "M1", short: "M1DF", name_cmi: "微分法與求導法則", name_emi: "Differentiation Rules (M1)", subpoints: [
+        _mkSp("M1DF-01", "積、商與鏈式法則", "Product, Quotient & Chain Rules", "M1 Sec A 必考", "S4-T2", "M1-A", "(uv)' = u'v + uv'；[[frac:d|dx]](u/v) = [[frac:u'v - uv'|v^2]]", "Differentiate composite/rational functions", "求 [[frac:d|dx]](3x^2 + 1)^4。", "Differentiate (3x^2 + 1)^4.", "24x(3x^2 + 1)^3", "24x(3x^2 + 1)^3", "熟練組合鏈式、乘積與商求導", "Combine chain, product and quotient rules cleanly"),
+        _mkSp("M1DF-02", "e^(f(x)) 與 ln(f(x)) 求導", "Derivatives of e^u and ln u", "M1 Sec A / B 每年必考", "S4-T2", "M1-A", "[[frac:d|dx]]e^u = u'e^u；[[frac:d|dx]]ln u = [[frac:u'|u]]", "Differentiate exponential and logarithmic terms", "求 [[frac:d|dx]]ln(2x + 5)。", "Differentiate ln(2x + 5).", "[[frac:2|2x + 5]]", "[[frac:2|2x + 5]]", "先用對數律拆項再簡化求導", "Simplify with log laws before differentiating")
+      ]},
+      { code: "M1_DIFF_APP", module: "M1", short: "M1DA", name_cmi: "微分應用（切線／極值／變率）", name_emi: "Applications of Differentiation", subpoints: [
+        _mkSp("M1DA-01", "切線與一／二階導數判極值", "Tangents & Local Extrema", "M1 Sec A / B 必考", "S5-T1", "M1-B", "駐點 f'(x) = 0；f'' > 0 極小、f'' < 0 極大", "Classify turning points via 1st/2nd derivative test", "求 f(x) = x^3 - 3x 的駐點。", "Find the stationary points of f(x) = x^3 - 3x.", "x = 1 及 x = -1", "x = 1 and x = -1", "求切線方程、增減區間及極大極小值", "Find tangent lines and verify global extrema"),
+        _mkSp("M1DA-02", "實際變率與最優化問題", "Rates of Change & Optimisation", "M1 Sec B 壓軸常考", "S5-T1", "M1-B", "[[frac:dA|dt]] = [[frac:dA|dr]] · [[frac:dr|dt]]", "Related rates and real-world optimisation", "當 f'(t) > 0 時，函數值隨時間如何變化？", "When f'(t) > 0, how does f(t) change with time?", "隨時間遞增", "Increasing with time", "處理人口、濃度、成本與幾何最值建模", "Solve calculus modelling & rate-of-change tasks")
+      ]},
+      { code: "M1_INT", module: "M1", short: "M1IN", name_cmi: "積分法與定積分應用", name_emi: "Integration & Applications (M1)", subpoints: [
+        _mkSp("M1IN-01", "不定積分與換元法", "Indefinite Integration & Substitution", "M1 Sec A 必考", "S5-T1", "M1-A", "∫ u^n du = [[frac:u^(n+1)|n+1]] + C；∫ [[frac:f'(x)|f(x)]] dx = ln|f(x)| + C", "Reverse chain rule and u-substitution", "求 ∫ (6x^2 + e^x) dx。", "Evaluate ∫ (6x^2 + e^x) dx.", "2x^3 + e^x + C", "2x^3 + e^x + C", "識別 f'(x)/f(x) 與代換積分並勿漏 +C", "Apply substitution cleanly and never omit +C"),
+        _mkSp("M1IN-02", "定積分面積與梯形法則", "Definite Area & Trapezoidal Rule", "M1 Sec A / B 必考", "S5-T1", "M1-B", "Area = ∫_a^b [f(x) - g(x)] dx；梯形法判定過估／低估", "Area between curves and concavity error check", "若 f''(x) > 0，梯形法則會過估還是低估面積？", "If f''(x) > 0, does trapezoidal rule over- or under-estimate?", "過估（Overestimate）", "Overestimate", "結合微積分求面積、累積總量與凹性誤差判定", "Compute net areas and classify trapezoidal estimates")
+      ]},
+      { code: "M1_PROB_COND", module: "M1", short: "M1PC", name_cmi: "條件概率與貝葉斯定理", name_emi: "Conditional Probability & Bayes' Theorem", subpoints: [
+        _mkSp("M1PC-01", "全概率與貝葉斯定理", "Total Probability & Bayes' Theorem", "M1 Sec A 必考", "S5-T2", "M1-A", "P(A_i|B) = [[frac:P(A_i)P(B|A_i)|Σ P(A_j)P(B|A_j)]]", "Tree diagrams & posterior probability", "獨立事件 A、B，若 P(A)=0.4, P(B)=0.5，求 P(A∩B)。", "For independent A, B with P(A)=0.4, P(B)=0.5, find P(A∩B).", "0.2", "0.2", "畫概率樹解逆向條件概率（貝葉斯）", "Apply Bayes' theorem with multi-branch tree diagrams")
+      ]},
+      { code: "M1_BINOMIAL_DIST", module: "M1", short: "M1BD", name_cmi: "離散隨機變量與二項分佈", name_emi: "Binomial Distribution", subpoints: [
+        _mkSp("M1BD-01", "二項情境識別與 PMF", "Identifying B(n, p) & PMF", "M1 Sec A / B 每年必考", "S5-T2", "M1-A", "X ~ B(n, p)：P(X=k) = C^n_k p^k (1-p)^(n-k)", "Fixed n, independent Bernoulli trials, constant p", "X ~ B(5, 0.2)，寫出 P(X = 0) 的算式。", "For X ~ B(5, 0.2), write P(X = 0).", "(0.8)^5 = 0.32768", "(0.8)^5 = 0.32768", "識別二項條件並計算精確與累積概率", "Check B(n, p) assumptions and compute probabilities"),
+        _mkSp("M1BD-02", "期望值、方差與至少問題", "E(X), Var(X) & Cumulative Cases", "M1 Sec A / B 必考", "S5-T2", "M1-B", "E(X) = np；Var(X) = np(1 - p)", "Linear rules for expectation & variance", "X ~ B(20, 0.3)，求 E(X) 與 Var(X)。", "For X ~ B(20, 0.3), find E(X) and Var(X).", "E(X) = 6；Var(X) = 4.2", "E(X) = 6; Var(X) = 4.2", "利用補集算「至少 r 次」及反求最小 n", "Compute at-least probabilities and solve for n")
+      ]},
+      { code: "M1_POISSON", module: "M1", short: "M1PS", name_cmi: "泊松分佈", name_emi: "Poisson Distribution", subpoints: [
+        _mkSp("M1PS-01", "泊松 PMF 與時段縮放", "Poisson PMF & Time-Interval Scaling", "M1 Sec A / B 每年必考", "S5-T2", "M1-B", "X ~ Po(λ)：P(X=k) = [[frac:e^(-λ) λ^k|k!]]", "Scale λ linearly with interval length", "若每小時平均 3 通電話，每 20 分鐘的 λ 為何？", "If 3 calls/hour on average, find λ per 20 minutes.", "λ = 1", "λ = 1", "正確縮放 λ 並與二項分佈聯合建模", "Scale λ accurately and combine Poisson with Binomial")
+      ]},
+      { code: "M1_NORMAL", module: "M1", short: "M1NM", name_cmi: "正態分佈與標準化", name_emi: "Normal Distribution & z-Table", subpoints: [
+        _mkSp("M1NM-01", "標準化求概率與查表反求", "Standardising N(μ, σ²) & Inverse", "M1 Sec B 必考", "S6-T1", "M1-B", "Z = [[frac:X - μ|σ]] ~ N(0, 1)", "Symmetry & inverse lookup for μ or σ", "X ~ N(50, 4^2)，求 X = 56 對應的 z 值。", "For X ~ N(50, 4^2), find z when X = 56.", "z = 1.5", "z = 1.5", "熟練對稱性、區間概率與反求 μ/σ/百分位數", "Compute normal probabilities and inverse percentiles")
+      ]},
+      { code: "M1_ESTIMATION", module: "M1", short: "M1ES", name_cmi: "點估計與置信區間", name_emi: "Point & Interval Estimation", subpoints: [
+        _mkSp("M1ES-01", "樣本均值分佈與置信區間", "Confidence Intervals & Sample Size", "M1 Sec B 壓軸必考", "S6-T1", "M1-B", "95% CI: x̄ ± 1.96 · [[frac:σ|√(n)]]", "Central Limit Theorem & margin of error", "95% 置信區間對應的臨界 z 值為何？", "What is the critical z value for a 95% CI?", "1.96", "1.96", "構造 90%/95%/99% 區間並反求所需最小樣本量 n", "Construct CIs and solve minimum sample size n")
+      ]},
+
+      // --- 8 Extended Part Module 2 (M2: Algebra & Calculus) Units ---
+      { code: "M2_MI", module: "M2", short: "M2MI", name_cmi: "數學歸納法與二項定理", name_emi: "Mathematical Induction & Binomial", subpoints: [
+        _mkSp("M2MI-01", "數學歸納法規範步驟", "Mathematical Induction Proofs", "M2 Sec A 每年必考", "S4-T1", "M2-A", "① 驗證 n=1 → ② 假設 n=k → ③ 推證 n=k+1 → ④ 結語", "Base case, assumption, inductive step, conclusion", "寫出證明 Σ r = [[frac:n(n+1)|2]] 在 n = 1 時的驗證。", "Verify Σ r = [[frac:n(n+1)|2]] for n = 1.", "LHS = 1，RHS = 1，故 n = 1 成立", "LHS = 1 = RHS, true for n = 1", "證明求和、整除性及遞推不等式", "Write rigorous summation & divisibility MI proofs"),
+        _mkSp("M2MI-02", "二項定理與通項計算", "Binomial Theorem & General Term", "M2 Sec A 必考", "S4-T1", "M2-A", "T_(r+1) = C^n_r a^(n-r) b^r", "Find constant term / coefficient of x^k", "求 (x + [[frac:1|x]])^4 的常數項。", "Find the constant term in (x + [[frac:1|x]])^4.", "C^4_2 = 6", "C^4_2 = 6", "求特定冪次係數與雙括號乘積展式", "Locate specific powers and constant terms cleanly")
+      ]},
+      { code: "M2_TRIG", module: "M2", short: "M2TR", name_cmi: "三角恆等式與複角公式", name_emi: "Trigonometric Identities & Formulae", subpoints: [
+        _mkSp("M2TR-01", "和差、倍角與積化和差", "Compound, Double-Angle & Sum-to-Product", "M2 Sec A 每年必考", "S4-T2", "M2-A", "sin 2A = 2sin A cos A；cos 2A = 2cos^2 A - 1", "Prove identities & simplify products/sums", "以 sin A 表示 cos 2A。", "Express cos 2A in terms of sin A.", "1 - 2 sin^2 A", "1 - 2 sin^2 A", "應用倍角、和差化積證明恆等式並解方程", "Apply compound/double-angle identities and solve eqs")
+      ]},
+      { code: "M2_LIMITS_DIFF", module: "M2", short: "M2LD", name_cmi: "極限、微分法與曲線描繪", name_emi: "Limits, Differentiation & Curve Sketching", subpoints: [
+        _mkSp("M2LD-01", "極限與第一原理求導", "Limits & First Principles", "M2 Sec A 必考", "S4-T2", "M2-A", "lim_(x→0) [[frac:sin x|x]] = 1；f'(x) = lim_(h→0) [[frac:f(x+h)-f(x)|h]]", "Evaluate standard trig/algebraic limits", "求 lim_(x→0) [[frac:sin 3x|x]]。", "Evaluate lim_(x→0) [[frac:sin 3x|x]].", "3", "3", "使用標準極限及第一原理嚴格求導", "Evaluate limits and prove derivatives from first principles"),
+        _mkSp("M2LD-02", "隱函數求導與漸近線描繪", "Implicit Differentiation & Asymptotes", "M2 Sec A / B 必考", "S5-T1", "M2-B", "對 x 兩邊求導並帶 [[frac:dy|dx]]；求垂直／水平／斜漸近線", "Find dy/dx implicitly, inflection pts & asymptotes", "若 x^2 + y^2 = 16，求 [[frac:dy|dx]]。", "If x^2 + y^2 = 16, find dy/dx.", "-[[frac:x|y]]", "-[[frac:x|y]]", "分析拐點、凹性與全部漸近線完成描圖", "Sketch rational curves with all asymptotes and extrema")
+      ]},
+      { code: "M2_INT_TECH", module: "M2", short: "M2IT", name_cmi: "不定積分技巧（換元與分部）", name_emi: "Integration Techniques (M2)", subpoints: [
+        _mkSp("M2IT-01", "三角換元與分部積分法", "Trig Substitution & Integration by Parts", "M2 Sec A / B 每年必考", "S5-T1", "M2-A", "∫ u dv = uv - ∫ v du；√(a^2 - x^2) 設 x = a sin θ", "IBP (LIATE) and trigonometric substitutions", "求 ∫ x e^x dx。", "Evaluate ∫ x e^x dx.", "(x - 1)e^x + C", "(x - 1)e^x + C", "熟練分部積分、遞推公式與三角代換", "Master IBP, reduction formulas & trig substitutions")
+      ]},
+      { code: "M2_INT_APP", module: "M2", short: "M2IA", name_cmi: "定積分性質與旋轉體體積", name_emi: "Definite Integrals & Volumes of Revolution", subpoints: [
+        _mkSp("M2IA-01", "奇偶對稱性與旋轉體體積", "Symmetry & Volumes of Revolution", "M2 Sec B 壓軸必考", "S5-T2", "M2-B", "繞 x 軸：V = π ∫ y^2 dx；繞 y 軸：V = π ∫ x^2 dy", "Disc/washer method & King's rule ∫f(a-x)dx", "奇函數 f(x) 在 [-a, a] 的定積分值為何？", "Evaluate ∫_(-a)^a f(x) dx for odd f(x).", "0", "0", "計算旋轉體體積及利用對稱性簡化積分", "Compute solid volumes via disc/washer method")
+      ]},
+      { code: "M2_MATRIX", module: "M2", short: "M2MX", name_cmi: "矩陣與行列式", name_emi: "Matrices and Determinants", subpoints: [
+        _mkSp("M2MX-01", "矩陣乘法、行列式與逆矩陣", "Matrix Operations, det & Inverse", "M2 Sec A 必考", "S5-T2", "M2-A", "A^(-1) = [[frac:1|det A]] adj(A)；det(AB) = det(A)det(B)", "2×2 / 3×3 determinants, inverses & induction", "若 2×2 矩陣可逆，det(A) 須滿足什麼條件？", "When is a 2×2 matrix A invertible?", "det(A) ≠ 0", "det(A) ≠ 0", "處理伴隨矩陣、非交換律與矩陣歸納法", "Compute inverses, determinants and A^n patterns")
+      ]},
+      { code: "M2_SYS_EQ", module: "M2", short: "M2SE", name_cmi: "線性方程組與高斯消元", name_emi: "Systems of Linear Equations", subpoints: [
+        _mkSp("M2SE-01", "唯一解／無窮多解／無解判定", "Consistency & Gaussian Elimination", "M2 Sec B 必考", "S6-T1", "M2-B", "三元方程組增廣矩陣消元 → 按參數討論相容性", "Row reduction & parameter classification", "增廣矩陣出現 [0 0 0 | 5] 代表什麼？", "What does the row [0 0 0 | 5] indicate?", "無解（Inconsistent / No solution）", "Inconsistent (no solution)", "以高斯消元求參數範圍並寫出通解（參數 t）", "Classify systems and express infinite solutions in t")
+      ]},
+      { code: "M2_VECTORS", module: "M2", short: "M2VC", name_cmi: "向量（點積與叉積）", name_emi: "Vectors (Dot & Cross Products)", subpoints: [
+        _mkSp("M2VC-01", "向量點積、投影與共線", "Dot Product, Projection & Angle", "M2 Sec B 每年必考", "S6-T1", "M2-B", "a · b = |a||b| cos θ；垂直 ⇔ a · b = 0", "Compute angles, projections and position vectors", "若 a = i + 2j, b = 4i - 2j，判斷兩向量關係。", "Given a = i + 2j, b = 4i - 2j, describe their relation.", "a · b = 0 ⇒ 互相垂直", "a · b = 0 ⇒ perpendicular", "運用定比點、投影向量與垂直條件", "Use section formula, dot product and projections"),
+        _mkSp("M2VC-02", "向量叉積、面積與體積", "Cross Product, Area & Scalar Triple", "M2 Sec B 壓軸必考", "S6-T1", "M2-B", "△面積 = [[frac:1|2]]|a × b|；平行六面體體積 = |a · (b × c)|", "3D cross product for area, normal and volume", "兩平行非零向量的叉積為何？", "What is the cross product of two parallel vectors?", "零向量 0", "The zero vector 0", "計算空間三角形面積、法向量及四面體體積", "Compute areas, perpendicular normals and volumes")
+      ]}
+    ];
+
+    for (const _t of HKDSE_EXTENDED_TOPICS) {
+      if (!KB.topics.some(x => x.code === _t.code)) KB.topics.push(_t);
+    }
+
+    const MODULE_META = {
+      CP: { code: "CP", topbar: "HKDSE MATHEMATICS (COMPULSORY PART)", courseZh: "HKDSE 數學（必修部分）", courseEn: "HKDSE Mathematics (Compulsory Part)", labelZh: "必修 CP", labelEn: "Compulsory CP" },
+      M1: { code: "M1", topbar: "HKDSE MATHEMATICS (EXTENDED PART · MODULE 1)", courseZh: "HKDSE 數學（延伸單元一 M1）", courseEn: "HKDSE Mathematics (Module 1: Calculus & Statistics)", labelZh: "M1", labelEn: "M1" },
+      M2: { code: "M2", topbar: "HKDSE MATHEMATICS (EXTENDED PART · MODULE 2)", courseZh: "HKDSE 數學（延伸單元二 M2）", courseEn: "HKDSE Mathematics (Module 2: Algebra & Calculus)", labelZh: "M2", labelEn: "M2" }
+    };
+    const getPlanModuleMeta = (planObj) => {
+      const codes = (planObj && planObj.topicCodes) || [state.topicCode];
+      const firstTopic = topicByCode(codes[0]);
+      const mod = firstTopic?.module || "CP";
+      return MODULE_META[mod] || MODULE_META.CP;
+    };
+
     const UI_LANG_KEY = "asa_ui_lang_v1";
     const VALID_UI_LANGS = ["zh-Hans", "zh-Hant", "en"];
 
@@ -10175,6 +10480,10 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
       BOTH: {
         zh: "已掌握基本解題框架，但在參數範圍限制（如 k ≠ 0 與真數 > 0）仍易漏寫，課後練習會重點強化這類陷阱題。",
         en: "Good grasp of the core methods, though domain constraints (such as k ≠ 0 and positive log arguments) are still easy to overlook. The homework targets these checks."
+      },
+      GENERAL: {
+        zh: "已掌握本課題基本概念與運算框架，建議透過課後練習進一步鞏固步驟表達、關鍵條件檢查及答題準確度。",
+        en: "Good grasp of the core concepts and workflow. Follow-up homework will reinforce clear working, boundary checks, and accuracy."
       }
     };
     const DEFAULT_TUTOR_NOTE_ZH = DEFAULT_TUTOR_NOTE_MAP.BOTH.zh;
@@ -10200,8 +10509,8 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
     // ==================== HELPERS ====================
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const ALL_SP = KB.topics.flatMap(t => t.subpoints.map(sp => ({ ...sp, topicCode: t.code })));
-    const spById = id => ALL_SP.find(sp => sp.id === id);
+    const getAllSubpoints = () => KB.topics.flatMap(t => t.subpoints.map(sp => ({ ...sp, topicCode: t.code, module: t.module || "CP" })));
+    const spById = id => getAllSubpoints().find(sp => sp.id === id);
     const topicByCode = c => KB.topics.find(t => t.code === c);
     const studentById = id => KB.students.find(s => s.id === id);
     const LG = moi => moi === "CMI" ? "cmi" : moi === "EMI" ? "emi" : "bi";
@@ -11162,7 +11471,9 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
       lastStatusMeta: null,
       refImage: null,
       s3Image: null,
-      deliveryBusy: false
+      deliveryBusy: false,
+      moduleFilter: "ALL",
+      opencodeManifest: null
     };
     state.presets = [...getBuiltInPresets(), ...loadCustomPresets()];
     const isLiveConfigured = () => (state.engine === "scnet_proxy" && /^(?:\/api\/|https?:\/\/)/i.test((state.customBaseUrl || "").trim())) || (state.engine === "custom" && state.apiKey.trim().length > 5);
@@ -11394,23 +11705,75 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
         // Do not overwrite global state.moi here; only apply the new student's moi when generating a new plan (UAT-010)
         state.studentId = b.dataset.sid; recommend(); renderStep1();
       }));
-      $("topicSelect").innerHTML = KB.topics.map(t => {
-        const label = state.uiLang === "en" ? t.name_emi : `${uiZh(t.name_cmi)} · ${t.name_emi}`;
+      const cntAll = KB.topics.length;
+      const cntCP = KB.topics.filter(t => (t.module || "CP") === "CP").length;
+      const cntM1 = KB.topics.filter(t => t.module === "M1").length;
+      const cntM2 = KB.topics.filter(t => t.module === "M2").length;
+      const isEnUi = state.uiLang === "en";
+      const mfGroup = $("moduleFilterGroup");
+      if (mfGroup) {
+        const modLbls = {
+          ALL: isEnUi ? `All ${cntAll}` : `全部 ${cntAll}`,
+          CP: isEnUi ? `CP ${cntCP}` : `${uiZh("必修")} CP ${cntCP}`,
+          M1: `M1 ${cntM1}`,
+          M2: `M2 ${cntM2}`
+        };
+        mfGroup.querySelectorAll("button").forEach(b => {
+          const m = b.dataset.mod;
+          b.textContent = modLbls[m] || m;
+          b.setAttribute("aria-pressed", String(state.moduleFilter === m));
+        });
+      }
+      const filteredTopics = KB.topics.filter(t => state.moduleFilter === "ALL" || (t.module || "CP") === state.moduleFilter);
+      if (!filteredTopics.some(t => t.code === state.topicCode) && filteredTopics.length) {
+        state.topicCode = filteredTopics[0].code;
+      }
+      $("topicSelect").innerHTML = filteredTopics.map(t => {
+        const modTag = t.module && t.module !== "CP" ? `[${t.module}] ` : "";
+        const bankMark = t.opencodeMeta ? " ★" : (t.subpoints.some(s => (s.exercises || []).length > 0) ? " ●" : "");
+        const label = isEnUi ? `${modTag}${t.name_emi}${bankMark}` : `${modTag}${uiZh(t.name_cmi)} · ${t.name_emi}${bankMark}`;
         return `<option value="${t.code}" ${t.code === state.topicCode ? "selected" : ""}>${esc(label)}</option>`;
       }).join("");
       renderSubpoints();
     }
     function renderSubpoints() {
       const topic = topicByCode(state.topicCode), st = studentById(state.studentId);
+      const isEnUi = state.uiLang === "en";
+      const badge = $("topicBankBadge");
+      if (badge && topic) {
+        const totalQ = topic.subpoints.reduce((a, s) => a + (s.examples?.length || 0) + (s.exercises?.length || 0) + (s.mc?.length || 0), 0);
+        if (topic.opencodeMeta) {
+          badge.className = "bank-status-pill";
+          badge.textContent = isEnUi
+            ? `★ OpenCode v2 · ${topic.opencodeMeta.l4Count} L4 skills · ${totalQ} verified Qs`
+            : uiZh(`★ OpenCode v2 已入庫 · ${topic.opencodeMeta.l4Count} 個微技能點 · ${totalQ} 題`);
+        } else if (totalQ > 0) {
+          badge.className = "bank-status-pill";
+          badge.textContent = isEnUi ? `● Verified Bank · ${totalQ} Qs` : uiZh(`● 已校驗題庫 · ${totalQ} 題`);
+        } else {
+          badge.className = "bank-status-pill is-ai";
+          badge.textContent = isEnUi ? "✦ Live AI · HKEAA Syllabus" : uiZh("✦ AI 即時出題 · 依 HKEAA 課綱");
+        }
+      }
       $("subpointGrid").innerHTML = topic.subpoints.map(sp => {
         const sc = st.mastery[sp.id] ?? 3, L = lvl(sc), on = state.selectedIds.includes(sp.id);
-        const primaryName = state.uiLang === "en" ? sp.name_emi : uiZh(sp.name_cmi);
-        const secondaryName = state.uiLang === "en" ? "" : sp.name_emi;
+        const primaryName = isEnUi ? sp.name_emi : uiZh(sp.name_cmi);
+        const secondaryName = isEnUi ? "" : sp.name_emi;
+        const qCount = (sp.examples?.length || 0) + (sp.exercises?.length || 0) + (sp.mc?.length || 0);
+        const metaParts = [];
+        if (sp.typical_year) metaParts.push(sp.typical_year);
+        if (sp.dse_scope) metaParts.push(sp.dse_scope);
+        const metaHtml = (metaParts.length || qCount > 0)
+          ? `<div class="sp-meta-row">${metaParts.map(x => `<span>${esc(x)}</span>`).join("<span>·</span>")}${qCount > 0 ? `<span class="sp-qcnt-pill">${isEnUi ? `${qCount} Qs` : uiZh(`${qCount} 題庫`)}</span>` : ""}</div>`
+          : "";
+        const l4Html = (sp.micro_skills && sp.micro_skills.length)
+          ? `<div class="l4-chip-row">${sp.micro_skills.map(ms => `<span class="l4-chip" title="${esc(ms.action || "")}"><strong>${esc(ms.id)}</strong> ${esc(isEnUi ? ms.title_en.slice(0, 26) : uiZh(ms.title_zh.slice(0, 12)))}</span>`).join("")}</div>`
+          : "";
         return `<label class="flex flex-col sm:flex-row md:flex-col lg:flex-row sm:items-center md:items-stretch lg:items-center justify-between gap-3 sm:gap-4 md:gap-2.5 lg:gap-4 p-3.5 sm:p-4 rounded-xl border cursor-pointer transition ${on ? "border-[#0f5241] bg-white" : "border-[#dcd7cb] bg-[#faf9f6] hover:border-[#0f5241]/40"}">
           <div class="flex items-start gap-3 min-w-0">
             <input type="checkbox" value="${sp.id}" ${on ? "checked" : ""} class="spc mt-1 w-4 h-4 accent-[#0f5241] shrink-0" />
             <div class="min-w-0"><div class="flex items-center gap-2 flex-wrap"><span class="text-[14px] font-semibold">${esc(primaryName)}</span><span class="text-[12px] px-1.5 py-0.5 rounded bg-[#ebe8e0] t-muted">${esc(spExamWeight(sp))}</span></div>
-            ${secondaryName ? `<div class="text-[12.5px] t-muted mt-0.5">${esc(secondaryName)}</div>` : ""}</div>
+            ${secondaryName ? `<div class="text-[12.5px] t-muted mt-0.5">${esc(secondaryName)}</div>` : ""}${metaHtml}${l4Html}</div>
           </div>
           <div class="w-full sm:w-24 md:w-full lg:w-24 shrink-0 pl-7 sm:pl-0 md:pl-7 lg:pl-0 flex sm:block md:flex lg:block items-center justify-between gap-3 sm:text-right md:text-left lg:text-right sm:space-y-1 md:space-y-0 lg:space-y-1">
             <div class="text-[12.5px] font-semibold tabular-nums whitespace-nowrap lvl-${L}">${sc}/5 · ${lvlTxt(L)}</div>
@@ -12101,6 +12464,97 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
     }
 
 
+
+    async function loadOpenCodeBanks() {
+      try {
+        const resp = await fetch("./data/opencode/manifest.json", { cache: "no-store" });
+        if (!resp.ok) return false;
+        const manifest = await resp.json();
+        state.opencodeManifest = manifest;
+        let changed = false;
+        for (const u of (manifest.units || [])) {
+          try {
+            const ur = await fetch(`./data/opencode/${u.file}`, { cache: "no-store" });
+            if (!ur.ok) continue;
+            const unitData = await ur.json();
+            let topic = KB.topics.find(t => t.code === unitData.unit_id);
+            if (!topic) {
+              topic = {
+                code: unitData.unit_id,
+                module: unitData.module || "CP",
+                short: unitData.unit_id.slice(-4),
+                name_cmi: unitData.name_cmi || unitData.unit_id,
+                name_emi: unitData.name_emi || unitData.unit_id,
+                subpoints: []
+              };
+              KB.topics.push(topic);
+            }
+            topic.bankSource = "opencode_v2";
+            topic.opencodeMeta = {
+              l3Count: unitData.l3_count,
+              l4Count: unitData.l4_count,
+              qCount: unitData.question_count,
+              mcCount: unitData.mc_count,
+              openCount: unitData.open_count,
+              integratedCount: unitData.integrated_count || 0,
+              updatedHkt: unitData.updated_hkt
+            };
+            for (const spIn of (unitData.subpoints || [])) {
+              const existing = topic.subpoints.find(s => s.id === spIn.id);
+              if (existing) {
+                existing.opencodeSynced = true;
+                existing.l3_tab_id = spIn.l3_tab_id;
+                existing.typical_year = spIn.typical_year;
+                existing.dse_scope = spIn.dse_scope;
+                existing.forbidden_topics = spIn.forbidden_topics || [];
+                existing.micro_skills = spIn.micro_skills || [];
+                // Merge OpenCode verified open questions & MC without duplicates
+                const exIds = new Set((existing.exercises || []).map(x => x.id));
+                const mcIds = new Set((existing.mc || []).map(x => x.id));
+                for (const ox of (spIn.all_open_questions || spIn.exercises || [])) {
+                  if (!exIds.has(ox.id)) { (existing.exercises = existing.exercises || []).push(ox); exIds.add(ox.id); }
+                }
+                for (const om of (spIn.mc || [])) {
+                  if (!mcIds.has(om.id)) { (existing.mc = existing.mc || []).push(om); mcIds.add(om.id); }
+                }
+                changed = true;
+              } else {
+                // Brand-new L3 tab from OpenCode v2 (e.g. QUAD-05, QUAD-06, QUAD-07, or future M1/M2!)
+                const warmBase = (CONCEPT_BLUEPRINTS[spIn.id]?.prereq) || {
+                  cmi: `快速溫習「${spIn.name_cmi}」的基本概念與公式。`,
+                  emi: `Quickly recall the key concept and formula for ${spIn.name_emi}.`,
+                  ans_cmi: "（見本節核心概念）",
+                  ans_emi: "(See Core Concepts below)"
+                };
+                topic.subpoints.push({
+                  id: spIn.id,
+                  l3_tab_id: spIn.l3_tab_id,
+                  name_cmi: spIn.name_cmi,
+                  name_emi: spIn.name_emi,
+                  exam_weight: spIn.exam_weight || spIn.dse_scope || "P1 / P2",
+                  typical_year: spIn.typical_year || "",
+                  dse_scope: spIn.dse_scope || "",
+                  forbidden_topics: spIn.forbidden_topics || [],
+                  micro_skills: spIn.micro_skills || [],
+                  opencodeSynced: true,
+                  warm: { cmi: warmBase.cmi, emi: warmBase.emi },
+                  warm_ans: { cmi: warmBase.ans_cmi, emi: warmBase.ans_emi },
+                  examples: spIn.examples || [],
+                  exercises: spIn.exercises || [],
+                  mc: spIn.mc || []
+                });
+                changed = true;
+              }
+            }
+          } catch {}
+        }
+        if (changed && state.step === 1) renderStep1();
+        return changed;
+      } catch {
+        return false;
+      }
+    }
+
     async function detectLocalLiveProxy() {
       if (INTERNAL_AI_PROXY_URL) return false;
       try {
@@ -12708,9 +13162,15 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
     async function callLiveNotesGen(st, sps, brief, prefs, noteItems, attachment) {
       const subContext = sps.map(s => ({
         id: s.id,
+        module: s.module || "CP",
         cmi: s.name_cmi,
         emi: s.name_emi,
-        exam_weight: s.exam_weight
+        exam_weight: s.exam_weight,
+        typical_year: s.typical_year || "",
+        dse_scope: s.dse_scope || "",
+        focus_action: s.action_emi || "",
+        forbidden_topics: (s.forbidden_topics || []).slice(0, 8),
+        micro_skills: (s.micro_skills || []).map(ms => `${ms.id}: ${ms.title_en}`)
       }));
       const directivesSummary = {
         skip_derivation: !!prefs.skip,
@@ -13339,6 +13799,76 @@ Exact JSON schema:
         ],
         svg: "quad_word"
       },
+      "QUAD-05": {
+        prereq: {
+          cmi: "展開 (x - 3)^2 + 2，並判斷 x = 3 時該式的最小值。",
+          emi: "Expand (x - 3)^2 + 2 and state its minimum value when x = 3.",
+          ans_cmi: "x^2 - 6x + 11；最小值 = 2（當 x = 3）",
+          ans_emi: "x^2 - 6x + 11; min value = 2 (at x = 3)"
+        },
+        hero: {
+          cmi: "y = a(x - h)^2 + k　｜　頂點 (h, k)　｜　對稱軸 x = h",
+          emi: "y = a(x - h)^2 + k  |  Vertex (h, k)  |  Axis x = h"
+        },
+        rows: [
+          { key_cmi: "配方法", key_emi: "Complete Sq.", mid_cmi: "抽 a → 加減 ([[frac:b|2a]])^2", mid_emi: "Factor a → ± (b/2a)^2", note_cmi: "括號內反號讀 h", note_emi: "Flip sign for h" },
+          { key_cmi: "開口與最值", key_emi: "Opening", mid_cmi: "a > 0 向上（極小 k）｜ a < 0 向下（極大 k）", mid_emi: "a > 0 min k | a < 0 max k", note_cmi: "當 x = h 時達到", note_emi: "Attained at x = h" },
+          { key_cmi: "圖像平移", key_emi: "Shift", mid_cmi: "x-h 右移 h ｜ +k 上移 k", mid_emi: "x-h shifts right, +k up", note_cmi: "形狀與 a 不變", note_emi: "Shape a unchanged" },
+          { key_cmi: "反求係數", key_emi: "Find a, b, c", mid_cmi: "已知頂點設 y = a(x-h)^2+k", mid_emi: "Sub vertex, then extra pt", note_cmi: "再代一點解出 a", note_emi: "Solve for a directly" }
+        ],
+        checks: [
+          { cmi: "⚠ (x + 2)^2 頂點 x = -2", emi: "⚠ (x + 2)^2 → h = -2" },
+          { cmi: "⚠ 括號外乘回 a 才合併", emi: "⚠ Multiply constant by a" },
+          { cmi: "✓ 禁使用微積分求導", emi: "✓ No calculus derivatives" }
+        ],
+        svg: "quad_vertex"
+      },
+      "QUAD-06": {
+        prereq: {
+          cmi: "聯立 y = x^2 與 y = 2x + 3，求消元後的一元二次方程。",
+          emi: "Eliminate y from y = x^2 and y = 2x + 3 to form a quadratic equation.",
+          ans_cmi: "x^2 - 2x - 3 = 0（交點 x = -1 或 3）",
+          ans_emi: "x^2 - 2x - 3 = 0 (x = -1 or 3)"
+        },
+        hero: {
+          cmi: "y = ax^2 + bx + c  ∧  y = mx + d　⇒　ax^2 + (b-m)x + (c-d) = 0",
+          emi: "Eliminate y ⇒ ax^2 + (b-m)x + (c-d) = 0  →  check Δ"
+        },
+        rows: [
+          { key_cmi: "步驟 ①", key_emi: "Step 1", mid_cmi: "聯立消去 y → 整理一般式", mid_emi: "Eliminate y → standard form", note_cmi: "兩邊減右式，勿漏變號", note_emi: "Watch signs moving RHS" },
+          { key_cmi: "Δ > 0", key_emi: "Δ > 0", mid_cmi: "相交於 2 個相異點", mid_emi: "2 distinct intersections", note_cmi: "必代回求完整 (x, y)", note_emi: "Give full (x, y) coords" },
+          { key_cmi: "Δ = 0", key_emi: "Δ = 0", mid_cmi: "直線與拋物線相切", mid_emi: "Line tangent to parabola", note_cmi: "重根即切點 x 坐標", note_emi: "Double root = contact x" },
+          { key_cmi: "Δ < 0", key_emi: "Δ < 0", mid_cmi: "兩圖像不相交", mid_emi: "No intersection", note_cmi: "實數域無交點", note_emi: "No real points" }
+        ],
+        checks: [
+          { cmi: "⚠ 問坐標必寫 (x, y)", emi: "⚠ Write both x and y" },
+          { cmi: "⚠ 相切 Δ = 0（禁求導）", emi: "⚠ Use Δ = 0, no calculus" }
+        ],
+        svg: "quad_line"
+      },
+      "QUAD-07": {
+        prereq: {
+          cmi: "解線性不等式 -2x + 4 > 0 及畫出 x^2 - 4 的正負區間。",
+          emi: "Solve -2x + 4 > 0 and identify where x^2 - 4 > 0.",
+          ans_cmi: "x < 2；x < -2 或 x > 2",
+          ans_emi: "x < 2; x < -2 or x > 2"
+        },
+        hero: {
+          cmi: "(x - r_1)(x - r_2) > 0 ⇒ 兩側　｜　(x - r_1)(x - r_2) < 0 ⇒ 中間",
+          emi: "(x-r_1)(x-r_2) > 0 ⇒ outside  |  < 0 ⇒ between"
+        },
+        rows: [
+          { key_cmi: "第 ① 步", key_emi: "Step 1", mid_cmi: "先化首項係數 a > 0", mid_emi: "Make leading coeff > 0", note_cmi: "乘/除負數必反轉符號", note_emi: "Flip sign if ×/÷ neg" },
+          { key_cmi: "大於兩側", key_emi: "> 0 Outside", mid_cmi: "x < 小根 或 x > 大根", mid_emi: "x < r_1 or x > r_2", note_cmi: "用「或 / or」連接", note_emi: "Always connect with 'or'" },
+          { key_cmi: "小於中間", key_emi: "< 0 Inside", mid_cmi: "小根 < x < 大根", mid_emi: "r_1 < x < r_2", note_cmi: "夾在兩根之間", note_emi: "Compound single interval" },
+          { key_cmi: "恆正條件", key_emi: "Always > 0", mid_cmi: "a > 0 及 Δ < 0", mid_emi: "a > 0 and Δ < 0", note_cmi: "整條曲線浮於 x 軸上", note_emi: "Entirely above x-axis" }
+        ],
+        checks: [
+          { cmi: "⚠ 禁寫 3 > x > 5", emi: "⚠ Never write invalid chains" },
+          { cmi: "⚠ 聯立取交集要畫數線", emi: "⚠ Use number line for AND" }
+        ],
+        svg: "quad_ineq"
+      },
       "LOG-01": {
         prereq: {
           cmi: "不用計算機，化簡 10^2 × 10^3 與 (10^3)^2，並將 1000 寫成 10^k 形式。",
@@ -13438,6 +13968,32 @@ Exact JSON schema:
     function buildSubSvg(kind, moi) {
       const isEn = LG(moi) === "emi";
       const t = (c, e) => esc(isEn ? e : zhText(c));
+      if (kind === "quad_vertex") return `<svg viewBox="0 0 320 150" style="width:290px;max-width:100%;display:block;margin:8px auto 0;" role="img" aria-label="Parabola vertex form diagram">
+        <defs><marker id="arQV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#111"/></marker></defs>
+        <line x1="25" y1="112" x2="295" y2="112" stroke="#111" stroke-width="1.2" marker-end="url(#arQV)"/>
+        <line x1="78" y1="138" x2="78" y2="14" stroke="#111" stroke-width="1.2" marker-end="url(#arQV)"/>
+        <line x1="176" y1="18" x2="176" y2="132" stroke="#0f5241" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <path d="M 96 20 Q 176 168 256 20" fill="none" stroke="#111" stroke-width="1.9"/>
+        <circle cx="176" cy="94" r="3.6" fill="#0f5241"/>
+        <text x="184" y="99" font-size="11.5" font-weight="700" fill="#0f5241" font-family="Times New Roman">V(h, k)</text>
+        <text x="182" y="30" font-size="11" fill="#0f5241" font-family="Times New Roman">x = h</text>
+        <text x="292" y="126" font-size="11.5" font-style="italic" font-family="Times New Roman">x</text>
+        <text x="85" y="21" font-size="11.5" font-style="italic" font-family="Times New Roman">y</text></svg>`;
+      if (kind === "quad_line") return `<svg viewBox="0 0 360 124" style="width:100%;max-width:440px;display:block;margin:8px auto 0;" role="img" aria-label="Line and parabola intersection cases">
+        <g transform="translate(0,0)"><path d="M 22 22 Q 58 122 94 22" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="68" x2="104" y2="44" stroke="#0f5241" stroke-width="1.6"/><circle cx="34" cy="62" r="2.8" fill="#0f5241"/><circle cx="80" cy="50" r="2.8" fill="#0f5241"/><text x="58" y="108" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">Δ &gt; 0 (2 pts)</text></g>
+        <g transform="translate(122,0)"><path d="M 22 22 Q 58 122 94 22" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="72" x2="104" y2="72" stroke="#0f5241" stroke-width="1.6"/><circle cx="58" cy="72" r="2.8" fill="#0f5241"/><text x="58" y="108" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">Δ = 0 (tangent)</text></g>
+        <g transform="translate(244,0)"><path d="M 22 18 Q 58 112 94 18" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="86" x2="104" y2="78" stroke="#b42318" stroke-width="1.6" stroke-dasharray="3,2"/><text x="58" y="108" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">Δ &lt; 0 (miss)</text></g></svg>`;
+      if (kind === "quad_ineq") return `<svg viewBox="0 0 320 120" style="width:290px;max-width:100%;display:block;margin:8px auto 0;" role="img" aria-label="Quadratic inequality sign sketch">
+        <defs><marker id="arQI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#111"/></marker></defs>
+        <line x1="20" y1="68" x2="300" y2="68" stroke="#111" stroke-width="1.2" marker-end="url(#arQI)"/>
+        <path d="M 52 16 Q 160 146 268 16" fill="none" stroke="#111" stroke-width="1.8"/>
+        <circle cx="96" cy="68" r="3.4" fill="#fff" stroke="#0f5241" stroke-width="1.8"/>
+        <circle cx="224" cy="68" r="3.4" fill="#fff" stroke="#0f5241" stroke-width="1.8"/>
+        <text x="58" y="54" font-size="11" font-weight="700" fill="#0f5241" font-family="Times New Roman">+ (&gt; 0)</text>
+        <text x="236" y="54" font-size="11" font-weight="700" fill="#0f5241" font-family="Times New Roman">+ (&gt; 0)</text>
+        <text x="160" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318" font-family="Times New Roman">− (&lt; 0)</text>
+        <text x="92" y="84" font-size="10.5" font-family="Times New Roman">r₁</text>
+        <text x="224" y="84" font-size="10.5" font-family="Times New Roman">r₂</text></svg>`;
       if (kind === "quad_disc") return buildSvg("quad");
       if (kind === "log_line") return buildSvg("log");
       if (kind === "quad_solve") {
@@ -13678,7 +14234,7 @@ Exact JSON schema:
         ? `<tr><td class="l" style="width:40%;"><strong>Name:</strong> ${esc(stNameTxt)}</td><td class="l" style="width:32%;"><strong>Year:</strong> ${esc(stGradeTxt)}</td><td class="l"><strong>ID:</strong> ${o.st.id}</td></tr>`
         : `<tr><td class="l" style="width:38%;"><strong>${zhText("Name 姓名：")}</strong>${esc(stNameTxt)}</td><td class="l" style="width:30%;"><strong>${zhText("Class 班別：")}</strong>${esc(stGradeTxt)}</td><td class="l"><strong>${zhText("ID 學號：")}</strong>${o.st.id}</td></tr>`;
       return `<div class="a4-paper a4-cover ${o.draft ? "draft-mark" : ""}" ${o.draft ? `data-mark="${draftLabel}"` : ""}>
-        <div class="cover-topbar"><span>HKDSE MATHEMATICS (COMPULSORY PART)</span><span>${o.right}</span></div>
+        <div class="cover-topbar"><span>${esc(o.topbar || "HKDSE MATHEMATICS (COMPULSORY PART)")}</span><span>${o.right}</span></div>
         <div class="cover-hero">
           <div><span class="cover-kicker">${o.kicker}</span></div>
           <h1 class="cover-title-en">${esc(o.titleEn)}</h1>
@@ -13720,7 +14276,8 @@ Exact JSON schema:
       const plan = activePlan(); if (!plan) return;
       const moi = state.moi, L = LG(moi), isEmi = L === "emi", teacher = state.edition === "teacher";
       const sps = planSps(plan), topics = plan.topicCodes.map(topicByCode), st = plan.student;
-      const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
+      const _modMeta = getPlanModuleMeta(plan);
+      const prefix = `ASA-2026-DSE-MATH-${_modMeta.code}-${plan.subIds[0]}`;
       const moiLabel = moi === "EMI" ? "English" : moi === "CMI" ? zhText("中文") : zhText("中英對照");
       const edLabel = isEmi ? (teacher ? "Teacher's Edition" : "Student Edition") : zhText(teacher ? "教師詳解版" : "學生版");
       const T = titleOf(topics);
@@ -13739,6 +14296,7 @@ Exact JSON schema:
       if (state.showCover) {
         page++;
         html += coverSheet({
+          topbar: _modMeta.topbar,
           enOnly: isEmi,
           right: "TEACHING NOTES",
           kicker: isEmi ? "LESSON NOTES" : zhText("課堂講義 · LESSON NOTES"),
@@ -13793,8 +14351,18 @@ Exact JSON schema:
       </div>` : "";
 
       const renderConceptCard = (m) => {
-        const bp = (plan.concepts && plan.concepts[m.id]) || CONCEPT_BLUEPRINTS[m.id];
-        if (!bp) return "";
+        let bp = (plan.concepts && plan.concepts[m.id]) || CONCEPT_BLUEPRINTS[m.id];
+        if (!bp) {
+          bp = {
+            hero: { cmi: m.hero_cmi || m.name_cmi, emi: m.hero_emi || m.name_emi },
+            rows: [
+              { key_cmi: "核心目標", key_emi: "Objective", mid_cmi: m.action_cmi || m.name_cmi, mid_emi: m.action_emi || m.name_emi, note_cmi: m.dse_scope || "DSE", note_emi: m.dse_scope || "DSE" },
+              { key_cmi: "考評範圍", key_emi: "Scope", mid_cmi: m.exam_weight || "P1 / P2", mid_emi: EXAM_WEIGHT_EN[m.exam_weight] || m.exam_weight || "P1 / P2", note_cmi: m.typical_year || "", note_emi: m.typical_year || "" }
+            ],
+            checks: [{ cmi: "✓ 建議開啟即時 AI 生成完整例題與圖解", emi: "✓ Enable Live AI for full diagrams & examples" }],
+            svg: ""
+          };
+        }
         const rowsToShow = prefs.skip ? bp.rows.slice(0, 2) : bp.rows;
         const rowsHtml = rowsToShow.map(r => `<div class="cf-row">
           <div class="cf-key">${fmtMath(isEmi ? r.key_emi : r.key_cmi, isEmi ? "emi" : "cmi")}${L === "bi" ? `<span class="cf-sub">${fmtMath(r.key_emi, "emi")}</span>` : ""}</div>
@@ -13814,7 +14382,7 @@ Exact JSON schema:
           <div class="concept-hero m">${fmtMath(isEmi ? bp.hero.emi : bp.hero.cmi, isEmi ? "emi" : "cmi")}${L === "bi" ? `<div class="cf-sub">${fmtMath(bp.hero.emi, "emi")}</div>` : ""}</div>
           <div class="concept-flow">${rowsHtml}</div>
           ${checksHtml}
-          <div class="concept-svg-wrap">${buildSubSvg(bp.svg, moi)}</div>
+          ${bp.svg ? `<div class="concept-svg-wrap">${buildSubSvg(bp.svg, moi)}</div>` : ""}
         </div>`;
       };
 
@@ -13876,7 +14444,7 @@ Exact JSON schema:
         const bankRem = dSp ? dSp.exercises.filter(x => !seenSet.has(x.id)).length : 0;
         const headLbl = teacher ? `Q${di + 1}${d.spId ? `　[${d.spId} · ${d.id || "CUSTOM"}]` : ""}` : `Q${di + 1}`;
         return `<div class="drill-item-wrap">
-          <div class="sheet-tools no-print">${ed === key ? "" : `${isLiveConfigured() ? `<button type="button" class="btn-ai-mini" data-drill-ai="${di}">${esc(tr("btnAiNewQ"))}</button>` : ""}<button type="button" data-drill-param="${di}">${esc(tr("btnNewNums"))}</button><button type="button" data-drill-bank="${di}" ${bankRem === 0 ? `disabled title="${esc(tr("btnSwapExhaustedTitle", dSp ? dSp.exercises.length : 0))}"` : `title="${esc(tr("btnSwapMoreTitle", bankRem))}"`}>${esc(bankRem === 0 ? tr("btnSwapExhausted") : tr("btnSwapMore", bankRem))}</button><button type="button" data-edit="${key}">${esc(tr("btnEditQ"))}</button>`}</div>
+          <div class="sheet-tools no-print">${ed === key ? "" : `${isLiveConfigured() ? `<button type="button" class="btn-ai-mini" data-drill-ai="${di}">${esc(tr("btnAiNewQ"))}</button>` : ""}${PARAM_VARIANT_COUNT[dSpId] ? `<button type="button" data-drill-param="${di}">${esc(tr("btnNewNums"))}</button>` : ""}<button type="button" data-drill-bank="${di}" ${bankRem === 0 ? `disabled title="${esc(tr("btnSwapExhaustedTitle", dSp ? dSp.exercises.length : 0))}"` : `title="${esc(tr("btnSwapMoreTitle", bankRem))}"`}>${esc(bankRem === 0 ? tr("btnSwapExhausted") : tr("btnSwapMore", bankRem))}</button><button type="button" data-edit="${key}">${esc(tr("btnEditQ"))}</button>`}</div>
           <div class="ex-box">
             <div class="ex-head"><span>${headLbl}</span><span>${d.marks ? `(${d.marks} marks)` : ""}</span></div>
             <div class="ex-body">
@@ -14014,9 +14582,10 @@ Exact JSON schema:
       const p = planObj || activePlan();
       const codes = new Set((p && p.topicCodes) || [state.topicCode]);
       const hasQ = codes.has("S4_MATH_QUAD"), hasL = codes.has("S4_MATH_LOG");
-      if (hasQ && !hasL) return "QUAD";
-      if (hasL && !hasQ) return "LOG";
-      return "BOTH";
+      if (hasQ && codes.size === 1) return "QUAD";
+      if (hasL && codes.size === 1) return "LOG";
+      if (hasQ && hasL && codes.size === 2) return "BOTH";
+      return "GENERAL";
     }
     function defaultNoteForLang(pl, planObj) {
       const o = DEFAULT_TUTOR_NOTE_MAP[activeNoteTopicKey(planObj)];
@@ -14309,7 +14878,8 @@ Exact JSON schema:
       setSeg("bookletGroup", "bk", state.booklet);
       $("copyParentMsgBtn").classList.toggle("hidden", state.booklet !== "parent");
       const moi = state.moi, L = LG(moi), isEmi = L === "emi", st = plan.student, sps = planSps(plan), topics = plan.topicCodes.map(topicByCode), T = titleOf(topics);
-      const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`, draft = !d.approved;
+      const _modMeta = getPlanModuleMeta(plan);
+      const prefix = `ASA-2026-DSE-MATH-${_modMeta.code}-${plan.subIds[0]}`, draft = !d.approved;
       const mcMarks = d.mcItems.length * 2, exMarks = d.practiceItems.reduce((a, q) => a + (q.marks || 4), 0), total = mcMarks + exMarks;
       const hasMc = d.mcItems.length > 0, qNo = i => hasMc ? i + 2 : i + 1;
       const letters = ["A", "B", "C", "D"];
@@ -14326,6 +14896,7 @@ Exact JSON schema:
               <tr><td>${hasMc ? "B" : "A"}</td><td class="l">${zhText("短答題 Short questions")}（Q${qNo(0)}–Q${qNo(d.practiceItems.length - 1)}）</td><td>${exMarks}</td></tr>
               <tr class="total"><td colspan="2">Total（${zhText(`共 ${d.mcItems.length + d.practiceItems.length} 題，上限 10 題`)}）</td><td>${total}</td></tr></tbody>`;
         let html = coverSheet({
+          topbar: _modMeta.topbar,
           draft, enOnly: isEmi, right: "HOMEWORK", kicker: isEmi ? "HOMEWORK" : zhText("課後作業 · HOMEWORK"),
           titleEn: T.en, titleZh: isEmi ? "" : `${T.zh}　${zhText("課後作業")}`, subtitle: joinSubtitles(sps, moi),
           scope: isEmi ? `${total} marks · Suggested time: about ${Math.round(total * 1.5)} min` : zhText(`滿分 ${total} 分 ｜ 建議用時約 ${Math.round(total * 1.5)} 分鐘`),
@@ -14363,7 +14934,7 @@ Exact JSON schema:
             ${d.practiceItems.map((q, i) => `<tr><td>Q${qNo(i)}</td><td class="m">${inlineL(q.ans, moi)}</td><td>${q.marks}</td></tr>`).join("")}</tbody></table></div></section>
           <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Solutions & Marking" : zhText("Solutions 分步詳解及評分")}</h3></div>
           <div style="display:flex;flex-direction:column;gap:14px;">
-            ${d.mcItems.map((m, i) => `<div class="m"><strong>Q1(${i + 1}) [${letters[m.ansIdx]}]</strong>　${m.exp && typeof m.exp === "object" ? inlineL(m.exp, moi) : fmtMath(m.exp, L)}</div>`).join("")}
+            ${d.mcItems.map((m, i) => { const dn = m.distractor_notes && Object.keys(m.distractor_notes).length ? `<div class="mc-distractor-note">${Object.entries(m.distractor_notes).map(([k,v]) => `<strong>${esc(k)}</strong>: ${fmtMath(v, L)}`).join(" ｜ ")}</div>` : ""; return `<div class="m"><strong>Q1(${i + 1}) [${letters[m.ansIdx]}]</strong>　${m.exp && typeof m.exp === "object" ? inlineL(m.exp, moi) : fmtMath(m.exp, L)}${dn}</div>`; }).join("")}
             ${d.practiceItems.map((q, i) => `<div class="ex-box"><div class="ex-head"><span>Q${qNo(i)}　[${q.id}]</span><span>(${q.marks} marks)</span></div>
               <div class="ex-body">${q.steps ? renderEq(q.steps, moi) : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(q.ans, moi)}</div></div>
               <div class="rm-head">${SVG_HAND}<span>Remarks</span></div><div class="rm-body">${biHTML(q.trap, moi)}</div></div>`).join("")}
@@ -14467,7 +15038,8 @@ Exact JSON schema:
     }
     function renderParentReport(plan, d, draft) {
       const lang = state.parentLang, st = plan.student, sps = planSps(plan), sc = d.scores;
-      const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
+      const _modMeta = getPlanModuleMeta(plan);
+      const prefix = `ASA-2026-DSE-MATH-${_modMeta.code}-${plan.subIds[0]}`;
       const weak = sps.filter(sp => sc[sp.id] <= 3);
       const nQ = d.mcItems.length + d.practiceItems.length, marks = d.mcItems.length * 2 + d.practiceItems.reduce((a, q) => a + q.marks, 0), mins = Math.round(marks * 1.5);
       const avgBeforeNum = sps.reduce((a, sp) => a + (st.mastery[sp.id] ?? 3), 0) / Math.max(1, sps.length);
@@ -14475,7 +15047,7 @@ Exact JSON schema:
       const avgDiff = avgAfterNum - avgBeforeNum;
       const avgDiffTxt = avgDiff > 0.05 ? `+${avgDiff.toFixed(1)}` : avgDiff < -0.05 ? avgDiff.toFixed(1) : (lang === "en" ? "Steady" : zhText("持平"));
       const avgDiffCls = avgDiff > 0.05 ? "up" : avgDiff < -0.05 ? "down" : "";
-      const course = { zh: zhText(`HKDSE 數學（必修部分）· ${st.moi === "EMI" ? "英文授課" : "中文授課"}`), en: `HKDSE Mathematics (Compulsory Part) · ${st.moi === "EMI" ? "English medium" : "Chinese medium"}` };
+      const course = { zh: zhText(`${_modMeta.courseZh} · ${st.moi === "EMI" ? "英文授課" : "中文授課"}`), en: `${_modMeta.courseEn} · ${st.moi === "EMI" ? "English medium" : "Chinese medium"}` };
       const val = (o) => lang === "en" ? o.en : lang === "zh" ? zhText(o.zh) : `${zhText(o.zh)}<span class="sub-en">${o.en}</span>`;
       const hasCjk = /[\u4e00-\u9fff]/.test(d.summary);
       const noteLabel = (lang === "en" && hasCjk) ? pr("noteOrig", "en") : pr("note", lang);
@@ -15485,7 +16057,8 @@ Exact JSON schema:
       let iframe = null;
       try {
         await _ensurePdfLibs();
-        const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
+        const _modMeta = getPlanModuleMeta(plan);
+      const prefix = `ASA-2026-DSE-MATH-${_modMeta.code}-${plan.subIds[0]}`;
         const filename = _buildPdfFilename(plan, docTag, suffix);
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
@@ -15696,6 +16269,10 @@ Exact JSON schema:
       showToast(tr("toastAdminPwUpdated"));
     });
 
+    $("moduleFilterGroup")?.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      state.moduleFilter = b.dataset.mod || "ALL";
+      renderStep1();
+    }));
     $("topicSelect").addEventListener("change", e => { state.topicCode = e.target.value; renderSubpoints(); });
     $("recommendBtn").addEventListener("click", () => { recommend(); showToast(tr("toastRecommend")); });
     $("goStep2Btn").addEventListener("click", () => {
@@ -16192,7 +16769,7 @@ Exact JSON schema:
       syncRoleUI();
       promoCtrl.openModalOnce();
     }
-    detectLocalLiveProxy().finally(() => {
+    Promise.allSettled([detectLocalLiveProxy(), loadOpenCodeBanks()]).finally(() => {
       runAgent2(true).then(() => {
         const step = Number(initQs.get("step")) || (state.user?.role === "ta" ? 3 : 1);
         if (initQs.get("booklet")) state.booklet = initQs.get("booklet");

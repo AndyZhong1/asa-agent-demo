@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.1",
+  "source": "OpenCode v2 (GLM-5.2 + SymPy + DeepSeek-V4.1-Flash-1017 verified)",
+  "updated_hkt": "2026-12-25 17:01 HKT",
+  "units": [
+    {
+      "unit_id": "S4_MATH_QUAD",
+      "module": "CP",
+      "file": "S4_MATH_QUAD.json",
+      "l3_count": 7,
+      "l4_count": 23,
+      "question_count": 161,
+      "mc_count": 69,
+      "open_count": 92,
+      "integrated_count": 15,
+      "updated_hkt": "2026-12-25 17:01 HKT"
+    }
+  ]
+}
