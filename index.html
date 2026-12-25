@@ -2766,7 +2766,7 @@ html[data-theme="dark"] .btn-ai-mini {
               </div>
               <div id="customUrlWrap" class="hidden md:col-span-3">
                 <label for="customBaseUrl" class="t-label block mb-1" data-i18n="customUrlLabel">代理或端點網址</label>
-                <input id="customBaseUrl" type="text" placeholder="https://asa-scnet-proxy.workers.dev" class="field font-mono text-[12px]" />
+                <input id="customBaseUrl" type="text" placeholder="https://asa-api.9993335.xyz" class="field font-mono text-[12px]" />
               </div>
               <div id="customModelWrap" class="hidden md:col-span-5">
                 <label for="customModel" class="t-label block mb-1" data-i18n="customModelLabel">模型名稱</label>
@@ -10939,7 +10939,7 @@ html[data-theme="dark"] .btn-ai-mini {
     // Public GitHub Pages security: ZERO real API keys or plaintext passwords are stored here.
     // To route live generations through SCNet.AI securely, deploy backend-proxy/scnet-worker.js
     // to Cloudflare Workers (storing SCNET_API_KEY in Worker Secrets) and set its URL below.
-    const INTERNAL_AI_PROXY_URL = "";
+    const INTERNAL_AI_PROXY_URL = "https://asa-api.9993335.xyz";
     const INTERNAL_AI_DEFAULT_MODEL = "DeepSeek-V4.1-Flash-1017";
     const MULTIMODAL_MODELS = new Set(["DeepSeek-V4.1-Flash-1017", "Qwen3.8-Flash", "Qwen3.8-Max", "Kimi-K3", "Qwen3.7-Plus", "Qwen3.7-Max"]);
     const isMultimodalModel = m => MULTIMODAL_MODELS.has(String(m || "").trim());
@@ -11032,7 +11032,15 @@ html[data-theme="dark"] .btn-ai-mini {
     function loadSavedProxyCfg() {
       try {
         const raw = localStorage.getItem(PROXY_CFG_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (INTERNAL_AI_PROXY_URL && !parsed.explicitSandbox && !parsed.url) {
+              return { engine: "scnet_proxy", url: INTERNAL_AI_PROXY_URL, model: parsed.model || INTERNAL_AI_DEFAULT_MODEL };
+            }
+            return parsed;
+          }
+        }
       } catch {}
       return { engine: INTERNAL_AI_PROXY_URL ? "scnet_proxy" : "sandbox", url: INTERNAL_AI_PROXY_URL, model: INTERNAL_AI_DEFAULT_MODEL };
     }
