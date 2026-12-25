@@ -11600,7 +11600,11 @@ html[data-theme="dark"] .s1-empty-card {
       if (str == null || str === "") return "";
       const resolved = resolveTokens(str, lang || "bi");
       let s = esc(lang === "emi" ? resolved : zhText(resolved));
-      s = s.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g, (_, n, d) => `<span class="mfrac"><span class="num">${n}</span><span class="den">${d}</span></span>`);
+      for (let _fi = 0; _fi < 3; _fi++) {
+        const next = s.replace(/\[\[frac:([^|\[\]]+)\|([^\[\]]+)\]\]/g, (_, n, d) => `<span class="mfrac"><span class="num">${n}</span><span class="den">${d}</span></span>`);
+        if (next === s) break;
+        s = next;
+      }
       s = applySqrt(s);
       s = s.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>").replace(/\^(-?[A-Za-z0-9]+)/g, "<sup>$1</sup>").replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>");
       s = s.replace(/(^|[\s(=,>±⇒;:\[])-(?=[\s\d(A-Za-zα-ω√])/g, "$1−");
@@ -14636,6 +14640,11 @@ html[data-theme="dark"] .s1-empty-card {
         // Case F: rhs wraps a prose conjunction into equation with long CJK
         if (cjkCount(rhs) >= 12) {
           out.push([`${lhs} ${op} ${rhs}`, "__FULL__", "", tag]);
+          return;
+        }
+        // Case G: AI put '=' between two complete equations/inequalities -> use '⇒'
+        if (op === "=" && HAS_MATH_OP_RE.test(lhs) && HAS_MATH_OP_RE.test(rhs)) {
+          out.push([lhs, "⇒", rhs, tag]);
           return;
         }
         out.push([lhs, op, rhs, tag]);
