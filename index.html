@@ -10437,7 +10437,7 @@ html[data-theme="dark"] .s1-empty-card {
         betaBadge: "內測公告",
         betaTitle: "產品內測中，歡迎體驗",
         betaP1: "知星數理 ASA 目前處於內測階段，接下來展示的是真實備課工作台的演示版。",
-        betaP2: "頁面中的學生檔案與示例均為演示數據，僅供體驗教學流程與互動。",
+        betaP2: "頁面中的學生檔案與示例均為演示數據，僅供體驗教學流程與互動。內測期間會匿名記錄 AI 提示詞、生成結果及錯誤診斷以持續改進品質（不保存原上傳檔案及個人私隱）。",
         betaOk: "知道了，開始了解",
         langSwitchAria: "介面語言",
         themeLabel: "外觀主題",
@@ -10792,7 +10792,7 @@ html[data-theme="dark"] .s1-empty-card {
         betaBadge: "内测公告",
         betaTitle: "产品内测中，欢迎体验",
         betaP1: "知星数理 ASA 当前处于内测阶段，接下来展示的是真实备课工作台的演示版。",
-        betaP2: "页面中的学生档案与示例均为演示数据，仅供体验教学流程与交互。",
+        betaP2: "页面中的学生档案与示例均为演示数据，仅供体验教学流程与交互。内测期间会匿名记录 AI 提示词、生成结果及错误诊断以持续改进质量（不保存原上传文件及个人隐私）。",
         betaOk: "知道了，开始了解",
         langSwitchAria: "界面语言",
         themeLabel: "外观主题",
@@ -11147,7 +11147,7 @@ html[data-theme="dark"] .s1-empty-card {
         betaBadge: "Beta Notice",
         betaTitle: "In private beta — welcome to preview",
         betaP1: "AstraSight Academy (ASA) is currently in beta. What follows is an interactive demo of the real prep studio.",
-        betaP2: "All student profiles and examples shown are sample data for exploring the teaching workflow.",
+        betaP2: "All student profiles and examples shown are sample data for exploring the teaching workflow. During beta, anonymous prompt/output quality logs and error diagnostics are collected without storing raw uploaded files or personal data.",
         betaOk: "Got it, explore",
         langSwitchAria: "Interface language",
         themeLabel: "Appearance",
@@ -14629,12 +14629,18 @@ html[data-theme="dark"] .s1-empty-card {
           }
         }
         renderImagePreview(kind);
+        uatTrack("file_upload_ok", "info", info.kind || "file", {
+          kind: info.kind, name: String(info.name || "").slice(0, 80),
+          sizeMB: Number(((info.sizeBytes || 0) / (1024 * 1024)).toFixed(2)),
+          pages: info.pageCount || null, textLen: (info.text || "").length, imgCount: (info.images || []).length
+        });
         showToast(tr("toastImgAdded", info.name, info.meta || ""), 3600);
         if (info.legacyDoc) showToast(tr("toastDocLegacy"), 4800);
         if (isLiveConfigured() && info.images?.length && !isMultimodalModel(state.customModel)) {
           showToast(tr("toastImgTextOnly"), 3800);
         }
       } catch (err) {
+        uatTrack("file_upload_fail", "error", err?.message || "upload-error", { kind, err: String(err?.message || err) });
         if (err && err.message === "FILE_TOO_LARGE") showToast(tr("toastFileTooLarge", err.mb), 4200);
         else if (err && err.message === "UNSUPPORTED_TYPE") showToast(tr("toastFileUnsupported"), 3800);
         else showToast(tr("toastImgTooBig"), 3800);
@@ -14799,7 +14805,127 @@ html[data-theme="dark"] .s1-empty-card {
       throw new Error("Invalid JSON output");
     }
 
-    async function requestLiveJson({ sys, userText, imageDataUrl = null, imageDataUrls = null, maxTokens = 4096, temperature = 0.35, enableThinking = false, modelOverride = null, timeoutMs = 88000 }) {
+    // ==================== BETA UAT TELEMETRY & DOM SELF-AUDIT ====================
+    const UAT_SID_KEY = "asa_uat_sid_v1";
+    const _getUatSessionId = () => {
+      try {
+        let sid = sessionStorage.getItem(UAT_SID_KEY);
+        if (!sid) {
+          sid = (typeof crypto !== "undefined" && crypto.randomUUID)
+            ? crypto.randomUUID().slice(0, 12)
+            : (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+          sessionStorage.setItem(UAT_SID_KEY, sid);
+        }
+        return sid;
+      } catch { return "nosession"; }
+    };
+    const _uatBuf = [];
+    let _uatTimer = null;
+    function _flushUatEvents() {
+      if (!_uatBuf.length) return;
+      if (state.engine !== "scnet_proxy") { _uatBuf.length = 0; return; }
+      const proxyUrl = (state.customBaseUrl || INTERNAL_AI_PROXY_URL).trim().replace(/\/+$/, "");
+      if (!proxyUrl) { _uatBuf.length = 0; return; }
+      const batch = _uatBuf.splice(0, 10);
+      try {
+        fetch(`${proxyUrl}/telemetry`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-ASA-Client": "asa-workbench" },
+          body: JSON.stringify({ sessionId: _getUatSessionId(), role: state.user?.role || "anon", events: batch }),
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+      if (_uatBuf.length) {
+        clearTimeout(_uatTimer);
+        _uatTimer = setTimeout(_flushUatEvents, 1200);
+      }
+    }
+    function uatTrack(eventType, severity = "info", message = "", detail = null) {
+      try {
+        if (state.engine !== "scnet_proxy") return;
+        _uatBuf.push({
+          eventType: String(eventType || "event").slice(0, 48),
+          severity,
+          step: state.step || null,
+          moi: state.moi || "",
+          edition: state.edition || "",
+          topic: state.topicCode || "",
+          message: String(message || "").slice(0, 400),
+          detail: detail || null,
+          viewport: `${window.innerWidth}x${window.innerHeight}`
+        });
+        if (_uatBuf.length > 30) _uatBuf.splice(0, _uatBuf.length - 30);
+        clearTimeout(_uatTimer);
+        const delay = (severity === "error" || severity === "warn") ? 400 : 4500;
+        _uatTimer = setTimeout(_flushUatEvents, delay);
+      } catch {}
+    }
+    window.addEventListener("error", e => {
+      uatTrack("js_error", "error", e?.message || "Script error", {
+        file: String(e?.filename || "").slice(-80), line: e?.lineno || 0, col: e?.colno || 0,
+        stack: String(e?.error?.stack || "").slice(0, 600)
+      });
+    });
+    window.addEventListener("unhandledrejection", e => {
+      uatTrack("unhandled_rejection", "error", String(e?.reason?.message || e?.reason || "Promise rejection").slice(0, 200), {
+        stack: String(e?.reason?.stack || "").slice(0, 600)
+      });
+    });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") _flushUatEvents(); });
+    window.addEventListener("pagehide", _flushUatEvents);
+
+    let _auditTimer = null;
+    function auditRenderedDom(scope) {
+      clearTimeout(_auditTimer);
+      _auditTimer = setTimeout(() => {
+        try {
+          if (state.engine !== "scnet_proxy") return;
+          const isNotes = scope === "notes";
+          const plan = activePlan();
+          const deliv = state.delivery;
+          if (isNotes && (!plan || plan.engine !== "scnet_proxy")) return;
+          if (!isNotes && (!deliv || deliv.engine !== "scnet_proxy")) return;
+          const root = $(isNotes ? "lessonPlanStack" : "deliveryStack");
+          if (!root) return;
+          const clone = root.cloneNode(true);
+          clone.querySelectorAll(".no-print, .sheet-tools").forEach(el => el.remove());
+          const printTxt = clone.innerText || clone.textContent || "";
+          const anomalies = [];
+          const details = { scope, booklet: isNotes ? "notes" : state.booklet };
+          const overflowX = document.documentElement.scrollWidth > window.innerWidth + 2;
+          if (overflowX) { anomalies.push("overflowX"); details.sw = document.documentElement.scrollWidth; details.iw = window.innerWidth; }
+          const badOps = [...root.querySelectorAll("table.eq td.op")].map(td => td.innerText.trim()).filter(t => t.length > 2);
+          if (badOps.length) { anomalies.push("badOps"); details.badOps = badOps.slice(0, 5); }
+          if (/\[\[frac:|\{\{and\}\}|\{\{or\}\}|\bundefined\b|\bNaN\b/.test(printTxt)) { anomalies.push("rawTokens"); }
+          const checkEmi = (isNotes && state.moi === "EMI") || (!isNotes && state.booklet !== "parent" && state.moi === "EMI") || (!isNotes && state.booklet === "parent" && state.parentLang === "en");
+          if (checkEmi) {
+            const cjk = printTxt.match(/[\u4e00-\u9fff]+/g) || [];
+            if (cjk.length) { anomalies.push("emiCjkLeak"); details.cjkSample = cjk.slice(0, 6); }
+          }
+          if (isNotes && state.edition === "student") {
+            const leakNodes = root.querySelectorAll(".ans-blank, .self-check-box, .ans-line, .rm-head, .rm-body").length;
+            if (leakNodes > 0 || /\[[1-3][MA]\]|Answer\.|Remarks/.test(printTxt)) {
+              anomalies.push("studentLeak"); details.leakNodes = leakNodes;
+            }
+          }
+          if (!isNotes && state.booklet === "parent" && /取得\s*\d+\s*分/.test(printTxt)) {
+            anomalies.push("hwScoredConfusion");
+          }
+          if (anomalies.length) {
+            uatTrack("dom_audit_anomaly", "warn", anomalies.join(","), details);
+          } else {
+            uatTrack("render_ok", "info", scope, {
+              booklet: details.booklet,
+              drills: isNotes ? (plan.drills?.length || 0) : undefined,
+              mc: !isNotes ? (deliv.mcItems?.length || 0) : undefined,
+              shortQ: !isNotes ? (deliv.practiceItems?.length || 0) : undefined
+            });
+          }
+        } catch {}
+      }, 280);
+    }
+
+    async function requestLiveJson({ sys, userText, imageDataUrl = null, imageDataUrls = null, maxTokens = 4096, temperature = 0.35, enableThinking = false, modelOverride = null, timeoutMs = 88000, traceAction = "ai_call" }) {
       const t0 = performance.now();
       const model = (modelOverride || state.customModel || INTERNAL_AI_DEFAULT_MODEL).trim();
       const rawImgs = Array.isArray(imageDataUrls) ? imageDataUrls : (imageDataUrl ? [imageDataUrl] : []);
@@ -14823,9 +14949,25 @@ html[data-theme="dark"] .s1-empty-card {
         if (state.engine === "scnet_proxy") {
           const proxyUrl = (state.customBaseUrl || INTERNAL_AI_PROXY_URL).trim().replace(/\/+$/, "");
           if (!proxyUrl) throw new Error("Proxy URL not configured");
+          const metaObj = {
+            role: state.user?.role || "anon",
+            action: traceAction,
+            step: state.step,
+            moi: state.moi,
+            edition: state.edition,
+            topic: state.topicCode,
+            subIds: (state.selectedIds || []).slice(0, 6),
+            fileMeta: ((state.step === 3 ? state.s3Image : state.refImage)?.meta || "").slice(0, 160)
+          };
+          const metaHdr = encodeURIComponent(JSON.stringify(metaObj));
           resp = await fetch(proxyUrl, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "X-ASA-Client": "asa-workbench" },
+            headers: {
+              "Content-Type": "application/json",
+              "X-ASA-Client": "asa-workbench",
+              "X-ASA-Session": _getUatSessionId(),
+              "X-ASA-Meta": metaHdr
+            },
             body: JSON.stringify(bodyPayload),
             signal: ctrl.signal
           });
@@ -15013,9 +15155,9 @@ Exact JSON schema:
 Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE Sec A2 solid, Q3–Q5 Sec B multi-step / parameter restrictions, Q6–Q8 Grade 5*/5** cross-skill challenge).`;
 
       const [rA, rB, rC] = await Promise.allSettled([
-        requestLiveJson({ sys: sysA, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 3600, temperature: 0.35, enableThinking: false }),
-        requestLiveJson({ sys: sysB, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 6600, temperature: 0.35, enableThinking: false }),
-        requestLiveJson({ sys: sysC, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 6800, temperature: 0.35, enableThinking: false })
+        requestLiveJson({ sys: sysA, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 3600, temperature: 0.35, enableThinking: false, traceAction: "notes_part12" }),
+        requestLiveJson({ sys: sysB, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 6600, temperature: 0.35, enableThinking: false, traceAction: "notes_part3" }),
+        requestLiveJson({ sys: sysC, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 6800, temperature: 0.35, enableThinking: false, traceAction: "notes_part4" })
       ]);
 
       if (rA.status === "rejected" && rB.status === "rejected" && rC.status === "rejected") {
@@ -15215,7 +15357,7 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ste
         original_question: { cmi: cur.q?.cmi || "", emi: cur.q?.emi || "", marks: cur.marks || 4 },
         reference_excerpt: refText || undefined
       });
-      const res = await requestLiveJson({ sys, userText, imageDataUrls: refImgs, maxTokens: 1800, temperature: 0.45, enableThinking: false, timeoutMs: 45000 });
+      const res = await requestLiveJson({ sys, userText, imageDataUrls: refImgs, maxTokens: 1800, temperature: 0.45, enableThinking: false, timeoutMs: 45000, traceAction: "reparam_q" });
       const dr = res.data || {};
       const nextQ = cleanPair(dr.q);
       if (!nextQ.cmi && !nextQ.emi) throw new Error("Empty question");
@@ -15254,7 +15396,7 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ste
         avoid_questions: (avoidStems || []).slice(0, 10),
         reference_excerpt: refText || undefined
       });
-      const res = await requestLiveJson({ sys, userText, imageDataUrls: refImgs, maxTokens: 1800, temperature: 0.55, enableThinking: false, timeoutMs: 45000 });
+      const res = await requestLiveJson({ sys, userText, imageDataUrls: refImgs, maxTokens: 1800, temperature: 0.55, enableThinking: false, timeoutMs: 45000, traceAction: "swap_q" });
       const dr = res.data || {};
       const nextQ = cleanPair(dr.q);
       if (!nextQ.cmi && !nextQ.emi) throw new Error("Empty question");
@@ -15349,8 +15491,8 @@ Exact JSON schema:
   ]
 }
 Requirements: EXACTLY 9 DISTINCT questions progressing from solid Sec A2 to Sec B multi-step and 2–3 Grade 5*/5** challenge problems.`;
-        jobs.push(requestLiveJson({ sys: sysMC, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 3400, temperature: 0.35, enableThinking: false }));
-        jobs.push(requestLiveJson({ sys: sysShort, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 7000, temperature: 0.35, enableThinking: false }));
+        jobs.push(requestLiveJson({ sys: sysMC, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 3400, temperature: 0.35, enableThinking: false, traceAction: "hw_mc" }));
+        jobs.push(requestLiveJson({ sys: sysShort, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 7000, temperature: 0.35, enableThinking: false, traceAction: "hw_short" }));
       } else {
         jobs.push(Promise.resolve({ skipped: true }));
         jobs.push(Promise.resolve({ skipped: true }));
@@ -15375,7 +15517,8 @@ Exact JSON schema:
         imageDataUrls: s3Imgs,
         maxTokens: 2000,
         temperature: 0.35,
-        enableThinking: false
+        enableThinking: false,
+        traceAction: "parent_report"
       }));
 
       const [rMC, rShort, rRpt] = await Promise.allSettled(jobs);
@@ -15429,6 +15572,7 @@ Exact JSON schema:
           ov = r.overlay;
           if (ov.partialWarning) showToast(tr("toastLivePartial", ov.partialWarning), 4200);
         } catch (err) {
+          uatTrack("live_fallback", "warn", err?.message || "notes-fallback", { step: 2, hasFile: Boolean(refAtt) });
           ov = buildSandbox(st, sps, mergedBrief, mergedPrefs, noteItems);
           engineUsed = "sandbox";
           showToast(tr("toastLiveFallback", err.message), 4500);
@@ -16319,6 +16463,7 @@ Exact JSON schema:
 
       $("lessonPlanStack").innerHTML = html;
       wireLessonPlan(plan);
+      auditRenderedDom("notes");
     }
 
     function wireLessonPlan(plan) {
@@ -16695,6 +16840,7 @@ Exact JSON schema:
           else showToast(tr("toastDelivLiveDone"));
           return;
         } catch (err) {
+          uatTrack("live_fallback", "warn", err?.message || "delivery-fallback", { step: 3, hasFile: Boolean(s3Att) });
           setDeliveryStatus("", false);
           showToast(tr("toastLiveFallback", err.message), 4200);
         } finally {
@@ -16824,6 +16970,7 @@ Exact JSON schema:
       } else {
         $("deliveryStack").innerHTML = renderParentReport(plan, d, draft);
       }
+      auditRenderedDom("delivery");
     }
 
     function wireSwaps() {
@@ -18061,7 +18208,9 @@ Exact JSON schema:
 
         const blob = pdf.output("blob");
         await _deliverPdfBlob(blob, filename, pdfPage);
+        uatTrack("pdf_export_ok", "info", docTag, { docTag, bytes: blob.size, pages: pdfPage });
       } catch (err) {
+        uatTrack("pdf_export_fail", "error", err?.message || "pdf-fail", { docTag, err: String(err?.message || err) });
         console.error("[ASA PDF export failed]", err);
         showToast(tr("pdfFail"), 4500);
       } finally {
@@ -18111,7 +18260,7 @@ Exact JSON schema:
       btn.disabled = true; btn.textContent = "…";
       try {
         if (!isLiveConfigured()) throw new Error(tr("toastKeyMissing"));
-        const res = await requestLiveJson({ sys: "Reply JSON only: {\"status\":\"ok\"}", userText: "Ping", maxTokens: 256, temperature: 0, enableThinking: false, timeoutMs: 25000 });
+        const res = await requestLiveJson({ sys: "Reply JSON only: {\"status\":\"ok\"}", userText: "Ping", maxTokens: 256, temperature: 0, enableThinking: false, timeoutMs: 25000, traceAction: "admin_ping" });
         showToast(tr("toastTestOk", res.model, res.elapsedMs), 3800);
         const cs = $("adminConnStatus"); if (cs) cs.textContent = `${res.model} · ${res.elapsedMs} ms ✓`;
       } catch (err) {
