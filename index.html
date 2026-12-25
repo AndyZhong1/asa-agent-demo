@@ -3540,7 +3540,7 @@ html[data-theme="dark"] .s1-empty-card {
 
           <div class="lg:col-span-7 card p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="t-label" data-i18n="adminEngineTitle">內部生成服務設定（SCNet.AI · 預設 GLM-5.2）</span>
+              <span class="t-label" data-i18n="adminEngineTitle">內部生成服務設定（SCNet.AI · 預設 DeepSeek-V4.1-Flash-1017 多模態）</span>
               <span id="adminConnStatus" class="text-[11.5px] t-muted"></span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
@@ -11579,14 +11579,15 @@ html[data-theme="dark"] .s1-empty-card {
     function applySqrt(s) {
       let out = "", i = 0;
       while (i < s.length) {
-        if (s[i] === "√") {
+        if (s[i] === "√" || s[i] === "∛" || s[i] === "∜") {
+          const rad = s[i];
           if (s[i + 1] === "(") {
             let depth = 0, j = i + 1;
             for (; j < s.length; j++) { if (s[j] === "(") depth++; else if (s[j] === ")") { depth--; if (depth === 0) break; } }
-            if (j < s.length) { out += `<span class="msqrt">√<span class="mrad">${applySqrt(s.slice(i + 2, j))}</span></span>`; i = j + 1; continue; }
+            if (j < s.length) { out += `<span class="msqrt">${rad}<span class="mrad">${applySqrt(s.slice(i + 2, j))}</span></span>`; i = j + 1; continue; }
           } else {
             const m = s.slice(i + 1).match(/^[0-9A-Za-zα-ω]+/);
-            if (m) { out += `<span class="msqrt">√<span class="mrad">${m[0]}</span></span>`; i += 1 + m[0].length; continue; }
+            if (m) { out += `<span class="msqrt">${rad}<span class="mrad">${m[0]}</span></span>`; i += 1 + m[0].length; continue; }
           }
         }
         out += s[i]; i++;
@@ -11701,17 +11702,20 @@ html[data-theme="dark"] .s1-empty-card {
 
     function fmtMath(str, lang) {
       if (str == null || str === "") return "";
-      const resolved = resolveTokens(str, lang || "bi");
+      const resolved = cleanLatexToMarkup(resolveTokens(str, lang || "bi"));
       const safe = lang === "emi" ? sanitizeEmiText(resolved) : zhText(resolved);
       let s = esc(safe);
-      for (let _fi = 0; _fi < 3; _fi++) {
+      for (let _fi = 0; _fi < 5; _fi++) {
         const next = s.replace(/\[\[frac:([^|\[\]]+)\|([^\[\]]+)\]\]/g, (_, n, d) => `<span class="mfrac"><span class="num">${n}</span><span class="den">${d}</span></span>`);
         if (next === s) break;
         s = next;
       }
       s = applySqrt(s);
-      s = s.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>").replace(/\^(-?[A-Za-z0-9]+)/g, "<sup>$1</sup>").replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>");
-      s = s.replace(/(^|[\s(=,>±⇒;:\[])-(?=[\s\d(A-Za-zα-ω√])/g, "$1−");
+      s = s.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
+           .replace(/\^(-?[A-Za-z0-9]+)/g, "<sup>$1</sup>")
+           .replace(/_\(([^)]+)\)/g, "<sub>$1</sub>")
+           .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>");
+      s = s.replace(/(^|[\s(=,>±⇒;:\[])-(?=[\s\d(A-Za-zα-ω√∛∜])/g, "$1−");
       s = s.replace(/([\s\d\])])(且|或|及)(?=[\s\dA-Za-z(−\-])/g, `$1<span class="cjk-op">$2</span>`);
       s = s.replace(/(<\/sup>|<\/sub>)\s*=\s*(?=[−\-]?\d+(?:[.,)\s]|$))/g, "$1&nbsp;=&nbsp;");
       return s;
@@ -12533,7 +12537,7 @@ html[data-theme="dark"] .s1-empty-card {
     // to Cloudflare Workers (storing SCNET_API_KEY in Worker Secrets) and set its URL below.
     const INTERNAL_AI_PROXY_URL = "https://asa-api.9993335.xyz";
     const INTERNAL_AI_DEFAULT_MODEL = "DeepSeek-V4.1-Flash-1017";
-    const INTERNAL_AI_VERIFIER_MODEL = "GLM-5.2";
+    const INTERNAL_AI_VERIFIER_MODEL = "Qwen3.8-Max";
     const MULTIMODAL_MODELS = new Set(["DeepSeek-V4.1-Flash-1017", "Qwen3.8-Flash", "Qwen3.8-Max", "Kimi-K3", "Qwen3.7-Plus", "Qwen3.7-Max"]);
     const isMultimodalModel = m => MULTIMODAL_MODELS.has(String(m || "").trim());
     const SESSION_KEY = "asa_session_v1";
@@ -14726,35 +14730,100 @@ html[data-theme="dark"] .s1-empty-card {
 
     // ==================== LESSON GENERATOR ====================
     // ==================== MATH & JSON NORMALIZERS (LIVE GENAI) ====================
-    function sanitizeAiMath(val) {
+    function cleanLatexToMarkup(val) {
       if (val == null) return "";
       let s = String(val);
-      // Replace LaTeX fractions iteratively (handles simple nested cases)
-      for (let k = 0; k < 4; k++) {
-        const next = s.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, "[[frac:$1|$2]]");
+      if (!s) return "";
+      // 1. Rescue control characters produced when JSON.parse swallows single-backslash LaTeX (\f, \b, \t, \r)
+      s = s.replace(/\x0c(?=(?:rac|orall)\b)/g, "\\f")
+           .replace(/\x08(?=(?:ackslash|eta|inom|ig[glr]?|oxed|ecause|ar|ot)\b)/g, "\\b")
+           .replace(/\x09(?=(?:imes|heta|an|ext(?:bf|it|rm|sf|tt)?|frac|riangle|au|herefore|o(?=\s|[^a-zA-Z]|$))\b)/g, "\\t")
+           .replace(/\x0d(?=(?:ight(?:arrow|harpoondown|harpoonup)?|ho|m|ceil|floor)\b)/g, "\\r")
+           .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "");
+      // 2. Strip LaTeX wrappers, delimiters, \backslash, sizing prefixes, and known function backslashes
+      s = s.replace(/\\backslash\s*/g, "")
+           .replace(/\$\$/g, "").replace(/\$/g, "")
+           .replace(/\\\(|\\\)|\\\[|\\\]/g, "")
+           .replace(/\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle|scriptstyle|limits|nolimits|rm|bf|it|cal)\b/g, "");
+      for (let k = 0; k < 3; k++) {
+        const next = s.replace(/\\(?:text|textrm|textbf|textit|mathrm|mathbf|mathit|mathsf|mathtt|operatorname|mbox|hbox|boxed|overline)\{([^{}]*)\}/g, "$1");
         if (next === s) break;
         s = next;
       }
-      s = s.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
-           .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, "√($1)")
-           .replace(/\\text\{([^{}]*)\}/g, "$1")
-           .replace(/\\mathrm\{([^{}]*)\}/g, "$1")
-           .replace(/\\left|\\right/g, "")
-           .replace(/\\pm/g, "±").replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\div/g, "÷")
-           .replace(/\\leq|\\le/g, "≤").replace(/\\geq|\\ge/g, "≥").replace(/\\neq|\\ne/g, "≠")
-           .replace(/\\approx/g, "≈").replace(/\\equiv/g, "≡").replace(/\\in/g, "∈")
-           .replace(/\\Delta/g, "Δ").replace(/\\alpha/g, "α").replace(/\\beta/g, "β").replace(/\\theta/g, "θ")
-           .replace(/\\Leftrightarrow/g, "⇔").replace(/\\Rightarrow/g, "⇒").replace(/\\rightarrow|\\to/g, "→")
-           .replace(/\\log_\{([^{}]+)\}/g, "log_$1").replace(/\\log/g, "log")
-           .replace(/\\,/g, " ").replace(/\\;/g, " ").replace(/\\quad/g, " ")
-           .replace(/\\([()\[\]])/g, "")
-           .replace(/\$\$/g, "").replace(/\$/g, "")
-           .replace(/([A-Za-z0-9)\]])\s*且\s*(?=[A-Za-z0-9(−\-])/g, "$1 及 ")
+      s = s.replace(/\\(log|ln|lg|sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|lim|max|min|det|gcd|lcm|mod|deg|arg|exp)\b/g, "$1");
+      // 3. Convert roots, binomials, operators, geometry symbols, arrows, and Greek letters BEFORE fractions
+      for (let k = 0; k < 3; k++) {
+        const next = s.replace(/\\sqrt\[3\]\{([^{}]+)\}/g, "∛($1)")
+                      .replace(/\\sqrt\[4\]\{([^{}]+)\}/g, "∜($1)")
+                      .replace(/\\sqrt\[([^\[\]]+)\]\{([^{}]+)\}/g, "^($1)√($2)")
+                      .replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
+                      .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, "√($1)");
+        if (next === s) break;
+        s = next;
+      }
+      s = s.replace(/\\binom\{([^{}]+)\}\{([^{}]+)\}/g, "C($1, $2)")
+           .replace(/\\pm/g, "±").replace(/\\mp/g, "∓").replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\div/g, "÷").replace(/\\ast/g, "*")
+           .replace(/\\leqslant|\\leq|\\le(?![a-zA-Z])/g, "≤")
+           .replace(/\\geqslant|\\geq|\\ge(?![a-zA-Z])/g, "≥")
+           .replace(/\\neq|\\ne(?![a-zA-Z])/g, "≠")
+           .replace(/\\approx/g, "≈").replace(/\\equiv/g, "≡").replace(/\\sim/g, "~").replace(/\\propto/g, "∝")
+           .replace(/\\notin/g, "∉").replace(/\\in(?![a-zA-Z])/g, "∈")
+           .replace(/\\subseteq/g, "⊆").replace(/\\subset/g, "⊂")
+           .replace(/\\cup/g, "∪").replace(/\\cap/g, "∩")
+           .replace(/\\emptyset|\\varnothing/g, "∅")
+           .replace(/\\forall/g, "∀").replace(/\\exists/g, "∃").replace(/\\infty/g, "∞")
+           .replace(/\\angle/g, "∠").replace(/\\triangle/g, "△").replace(/\\perp/g, "⊥").replace(/\\parallel/g, "∥").replace(/\\cong/g, "≅")
+           .replace(/\\therefore/g, "∴").replace(/\\because/g, "∵")
+           .replace(/\\circ|\\degree/g, "°")
+           .replace(/\\Leftrightarrow|\\iff/g, "⇔")
+           .replace(/\\Rightarrow|\\implies/g, "⇒")
+           .replace(/\\Leftarrow/g, "⇐")
+           .replace(/\\leftrightarrow/g, "↔")
+           .replace(/\\rightarrow|\\to(?![a-zA-Z])/g, "→")
+           .replace(/\\leftarrow|\\gets/g, "←")
+           .replace(/\\mapsto/g, "↦")
+           .replace(/\\ldots|\\cdots|\\dots/g, "…")
+           .replace(/\\Delta/g, "Δ").replace(/\\Sigma/g, "Σ").replace(/\\Omega/g, "Ω").replace(/\\Phi/g, "Φ").replace(/\\Psi/g, "Ψ").replace(/\\Theta/g, "Θ").replace(/\\Lambda/g, "Λ").replace(/\\Pi/g, "Π").replace(/\\Gamma/g, "Γ")
+           .replace(/\\alpha/g, "α").replace(/\\beta/g, "β").replace(/\\gamma/g, "γ").replace(/\\delta/g, "δ")
+           .replace(/\\varepsilon|\\epsilon/g, "ε").replace(/\\zeta/g, "ζ").replace(/\\eta/g, "η").replace(/\\vartheta|\\theta/g, "θ")
+           .replace(/\\kappa/g, "κ").replace(/\\lambda/g, "λ").replace(/\\mu/g, "μ").replace(/\\nu/g, "ν").replace(/\\xi/g, "ξ")
+           .replace(/\\pi/g, "π").replace(/\\rho/g, "ρ").replace(/\\sigma/g, "σ").replace(/\\tau/g, "τ")
+           .replace(/\\varphi|\\phi/g, "φ").replace(/\\chi/g, "χ").replace(/\\psi/g, "ψ").replace(/\\omega/g, "ω");
+      // 4. Convert fractions iteratively (nested + shorthand \frac12)
+      for (let k = 0; k < 5; k++) {
+        const next = s.replace(/\\(?:d|t|c)?frac\{([^{}]+)\}\{([^{}]+)\}/g, "[[frac:$1|$2]]")
+                      .replace(/\\(?:d|t)?frac\s*([0-9A-Za-z])\s*([0-9A-Za-z])(?![A-Za-z0-9])/g, "[[frac:$1|$2]]");
+        if (next === s) break;
+        s = next;
+      }
+      // 5. Degrees, braced super/subscripts, spacing, escaped punctuation
+      s = s.replace(/\^\{°\}|\^°/g, "°");
+      for (let k = 0; k < 2; k++) {
+        const next = s.replace(/\^\{([^{}]+)\}/g, "^($1)")
+                      .replace(/_\{([^{}]+)\}/g, (_, g) => /^[A-Za-z0-9]+$/.test(g) ? `_${g}` : `_(${g})`);
+        if (next === s) break;
+        s = next;
+      }
+      s = s.replace(/\\(?:,|;|:|!|quad|qquad| )/g, " ")
+           .replace(/\\\{/g, "{").replace(/\\\}/g, "}")
+           .replace(/\\%/g, "%").replace(/\\&/g, "&").replace(/\\_/g, "_")
+           .replace(/\\\\/g, " ");
+      // 6. Final zero-leakage sweep for any residual \frac or unknown \command
+      s = s.replace(/\\(?:d|t|c)?frac\{([^{}]+)\}\{([^{}]+)\}/g, "[[frac:$1|$2]]");
+      if (/\\[A-Za-z]+/.test(s)) {
+        s = s.replace(/\\([A-Za-z]+)/g, "$1");
+      }
+      s = s.replace(/[^\S\n]{2,}/g, " ");
+      return s;
+    }
+
+    function sanitizeAiMath(val) {
+      if (val == null) return "";
+      let s = cleanLatexToMarkup(val);
+      s = s.replace(/([A-Za-z0-9)\]])\s*且\s*(?=[A-Za-z0-9(−\-])/g, "$1 及 ")
            .replace(/^且\s+/g, "而 ")
            .replace(/([，,；;])\s*且\s*(?=[A-Za-z0-9(−\-])/g, "$1而 ")
-           .replace(/([，,；;])\s*且\s*/g, "$1而")
-           .replace(/\^\{([^{}]+)\}/g, "^($1)")
-           .replace(/_\{([^{}]+)\}/g, "_$1");
+           .replace(/([，,；;])\s*且\s*/g, "$1而");
       return s.trim();
     }
 
@@ -14871,12 +14940,72 @@ html[data-theme="dark"] .s1-empty-card {
       }
       return sum;
     };
+    function repairJsonLatexEscapes(raw) {
+      const s = String(raw || "");
+      let out = "", i = 0, inString = false;
+      const LATEX_B = /^(?:backslash|beta|binom|big[glr]?|boxed|because|bar|bot)\b/;
+      const LATEX_F = /^(?:frac|forall)\b/;
+      const LATEX_T = /^(?:times|theta|tan|text(?:bf|it|rm|sf|tt)?|tfrac|triangle|tau|therefore|to(?=\s|[^a-zA-Z]|$))/;
+      const LATEX_R = /^(?:right(?:arrow|harpoondown|harpoonup)?|rho|rm|rceil|rfloor)\b/;
+      const LATEX_N = /^(?:neq?|notin|nabla|nu|nmid|natural)\b/;
+      while (i < s.length) {
+        const ch = s[i];
+        if (!inString) {
+          out += ch;
+          if (ch === '"') inString = true;
+          i++;
+          continue;
+        }
+        if (ch === '"') {
+          inString = false;
+          out += ch;
+          i++;
+          continue;
+        }
+        if (ch === "\\" && i + 1 < s.length) {
+          const nxt = s[i + 1];
+          if (nxt === "\\" || nxt === '"' || nxt === "/") {
+            out += ch + nxt;
+            i += 2;
+            continue;
+          }
+          if (nxt === "u" && /^[0-9a-fA-F]{4}$/.test(s.slice(i + 2, i + 6))) {
+            out += s.slice(i, i + 6);
+            i += 6;
+            continue;
+          }
+          if (nxt === "b" || nxt === "f" || nxt === "t" || nxt === "r" || nxt === "n") {
+            const tail = s.slice(i + 1, i + 20);
+            const isLatex = (nxt === "b" && LATEX_B.test(tail))
+              || (nxt === "f" && LATEX_F.test(tail))
+              || (nxt === "t" && LATEX_T.test(tail))
+              || (nxt === "r" && LATEX_R.test(tail))
+              || (nxt === "n" && LATEX_N.test(tail));
+            out += isLatex ? ("\\\\" + nxt) : (ch + nxt);
+            i += 2;
+            continue;
+          }
+          out += "\\\\" + nxt;
+          i += 2;
+          continue;
+        }
+        out += ch;
+        i++;
+      }
+      return out;
+    }
+
     function extractJsonObject(rawText) {
       let cleaned = String(rawText || "").trim();
       cleaned = cleaned.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/i, "").trim();
+      try { return JSON.parse(repairJsonLatexEscapes(cleaned)); } catch {}
       try { return JSON.parse(cleaned); } catch {}
       const first = cleaned.indexOf("{"), last = cleaned.lastIndexOf("}");
-      if (first >= 0 && last > first) return JSON.parse(cleaned.slice(first, last + 1));
+      if (first >= 0 && last > first) {
+        const sub = cleaned.slice(first, last + 1);
+        try { return JSON.parse(repairJsonLatexEscapes(sub)); } catch {}
+        return JSON.parse(sub);
+      }
       throw new Error("Invalid JSON output");
     }
 
@@ -14973,7 +15102,7 @@ html[data-theme="dark"] .s1-empty-card {
           if (badOps.length) { anomalies.push("badOps"); details.badOps = badOps.slice(0, 5); }
           const misalignedSteps = [...root.querySelectorAll("table.eq td.step-text")].filter(td => getComputedStyle(td).textAlign !== "left").length;
           if (misalignedSteps) { anomalies.push("stepMisaligned"); details.misalignedSteps = misalignedSteps; }
-          if (/\[\[frac:|\{\{and\}\}|\{\{or\}\}|\bNaN\b|(?<![a-zA-Z]\s)\bundefined\b/.test(printTxt)) { anomalies.push("rawTokens"); }
+          if (/\[\[frac:|\{\{and\}\}|\{\{or\}\}|\bNaN\b|(?<![a-zA-Z]\s)\bundefined\b|\\[A-Za-z]{2,}|[\x00-\x08\x0b\x0c\x0e-\x1f]|\$[A-Za-z0-9\\]/.test(printTxt)) { anomalies.push("rawTokens"); }
           const checkEmi = (isNotes && state.moi === "EMI") || (!isNotes && state.booklet !== "parent" && state.moi === "EMI") || (!isNotes && state.booklet === "parent" && state.parentLang === "en");
           if (checkEmi) {
             const cjk = printTxt.match(/[\u4e00-\u9fff]+/g) || [];
@@ -15391,12 +15520,13 @@ Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE 
         partialMsgs.push(`Part 4: ${rC.reason?.message || "fallback"}`);
       }
 
-      // Independent GLM-5.2 Math Verification Gate (Step 2 Notes) — automatic fallback on contradiction/error
-      let gateInfo = { verified: false, model: INTERNAL_AI_VERIFIER_MODEL, replaced: 0 };
+      // Independent Qwen3.8-Max Multimodal Math Verification Gate (Step 2 Notes) — automatic fallback on contradiction/error
+      let gateInfo = { verified: false, model: INTERNAL_AI_VERIFIER_MODEL, replaced: 0, hasImage: false };
       if ((Array.isArray(examples) && examples.length) || (Array.isArray(drills) && drills.some(x => x.source === "ai"))) {
         try {
-          const vg = await verifyNotesWithGlm52(examples || [], drills || []);
+          const vg = await verifyNotesWithVerifier(examples || [], drills || [], attImgs);
           gateInfo.verified = true;
+          gateInfo.hasImage = Boolean(attImgs.length && isMultimodalModel(INTERNAL_AI_VERIFIER_MODEL));
           const usedBankExIds = new Set();
           if (Array.isArray(examples) && vg?.examplesMap) {
             examples = examples.map((ex, ei) => {
@@ -15465,7 +15595,7 @@ Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE 
       };
     }
 
-    async function verifyNotesWithGlm52(examples, drills) {
+    async function verifyNotesWithVerifier(examples, drills, refImgs = []) {
       const compactEx = (examples || []).filter(e => e && e.source === "ai").map(e => ({
         id: e.id, q: e.q_emi || e.q_cmi, ans: e.ans?.emi || e.ans?.cmi || "",
         steps: (e.steps_emi || e.steps || []).slice(0, 10).map(r => r.join(" "))
@@ -15475,13 +15605,15 @@ Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE 
         steps: (d.steps_emi || d.steps || []).slice(0, 10).map(r => r.join(" "))
       }));
       if (!compactEx.length && !compactDr.length) return null;
+      const imgs = isMultimodalModel(INTERNAL_AI_VERIFIER_MODEL) && Array.isArray(refImgs) ? refImgs.filter(u => typeof u === "string" && u.startsWith("data:image/")).slice(0, MAX_REF_IMAGES) : [];
+      const imgClause = imgs.length > 0 ? "\nUploaded reference page image(s) are attached; inspect any diagrams, graphs, equations, or domain constraints shown in the image(s) when verifying mathematical accuracy." : "";
       const sys = `You are an independent strict HKDSE Mathematics verifier at AstraSight Academy.
-Independently solve EVERY question from scratch. Flag ok=false ONLY if there is a real mathematical error: wrong final answer, wrong algebraic step, wrong inequality sign, wrong logarithm domain check (checking log(x)>0 instead of x>0), or claiming a positive factor is negative when rejecting a root. Minor wording differences are ok=true.
+Independently solve EVERY question from scratch. Flag ok=false ONLY if there is a real mathematical error: wrong final answer, wrong algebraic step, wrong inequality sign, wrong logarithm domain check (checking log(x)>0 instead of x>0), or claiming a positive factor is negative when rejecting a root. Minor wording differences are ok=true.${imgClause}
 Output VALID JSON ONLY: {"examples":[{"id":"","ok":true,"reason":""}],"drills":[{"id":"","ok":true,"reason":""}]}`;
       const res = await requestLiveJson({
         sys, userText: JSON.stringify({ examples: compactEx, drills: compactDr }),
-        imageDataUrls: [], maxTokens: 2200, temperature: 0.1, enableThinking: false,
-        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 38000, traceAction: "math_verify_notes"
+        imageDataUrls: imgs, maxTokens: 2200, temperature: 0.1, enableThinking: false,
+        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 55000, traceAction: "math_verify_notes"
       });
       const data = res.data || {};
       const examplesMap = new Map((Array.isArray(data.examples) ? data.examples : []).map(x => [String(x.id || ""), x]));
@@ -15489,7 +15621,7 @@ Output VALID JSON ONLY: {"examples":[{"id":"","ok":true,"reason":""}],"drills":[
       return { examplesMap, drillsMap };
     }
 
-    async function verifyHomeworkWithGlm52(mcItems, practiceItems) {
+    async function verifyHomeworkWithVerifier(mcItems, practiceItems, refImgs = []) {
       const compactMc = (mcItems || []).filter(m => m && m.source === "ai").map(m => ({
         id: m.id, q: m.q_emi || m.q_cmi || "",
         opts: (m.opts || []).map((o, idx) => `${idx}: ${o?.emi || o?.cmi || ""}`),
@@ -15502,15 +15634,17 @@ Output VALID JSON ONLY: {"examples":[{"id":"","ok":true,"reason":""}],"drills":[
         steps: (q.steps_emi || q.steps || []).slice(0, 10).map(r => r.join(" "))
       }));
       if (!compactMc.length && !compactSh.length) return null;
+      const imgs = isMultimodalModel(INTERNAL_AI_VERIFIER_MODEL) && Array.isArray(refImgs) ? refImgs.filter(u => typeof u === "string" && u.startsWith("data:image/")).slice(0, MAX_REF_IMAGES) : [];
+      const imgClause = imgs.length > 0 ? "\nUploaded reference page image(s) are attached; inspect any diagrams, graphs, equations, or domain constraints shown in the image(s) when verifying mathematical accuracy." : "";
       const sys = `You are an independent strict HKDSE Mathematics verifier at AstraSight Academy.
 Independently solve EVERY MC and short question from scratch!
 For MC: verify (a) the exact computed value equals opts[ansIdx] verbatim (e.g. log_3 8 * log_4 9 * log_2 27 = 9 log_2 3, NOT 9!), (b) all 4 options are distinct with exactly one valid answer, (c) exp has ZERO self-contradiction. If another option index IS exact, set corrected_ansIdx (0..3) and ok=false; if NO option is exact, set corrected_ansIdx=null and ok=false.
-For short questions: flag ok=false ONLY for a genuine arithmetic/algebra/domain/rejection-sign error (minor wording is ok=true).
+For short questions: flag ok=false ONLY for a genuine arithmetic/algebra/domain/rejection-sign error (minor wording is ok=true).${imgClause}
 Output VALID JSON ONLY: {"mc":[{"id":"","ok":true,"corrected_ansIdx":null,"reason":""}],"short":[{"id":"","ok":true,"reason":""}]}`;
       const res = await requestLiveJson({
         sys, userText: JSON.stringify({ mc: compactMc, short: compactSh }),
-        imageDataUrls: [], maxTokens: 2600, temperature: 0.1, enableThinking: false,
-        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 38000, traceAction: "math_verify_hw"
+        imageDataUrls: imgs, maxTokens: 2600, temperature: 0.1, enableThinking: false,
+        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 55000, traceAction: "math_verify_hw"
       });
       const data = res.data || {};
       const mcMap = new Map((Array.isArray(data.mc) ? data.mc : []).map(x => [String(x.id || ""), x]));
@@ -15599,12 +15733,13 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ste
     async function swapMcWithAI(cur, sp, avoidStems) {
       const sys = `You are an HKDSE Mathematics question writer at AstraSight Academy. Output VALID JSON ONLY with ONE verified Paper 2 multiple-choice question (DIFFERENT from "avoid_questions").
 SOLVE-FIRST MANDATE: Compute the exact answer FIRST, put that EXACT answer into one of the 4 distinct options, verify opts[ansIdx] matches verbatim, and create 3 distinct plausible distractors. NEVER say "not in options" / "選項中無此值" / "不正確". NEVER mention option letters (A/B/C/D) inside "exp".
+MATH MARKUP: Use [[frac:num|den]] for fractions, ^ for powers (x^2, a^(m+n)), _ for subscripts (log_2 x, log_(bc) a), √(...) for square roots. ZERO LaTeX backslashes (\frac, \sqrt, \log, \times, \backslash) and ZERO $ signs!
 STRICT EMI PURITY: ALL "emi" fields MUST be 100% pure English + math symbols with ZERO Chinese characters.
 Schema: {"q_cmi":"","q_emi":"","opts":[{"cmi":"","emi":""},{"cmi":"","emi":""},{"cmi":"","emi":""},{"cmi":"","emi":""}],"ansIdx":0,"exp":{"cmi":"","emi":""}}`;
       const res = await requestLiveJson({
         sys, userText: JSON.stringify({ subpoint: { id: sp.id, cmi: sp.name_cmi, emi: sp.name_emi }, avoid_questions: (avoidStems || []).slice(0, 8) }),
         imageDataUrls: [], maxTokens: 1200, temperature: 0.4, enableThinking: false,
-        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 40000, traceAction: "swap_mc"
+        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 45000, traceAction: "swap_mc"
       });
       const m = res.data || {};
       const opts = (Array.isArray(m.opts) ? m.opts : []).slice(0, 4).map(o => cleanPair(o));
@@ -17040,9 +17175,10 @@ Exact JSON schema:
               partialErrs.push(`HW: ${rShort.reason?.message || "err"}`);
             }
 
-            // Independent GLM-5.2 Math Verification Gate (Step 3 Homework: MC + Short)
+            // Independent Qwen3.8-Max Multimodal Math Verification Gate (Step 3 Homework: MC + Short)
             try {
-              const vhw = await verifyHomeworkWithGlm52(mcItems, practiceItems);
+              const s3VerifyImgs = s3Att?.images || (s3Att?.dataUrl ? [s3Att.dataUrl] : []);
+              const vhw = await verifyHomeworkWithVerifier(mcItems, practiceItems, s3VerifyImgs);
               if (vhw?.mcMap) {
                 mcItems = mcItems.map(m => {
                   if (m.source !== "ai") return m;
@@ -17517,12 +17653,25 @@ Exact JSON schema:
         ${footer(prefix, "RPT", 1)}
       </div>`;
     }
+    function _plainMathText(str) {
+      let s = cleanLatexToMarkup(str);
+      for (let k = 0; k < 4; k++) {
+        const next = s.replace(/\[\[frac:([^|\[\]]+)\|([^\[\]]+)\]\]/g, (_, n, d) => {
+          const ns = /[+\-\s]/.test(n) ? `(${n})` : n;
+          const ds = /[+\-\s]/.test(d) ? `(${d})` : d;
+          return `${ns}/${ds}`;
+        });
+        if (next === s) break;
+        s = next;
+      }
+      return s;
+    }
     function parentMessage() {
       const plan = activePlan(), d = state.delivery, st = plan.student, sps = planSps(plan), lang = state.parentLang;
       const nQ = d.mcItems.length + d.practiceItems.length, marks = d.mcItems.length * 2 + d.practiceItems.reduce((a, q) => a + (q.marks || 4), 0), ref = `ASA-RPT-${d.date.replace(/-/g, "")}-${d.token}`;
       const aiW = d.aiReport?.whatsapp_msg;
-      const zh = zhText(aiW?.cmi ? `${syncHomeworkTotalsInText(aiW.cmi, nQ, marks)}\n報告編號：${ref}` : `【知星數理 · 課後學習報告】\n學員：${st.masked_name}（${st.grade}）\n本堂課題：${sps.map(s => s.name_cmi).join("、")}\n掌握度：${sps.map(s => `${s.name_cmi} ${d.scores[s.id]}/5`).join("；")}\n導師評語：${d.summary}\n課後作業 ${nQ} 題（滿分 ${marks} 分）已準備好，請於下一堂前完成。\n報告編號：${ref}`);
-      const en = aiW?.emi ? `${syncHomeworkTotalsInText(aiW.emi, nQ, marks)}\nReport no.: ${ref}` : `[AstraSight Academy · Lesson Report]\nStudent: ${st.masked_name} (${st.grade_en})\nTopics: ${sps.map(s => s.name_emi).join(", ")}\nProgress: ${sps.map(s => `${s.name_emi} ${d.scores[s.id]}/5`).join("; ")}\nTutor's note: ${d.summary}\nHomework (${nQ} questions, ${marks} marks total) is ready — please finish before the next lesson.\nReport no.: ${ref}`;
+      const zh = zhText(_plainMathText(aiW?.cmi ? `${syncHomeworkTotalsInText(aiW.cmi, nQ, marks)}\n報告編號：${ref}` : `【知星數理 · 課後學習報告】\n學員：${st.masked_name}（${st.grade}）\n本堂課題：${sps.map(s => s.name_cmi).join("、")}\n掌握度：${sps.map(s => `${s.name_cmi} ${d.scores[s.id]}/5`).join("；")}\n導師評語：${d.summary}\n課後作業 ${nQ} 題（滿分 ${marks} 分）已準備好，請於下一堂前完成。\n報告編號：${ref}`));
+      const en = _plainMathText(aiW?.emi ? `${syncHomeworkTotalsInText(aiW.emi, nQ, marks)}\nReport no.: ${ref}` : `[AstraSight Academy · Lesson Report]\nStudent: ${st.masked_name} (${st.grade_en})\nTopics: ${sps.map(s => s.name_emi).join(", ")}\nProgress: ${sps.map(s => `${s.name_emi} ${d.scores[s.id]}/5`).join("; ")}\nTutor's note: ${d.summary}\nHomework (${nQ} questions, ${marks} marks total) is ready — please finish before the next lesson.\nReport no.: ${ref}`);
       return lang === "en" ? en : lang === "zh" ? zh : `${zh}\n\n${en}`;
     }
 
