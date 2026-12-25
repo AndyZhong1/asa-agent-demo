@@ -430,7 +430,7 @@
       .tbl thead { display: table-header-group; }
       .inst-box, .tbl tr, table.eq tr, svg, .hw-q { break-inside: avoid; page-break-inside: avoid; }
       .work-lines { min-height: 76px !important; }
-      .asa-footer { display: none !important; }
+      .asa-footer { display: flex !important; }
       .draft-mark::after { display: none; }
       .eq-scroll, .tbl-wrap { overflow: visible !important; }
       .mc-opts { grid-template-columns: repeat(2, 1fr) !important; padding-left: 26px !important; }
@@ -1978,6 +1978,349 @@ html[data-theme="dark"] .trial-chip .tc-role.is-ta {
 #taBadge { white-space: nowrap !important; flex-shrink: 0 !important; }
 .rpt-meta-tbl .rpt-date-val { white-space: nowrap; }
 .rpt-meta-tbl td.l { word-break: keep-all; overflow-wrap: anywhere; }
+
+
+/* ===== v6.3 Top-Tier HKDSE Notes & Executive Parent Report ===== */
+.a4-cover .asa-footer {
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: .6pt solid #ccc;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Part 1: Separated Prerequisite-First Warm-up Cards */
+.warmup-list { display: flex; flex-direction: column; gap: 12px; }
+.warmup-card {
+  border: .9pt solid #cbd5e1;
+  border-radius: 6px;
+  background: #fcfcfb;
+  padding: 11px 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  position: relative;
+}
+.warmup-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: .7pt dashed #cbd5e1;
+  font-size: 9.4pt;
+  font-weight: 700;
+}
+.warmup-tag {
+  display: inline-block;
+  padding: 1.5px 8px;
+  border-radius: 999px;
+  border: .7pt solid #0f5241;
+  background: #eef6f3;
+  color: #0a3c2f;
+  font-size: 8.2pt;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.warmup-tag.is-bridge {
+  border-color: #334155;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+.warmup-card .work-lines { min-height: 140px; margin: 10px 0 6px; }
+.ans-blank {
+  text-align: right;
+  font-size: 9.2pt;
+  color: #555;
+  margin-top: 2px;
+}
+
+/* Part 2: Zero-Prose Visual Concept Cards (Beacon / AstraSight v1.0 style) */
+.concept-card {
+  border: 1pt solid #111;
+  border-radius: 6px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  background: #fff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.concept-card:last-child { margin-bottom: 0; }
+.concept-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+.concept-hd-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #111;
+  border-bottom: 1.5pt solid #111;
+  padding-bottom: 2px;
+}
+.concept-weight {
+  font-size: 8.4pt;
+  font-weight: 600;
+  color: #374151;
+  background: #f3f4f6;
+  border: .7pt solid #d1d5db;
+  border-radius: 4px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.concept-hero {
+  border: 1.2pt solid #111;
+  border-radius: 7px;
+  background: #f4f8f6;
+  padding: 8px 18px;
+  margin: 8px auto 10px;
+  text-align: center;
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.55;
+  display: table;
+  max-width: 100%;
+  color: #0a2e24;
+  break-inside: avoid;
+}
+.concept-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+.cf-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 1.05fr) 18px minmax(128px, 1.15fr) 18px minmax(110px, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: .7pt solid #d4dad6;
+  border-radius: 5px;
+  background: #fcfcfb;
+  font-size: 9.3pt;
+  line-height: 1.42;
+  break-inside: avoid;
+}
+.cf-key {
+  border: .9pt solid #111;
+  border-radius: 4px;
+  padding: 2.5px 7px;
+  background: #fff;
+  text-align: center;
+  font-weight: 700;
+  color: #111;
+}
+.cf-arrow {
+  color: #0f5241;
+  font-weight: 700;
+  text-align: center;
+  font-size: 10.5pt;
+  line-height: 1;
+}
+.cf-mid {
+  font-weight: 700;
+  color: #0f172a;
+}
+.cf-note {
+  color: #374151;
+  font-size: 8.9pt;
+}
+.cf-sub {
+  display: block;
+  font-size: 8.1pt;
+  font-weight: 400;
+  color: #525e58;
+  margin-top: 1px;
+}
+.concept-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  break-inside: avoid;
+}
+.chk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: .8pt solid #b45309;
+  background: #fffaf2;
+  color: #7c2d12;
+  border-radius: 4px;
+  padding: 2.5px 8px;
+  font-size: 8.5pt;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.chk-pill.is-strong {
+  border-width: 1.1pt;
+  background: #fef3c7;
+}
+.concept-svg-wrap {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: .7pt dashed #cbd5e1;
+  text-align: center;
+  break-inside: avoid;
+}
+@media (max-width: 639px) {
+  .cf-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 6px;
+  }
+  .cf-key { text-align: left; }
+  .cf-row > .cf-arrow:nth-of-type(4) { display: none; }
+  .cf-note { width: 100%; padding-left: 4px; }
+  .cf-note::before { content: "→ "; color: #0f5241; font-weight: 700; }
+}
+
+/* Part 3: Immediate Quick Practice paired right after each Example */
+.ex-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qp-box {
+  border: .9pt solid #0f5241;
+  border-left: 3pt solid #0f5241;
+  border-radius: 6px;
+  background: #f8fbf9;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.qp-head {
+  background: #ebf3ef;
+  border-bottom: .7pt solid #c6d8d0;
+  padding: 4.5px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 9.2pt;
+  font-weight: 700;
+  color: #0a3c2f;
+}
+.qp-body {
+  padding: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+.qp-body .work-lines { min-height: 112px; margin: 8px 0 4px; }
+
+/* Part 4: 5-Question Drill stack */
+.drill-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.drill-item-wrap {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.drill-item-wrap .sheet-tools { margin-bottom: 4px; }
+
+/* Step 3 Executive Parent Report */
+.rpt-topbar {
+  border-top: 2.2pt solid #0f5241;
+  border-bottom: .9pt solid #0f5241;
+  padding: 5px 2px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 8.3pt;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #0f5241;
+}
+.rpt-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.rpt-kpi {
+  border: .9pt solid #cbd5e1;
+  border-top: 2.2pt solid #0f5241;
+  border-radius: 5px;
+  padding: 9px 12px;
+  background: #f9fbfa;
+  break-inside: avoid;
+}
+.rpt-kpi-lbl {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: #525e58;
+  text-transform: uppercase;
+}
+.rpt-kpi-val {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #102a22;
+  margin-top: 2px;
+  line-height: 1.25;
+}
+.rpt-kpi-sub {
+  font-size: 8.2pt;
+  color: #4b5563;
+  margin-top: 2px;
+}
+.rpt-sec-hd {
+  font-size: 9.2pt;
+  font-weight: 700;
+  color: #0f5241;
+  letter-spacing: .3px;
+  border-bottom: .8pt solid #d1d5db;
+  padding-bottom: 3px;
+  margin-bottom: 7px;
+}
+.rpt-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+.rpt-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #e5e7eb;
+  border: .5pt solid #cbd5e1;
+  display: inline-block;
+}
+.rpt-pip.on-strong { background: #0f5241; border-color: #0f5241; }
+.rpt-pip.on-mid { background: #b45309; border-color: #b45309; }
+.rpt-pip.on-weak { background: #b42318; border-color: #b42318; }
+.rpt-delta {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 7.8pt;
+  font-weight: 700;
+  background: #f3f4f6;
+  color: #374151;
+}
+.rpt-delta.up { background: #dcfce7; color: #166534; }
+.rpt-delta.down { background: #fee2e2; color: #991b1b; }
+@media (max-width: 639px) {
+  .rpt-kpi-grid { grid-template-columns: 1fr; }
+}
 
   </style>
 </head>
@@ -11476,10 +11819,33 @@ html[data-theme="dark"] .trial-chip .tc-role.is-ta {
       const plan = {
         version: state.planHistory.length + 1, engine: engineUsed, createdAtDate: now, createdAt: fmtTime(now),
         student: JSON.parse(JSON.stringify(st)), subIds: sps.map(s => s.id), topicCodes: [...new Set(sps.map(s => s.topicCode))],
-        brief: mergedBrief, directives: dirSnapshot, dirSig: directiveSig(dirSnapshot), prefs: ov.prefs, applied: ov.applied, warmup: ov.warmup, flow: ov.flow, drill: ov.drill,
-        drillSeenIds: ov.drill && ov.drill.spId && ov.drill.source === "bank" ? { [ov.drill.spId]: [ov.drill.id] } : {},
+        brief: mergedBrief, directives: dirSnapshot, dirSig: directiveSig(dirSnapshot), prefs: ov.prefs, applied: ov.applied, warmup: ov.warmup,
+        warmupItems: Array.isArray(ov.warmupItems) && ov.warmupItems.length ? ov.warmupItems : buildWarmupItems(sps, ov.prefs?.skip),
+        flow: ov.flow,
+        drills: (() => {
+          const qpUsed = new Set(sps.flatMap(m => m.examples.flatMap(ex => (ex.practice_ids || []).slice(0, 2))));
+          if (Array.isArray(ov.drills) && ov.drills.length >= 5) return ov.drills;
+          const rest = buildLessonDrills(sps, ov.prefs || {}, qpUsed, state.planHistory.length, 5);
+          if (ov.drill && ov.drill.source === "custom") return [ov.drill, ...rest.slice(0, 4)];
+          return rest;
+        })(),
+        drill: ov.drill,
+        drillSeenIds: {},
         edits: {}, bankIdx: 0, paramIdx: 0
       };
+      plan.drill = plan.drills[0];
+      const _seenInit = {};
+      sps.forEach(m => {
+        const qpIds = m.examples.flatMap(ex => (ex.practice_ids || []).slice(0, 2));
+        _seenInit[m.id] = [...new Set(qpIds)];
+      });
+      plan.drills.forEach(dr => {
+        if (dr && dr.spId && dr.source === "bank") {
+          if (!_seenInit[dr.spId]) _seenInit[dr.spId] = [];
+          if (!_seenInit[dr.spId].includes(dr.id)) _seenInit[dr.spId].push(dr.id);
+        }
+      });
+      plan.drillSeenIds = _seenInit;
       state.planHistory.push(plan); state.activeIdx = state.planHistory.length - 1; state.editing = null;
       if (!state.moi) state.moi = state.uiLang === "en" ? "EMI" : "CMI";
       state.busy = false; btn.disabled = false;
@@ -11514,23 +11880,20 @@ html[data-theme="dark"] .trial-chip .tc-role.is-ta {
         cmi: tagsCmi.length ? `已套用：${tagsCmi.join("、")}` : "",
         emi: tagsEmi.length ? `Applied: ${tagsEmi.join(", ")}` : ""
       };
+      const warmupItems = buildWarmupItems(sps, skip);
       const wq = {
-        cmi: skip ? `(a) ${sp0.warm.cmi}` : `(a) ${sp0.warm.cmi}` + (sp1 ? `\n(b) ${sp1.warm.cmi}` : ""),
-        emi: skip ? `(a) ${sp0.warm.emi}` : `(a) ${sp0.warm.emi}` + (sp1 ? `\n(b) ${sp1.warm.emi}` : "")
+        cmi: warmupItems.map((it, i) => `(${String.fromCharCode(97 + i)}) ${it.q.cmi}`).join("\n"),
+        emi: warmupItems.map((it, i) => `(${String.fromCharCode(97 + i)}) ${it.q.emi}`).join("\n")
       };
-      const wa = (skip || !sp1) ? `(a) ${sp0.warm_ans}` : `(a) ${sp0.warm_ans}；(b) ${sp1.warm_ans}`;
+      const wa = {
+        cmi: warmupItems.map((it, i) => `(${String.fromCharCode(97 + i)}) ${it.ans.cmi}`).join("；"),
+        emi: warmupItems.map((it, i) => `(${String.fromCharCode(97 + i)}) ${it.ans.emi}`).join("; ")
+      };
       const flow = { cmi: flowCmi, emi: flowEmi };
-      const drillSp = (word && sps.find(s => s.id === "QUAD-04" || s.id === "LOG-03")) || (trap && sps.find(s => s.id === "QUAD-02" || s.id === "LOG-03")) || weak[0] || sp0;
-      let exIdx = state.planHistory.length % drillSp.exercises.length;
-      if (prefs.difficulty === "hard" || prefs.difficulty === "easy") {
-        const marksArr = drillSp.exercises.map(e => Number(e.marks) || 0);
-        const target = prefs.difficulty === "hard" ? Math.max(...marksArr) : Math.min(...marksArr);
-        const cands = drillSp.exercises.map((e, i) => ({ m: Number(e.marks) || 0, i }))
-          .filter(x => prefs.difficulty === "hard" ? x.m >= target - 1 : x.m <= target + 1);
-        if (cands.length) exIdx = cands[state.planHistory.length % cands.length].i;
-      }
-      const drill = { ...exToItem(drillSp.exercises[exIdx], drillSp, exIdx), level: { cmi: `隨堂練習（${drillSp.name_cmi}）`, emi: `Custom drill (${drillSp.name_emi})` } };
-      return { prefs, applied, warmup: { q: wq, ans: pair(wa) }, flow, drill };
+      const usedQpIds = new Set(sps.flatMap(m => m.examples.flatMap(ex => (ex.practice_ids || []).slice(0, 2))));
+      const drills = buildLessonDrills(sps, prefs, usedQpIds, state.planHistory.length, 5);
+      const drill = drills[0];
+      return { prefs, applied, warmup: { q: wq, ans: wa }, warmupItems, flow, drill, drills, usedQpIds: [...usedQpIds] };
     }
 
     async function callLiveLLM(st, sps, brief, prefsIn, noteItemsIn) {
@@ -11598,6 +11961,411 @@ Rules:
     };
     const provFor = () => "";
 
+    const CONCEPT_BLUEPRINTS = {
+      "QUAD-01": {
+        prereq: {
+          cmi: "展開 (x - 2)(x + 5)，並寫出標準式 ax^2 + bx + c 的係數 a、b、c。",
+          emi: "Expand (x - 2)(x + 5) and state the coefficients a, b, c in ax^2 + bx + c.",
+          ans_cmi: "x^2 + 3x - 10；a = 1，b = 3，c = -10",
+          ans_emi: "x^2 + 3x - 10; a = 1, b = 3, c = -10"
+        },
+        hero: {
+          cmi: "ax^2 + bx + c = 0 (a ≠ 0)  ⇒  x = [[frac:-b ± √(b^2 - 4ac)|2a]]",
+          emi: "ax^2 + bx + c = 0 (a ≠ 0)  ⇒  x = [[frac:-b ± √(b^2 - 4ac)|2a]]"
+        },
+        rows: [
+          { key_cmi: "步驟 ①", key_emi: "Step 1", mid_cmi: "移項 → 右邊 = 0", mid_emi: "Move terms → RHS = 0", note_cmi: "讀準 a、b、c 符號", note_emi: "Check signs of a, b, c" },
+          { key_cmi: "步驟 ②", key_emi: "Step 2", mid_cmi: "優先：公因式 / 十字相乘", mid_emi: "First: GCF / Cross method", note_cmi: "(px + q)(rx + s) = 0", note_emi: "(px + q)(rx + s) = 0" },
+          { key_cmi: "步驟 ③", key_emi: "Step 3", mid_cmi: "不能分解 → 二次公式", mid_emi: "Otherwise → Formula", note_cmi: "要求根式 → 禁寫小數", note_emi: "Surd form → No decimals" },
+          { key_cmi: "分式方程", key_emi: "Rational", mid_cmi: "去分母 → 代回檢驗", mid_emi: "Clear denom → Check", note_cmi: "分母 = 0 → 標註 (rej.)", note_emi: "Denom = 0 → mark (rej.)" }
+        ],
+        checks: [
+          { cmi: "⚠ 禁兩邊同除以含 x 因式", emi: "⚠ Never divide by x" },
+          { cmi: "⚠ 分子每一項都要約簡", emi: "⚠ Divide every numerator term" },
+          { cmi: "✓ 根式題保留 √ 形式", emi: "✓ Keep exact surd form" }
+        ],
+        svg: "quad_solve"
+      },
+      "QUAD-02": {
+        prereq: {
+          cmi: "寫出 2x^2 - 5x + 3 = 0 的係數 a、b、c，並計算 b^2 - 4ac 的值。",
+          emi: "State a, b, c for 2x^2 - 5x + 3 = 0 and evaluate b^2 - 4ac.",
+          ans_cmi: "a = 2，b = -5，c = 3；b^2 - 4ac = (-5)^2 - 4(2)(3) = 1",
+          ans_emi: "a = 2, b = -5, c = 3; b^2 - 4ac = (-5)^2 - 4(2)(3) = 1"
+        },
+        hero: {
+          cmi: "Δ = b^2 - 4ac　｜　「有實根」 ⇔ Δ ≥ 0",
+          emi: "Δ = b^2 - 4ac  |  'Has real roots' ⇔ Δ ≥ 0"
+        },
+        rows: [
+          { key_cmi: "Δ > 0", key_emi: "Δ > 0", mid_cmi: "2 個相異實根", mid_emi: "2 distinct real roots", note_cmi: "拋物線穿過 x 軸 2 次", note_emi: "Cuts x-axis twice" },
+          { key_cmi: "Δ = 0", key_emi: "Δ = 0", mid_cmi: "1 個二重實根", mid_emi: "1 double real root", note_cmi: "相切 x 軸 / 直線", note_emi: "Tangent to x-axis / line" },
+          { key_cmi: "Δ < 0", key_emi: "Δ < 0", mid_cmi: "沒有實根", mid_emi: "No real roots", note_cmi: "與 x 軸無交點", note_emi: "No intersection" },
+          { key_cmi: "直線 × 曲線", key_emi: "Line × Curve", mid_cmi: "聯立消去 y → 算 Δ", mid_emi: "Eliminate y → Check Δ", note_cmi: "交 2 點 / 相切 / 不相交", note_emi: "2 pts / tangent / miss" }
+        ],
+        checks: [
+          { cmi: "⚠ kx^2 二次方程必寫 k ≠ 0", emi: "⚠ State k ≠ 0 for kx^2" },
+          { cmi: "⚠ ÷ 負數必須反轉不等號", emi: "⚠ Flip sign when ÷ negative" },
+          { cmi: "⚠ k^2 > 36 → k < -6 或 k > 6", emi: "⚠ k^2 > 36 → two sides" }
+        ],
+        svg: "quad_disc"
+      },
+      "QUAD-03": {
+        prereq: {
+          cmi: "解方程 x^2 - 5x + 6 = 0，並計算兩根之和與兩根之積。",
+          emi: "Solve x^2 - 5x + 6 = 0 and compute the sum and product of its roots.",
+          ans_cmi: "x = 2 及 3；和 = 5，積 = 6",
+          ans_emi: "x = 2 and 3; sum = 5, product = 6"
+        },
+        hero: {
+          cmi: "α + β = -[[frac:b|a]]　　αβ = [[frac:c|a]]　　新方程：x^2 - Sx + P = 0",
+          emi: "α + β = -[[frac:b|a]]    αβ = [[frac:c|a]]    New eq: x^2 - Sx + P = 0"
+        },
+        rows: [
+          { key_cmi: "基本讀值", key_emi: "Direct Read", mid_cmi: "先化標準式 ax^2 + bx + c = 0", mid_emi: "Standard form first", note_cmi: "和取負號 -b/a；積 c/a", note_emi: "Sum = -b/a; Prod = c/a" },
+          { key_cmi: "平方和", key_emi: "α^2 + β^2", mid_cmi: "(α + β)^2 - 2αβ", mid_emi: "(α + β)^2 - 2αβ", note_cmi: "勿漏減 2αβ", note_emi: "Don't miss -2αβ" },
+          { key_cmi: "差平方", key_emi: "(α - β)^2", mid_cmi: "(α + β)^2 - 4αβ", mid_emi: "(α + β)^2 - 4αβ", note_cmi: "開方取 ±", note_emi: "Take ± when rooting" },
+          { key_cmi: "構造方程", key_emi: "Form Eq.", mid_cmi: "算新和 S、新積 P", mid_emi: "Find new S and P", note_cmi: "x^2 - Sx + P = 0", note_emi: "x^2 - Sx + P = 0" }
+        ],
+        checks: [
+          { cmi: "⚠ 兩根之和必帶負號", emi: "⚠ Negative sign in -b/a" },
+          { cmi: "⚠ 先除以首項係數 a", emi: "⚠ Always divide by a" },
+          { cmi: "✓ 降次題可代 α^2 = -[[frac:b|a]]α - [[frac:c|a]]", emi: "✓ Sub α^2 to reduce power" }
+        ],
+        svg: "quad_vieta"
+      },
+      "QUAD-04": {
+        prereq: {
+          cmi: "解方程 x(x + 4) = 12，並判斷哪個根可代表邊長（cm）。",
+          emi: "Solve x(x + 4) = 12 and state which root can represent a side length (cm).",
+          ans_cmi: "x = 2 或 -6；邊長須 > 0，故取 x = 2（-6 捨去）",
+          ans_emi: "x = 2 or -6; length > 0, so x = 2 (-6 rej.)"
+        },
+        hero: {
+          cmi: "設元（含單位 / 範圍） → 列方程 → 求解 → 驗根 (rej.) + 單位",
+          emi: "Define (unit / domain) → Form eq → Solve → Reject (rej.) + unit"
+        },
+        rows: [
+          { key_cmi: "① 設元", key_emi: "1. Define", mid_cmi: "寫出變數、單位及範圍", mid_emi: "Variable, unit & domain", note_cmi: "例：x > 0 或 x ∈ Z+", note_emi: "e.g. x > 0 or integer" },
+          { key_cmi: "② 列式", key_emi: "2. Model", mid_cmi: "面積 / 速率 / 價格轉等式", mid_emi: "Area / rate / price eq.", note_cmi: "對齊同一單位（cm / m）", note_emi: "Unify units first" },
+          { key_cmi: "③ 求解", key_emi: "3. Solve", mid_cmi: "化標準式 → 求出所有根", mid_emi: "Standard form → All roots", note_cmi: "保留兩個候選根", note_emi: "List both candidates" },
+          { key_cmi: "④ 檢驗", key_emi: "4. Check", mid_cmi: "捨去負數 / 超範圍解", mid_emi: "Drop invalid values", note_cmi: "標註 (rej.) + 寫問句量", note_emi: "Mark (rej.) + target qty" }
+        ],
+        checks: [
+          { cmi: "⚠ 必標註 (rej.)", emi: "⚠ Always write (rej.)" },
+          { cmi: "⚠ 最後必寫單位", emi: "⚠ Include final units" },
+          { cmi: "✓ 核對問句求闊定求長", emi: "✓ Answer what is asked" }
+        ],
+        svg: "quad_word"
+      },
+      "LOG-01": {
+        prereq: {
+          cmi: "不用計算機，化簡 10^2 × 10^3 與 (10^3)^2，並將 1000 寫成 10^k 形式。",
+          emi: "Without a calculator, simplify 10^2 × 10^3 and (10^3)^2, and write 1000 as 10^k.",
+          ans_cmi: "10^5；10^6；10^3",
+          ans_emi: "10^5; 10^6; 10^3"
+        },
+        hero: {
+          cmi: "y = log_a x  ⇔  a^y = x　（a > 0，a ≠ 1，x > 0）",
+          emi: "y = log_a x  ⇔  a^y = x  (a > 0, a ≠ 1, x > 0)"
+        },
+        rows: [
+          { key_cmi: "乘 → 加", key_emi: "Product → +", mid_cmi: "log_a(MN) = log_a M + log_a N", mid_emi: "log_a(MN) = log_a M + log_a N", note_cmi: "對應 a^m · a^n = a^(m+n)", note_emi: "Matches a^m · a^n" },
+          { key_cmi: "除 → 減", key_emi: "Quotient → −", mid_cmi: "log_a([[frac:M|N]]) = log_a M - log_a N", mid_emi: "log_a([[frac:M|N]]) = log_a M - log_a N", note_cmi: "對應 a^m ÷ a^n = a^(m-n)", note_emi: "Matches a^m ÷ a^n" },
+          { key_cmi: "次方 → 前移", key_emi: "Power → ×", mid_cmi: "log_a(M^k) = k log_a M", mid_emi: "log_a(M^k) = k log_a M", note_cmi: "對應 (a^m)^k = a^(mk)", note_emi: "Matches (a^m)^k" },
+          { key_cmi: "互化抵消", key_emi: "Cancel", mid_cmi: "a^(log_a x) = x　｜　log_a(a^y) = y", mid_emi: "a^(log_a x) = x  |  log_a(a^y) = y", note_cmi: "log x 預設底數 10", note_emi: "log x means base 10" }
+        ],
+        checks: [
+          { cmi: "⚠ log(A+B) ≠ log A + log B", emi: "⚠ log(A+B) ≠ log A + log B" },
+          { cmi: "⚠ 真數必 > 0（log 0 無意義）", emi: "⚠ Argument must be > 0" },
+          { cmi: "✓ log_a 1 = 0；log_a a = 1", emi: "✓ log_a 1 = 0; log_a a = 1" }
+        ],
+        svg: "log_def"
+      },
+      "LOG-02": {
+        prereq: {
+          cmi: "求 log 100 及 log_2 8 的值。",
+          emi: "Evaluate log 100 and log_2 8.",
+          ans_cmi: "log 100 = 2；log_2 8 = 3",
+          ans_emi: "log 100 = 2; log_2 8 = 3"
+        },
+        hero: {
+          cmi: "log_a b = [[frac:log_c b|log_c a]] = [[frac:log b|log a]]　（a, b, c > 0，a ≠ 1，c ≠ 1）",
+          emi: "log_a b = [[frac:log_c b|log_c a]] = [[frac:log b|log a]]  (a, b, c > 0, a, c ≠ 1)"
+        },
+        rows: [
+          { key_cmi: "換底位置", key_emi: "Placement", mid_cmi: "真數 b 在分子，底 a 在分母", mid_emi: "Argument b top, base a bottom", note_cmi: "記憶：底在下！", note_emi: "Base stays below" },
+          { key_cmi: "倒數關係", key_emi: "Reciprocal", mid_cmi: "log_a b = [[frac:1|log_b a]]", mid_emi: "log_a b = [[frac:1|log_b a]]", note_cmi: "同分子倒數 → 翻轉統一底", note_emi: "Flip to unify base" },
+          { key_cmi: "連乘對消", key_emi: "Chain Rule", mid_cmi: "log_a b · log_b c = log_a c", mid_emi: "log_a b · log_b c = log_a c", note_cmi: "首尾相連直接約去", note_emi: "Cancel diagonal pairs" },
+          { key_cmi: "質數分解", key_emi: "Prime Base", mid_cmi: "4, 8, 9, 27 → 2^k, 3^k", mid_emi: "4, 8, 9, 27 → 2^k, 3^k", note_cmi: "係數先化簡再消元", note_emi: "Pull powers out first" }
+        ],
+        checks: [
+          { cmi: "⚠ 切勿分子分母倒轉", emi: "⚠ Never invert top & bottom" },
+          { cmi: "⚠ 異底禁直接乘除真數", emi: "⚠ Unify base before combining" }
+        ],
+        svg: "log_cob"
+      },
+      "LOG-03": {
+        prereq: {
+          cmi: "解指數方程 2^x = 16 及 10^x = 0.01。",
+          emi: "Solve the exponential equations 2^x = 16 and 10^x = 0.01.",
+          ans_cmi: "x = 4；x = -2",
+          ans_emi: "x = 4; x = -2"
+        },
+        hero: {
+          cmi: "① log_a P = log_a Q ⇒ P = Q　｜　② log_a P = k ⇒ P = a^k",
+          emi: "① log_a P = log_a Q ⇒ P = Q  |  ② log_a P = k ⇒ P = a^k"
+        },
+        rows: [
+          { key_cmi: "同底合併", key_emi: "Combine", mid_cmi: "先寫常數 k = log_a(a^k)", mid_emi: "Rewrite k = log_a(a^k)", note_cmi: "例：1 = log 10", note_emi: "e.g. 1 = log 10" },
+          { key_cmi: "二次換元", key_emi: "Substitute", mid_cmi: "設 u = log_a x → 解二次", mid_emi: "Let u = log_a x → Quadratic", note_cmi: "u 可為負數（勿誤捨）", note_emi: "u may be negative" },
+          { key_cmi: "指數方程", key_emi: "Exp. Eq.", mid_cmi: "兩邊取 log → 抽 x 作主項", mid_emi: "Take log both sides → isolate x", note_cmi: "最後才按一次計算機", note_emi: "Round only at final step" },
+          { key_cmi: "強制驗根", key_emi: "Check Roots", mid_cmi: "逐一代回原方程每個 log", mid_emi: "Plug into EVERY original log", note_cmi: "真數 ≤ 0 → 標 (rej.)", note_emi: "Arg ≤ 0 → mark (rej.)" }
+        ],
+        checks: [
+          { cmi: "⚠ 驗原式每個真數（非合併後）", emi: "⚠ Check EVERY original arg" },
+          { cmi: "⚠ 未知底數須 > 0 及 ≠ 1", emi: "⚠ Unknown base > 0 & ≠ 1" },
+          { cmi: "✓ 負對數值 u 仍合法", emi: "✓ Negative u = log x is valid" }
+        ],
+        svg: "log_eq"
+      },
+      "LOG-04": {
+        prereq: {
+          cmi: "直線 y = 3x + 5 通過 (0, c) 與 (2, 11)，寫出斜率 m 及 y 軸截距 c。",
+          emi: "The line y = 3x + 5 passes through (0, c) and (2, 11). State its slope m and y-intercept c.",
+          ans_cmi: "m = 3，c = 5",
+          ans_emi: "m = 3, c = 5"
+        },
+        hero: {
+          cmi: "y = ab^x → log_k y = (log_k b)x + log_k a　｜　y = ax^n → log_k y = n log_k x + log_k a",
+          emi: "y = ab^x → log_k y = (log_k b)x + log_k a  |  y = ax^n → log_k y = n log_k x + log_k a"
+        },
+        rows: [
+          { key_cmi: "第 ① 步", key_emi: "Step 1", mid_cmi: "圈出縱軸底數 k", mid_emi: "Circle vertical base k", note_cmi: "分清 log、log_2、log_4", note_emi: "Check log vs log_2 vs log_4" },
+          { key_cmi: "半對數圖", key_emi: "log_k y vs x", mid_cmi: "m = log_k b　c = log_k a", mid_emi: "m = log_k b, c = log_k a", note_cmi: "a = k^c，b = k^m", note_emi: "a = k^c, b = k^m" },
+          { key_cmi: "雙對數圖", key_emi: "log_k y vs log_k x", mid_cmi: "m = n　c = log_k a", mid_emi: "m = n, c = log_k a", note_cmi: "斜率直接 = n！", note_emi: "Slope equals n directly" },
+          { key_cmi: "非截距兩點", key_emi: "2 General Pts", mid_cmi: "先算 m → 代點求 c", mid_emi: "Find m → Sub to get c", note_cmi: "切勿直讀點作截距", note_emi: "Never read y-val as c" }
+        ],
+        checks: [
+          { cmi: "⚠ 負指數 = 正分數（4^(-1/2) = [[frac:1|2]]）", emi: "⚠ Neg exp → positive fraction" },
+          { cmi: "⚠ 最後必「去 log」還原 a, b", emi: "⚠ Undo log for a and b" }
+        ],
+        svg: "log_line"
+      }
+    };
+
+    function buildSubSvg(kind, moi) {
+      const isEn = LG(moi) === "emi";
+      const t = (c, e) => esc(isEn ? e : zhText(c));
+      if (kind === "quad_disc") return buildSvg("quad");
+      if (kind === "log_line") return buildSvg("log");
+      if (kind === "quad_solve") {
+        return `<svg viewBox="0 0 540 88" style="width:100%;max-width:520px;display:block;margin:4px auto 0;" role="img" aria-label="${t("解二次方程決策流程", "Quadratic solving decision flow")}">
+          <defs><marker id="arQS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0f5241"/></marker></defs>
+          <rect x="6" y="20" width="114" height="46" rx="6" fill="#fff" stroke="#111" stroke-width="1.2"/>
+          <text x="63" y="40" text-anchor="middle" font-size="11" font-weight="700" font-family="Times New Roman">ax²+bx+c = 0</text>
+          <text x="63" y="56" text-anchor="middle" font-size="9.5" fill="#444" font-family="Microsoft JhengHei, sans-serif">${t("移項 RHS = 0", "Move RHS = 0")}</text>
+          <line x1="120" y1="43" x2="152" y2="43" stroke="#0f5241" stroke-width="1.6" marker-end="url(#arQS)"/>
+          <rect x="155" y="20" width="116" height="46" rx="6" fill="#eef6f3" stroke="#0f5241" stroke-width="1.2"/>
+          <text x="213" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a3c2f" font-family="Microsoft JhengHei, sans-serif">${t("可因式分解？", "Factorisable?")}</text>
+          <text x="213" y="56" text-anchor="middle" font-size="9" fill="#374151" font-family="Microsoft JhengHei, sans-serif">${t("公因式 / 十字相乘", "GCF / Cross")}</text>
+          <line x1="271" y1="32" x2="318" y2="21" stroke="#0f5241" stroke-width="1.4" marker-end="url(#arQS)"/>
+          <text x="294" y="19" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f5241" font-family="Microsoft JhengHei, sans-serif">${t("是", "Yes")}</text>
+          <rect x="321" y="4" width="212" height="33" rx="5" fill="#fff" stroke="#111" stroke-width="1.1"/>
+          <text x="427" y="25" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Times New Roman">(px + q)(rx + s) = 0  →  x = …</text>
+          <line x1="271" y1="54" x2="318" y2="65" stroke="#0f5241" stroke-width="1.4" marker-end="url(#arQS)"/>
+          <text x="294" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309" font-family="Microsoft JhengHei, sans-serif">${t("否", "No")}</text>
+          <rect x="321" y="49" width="212" height="33" rx="5" fill="#fffaf2" stroke="#b45309" stroke-width="1.1"/>
+          <text x="427" y="70" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7c2d12" font-family="Times New Roman">x = (−b ± √(b² − 4ac)) / 2a</text>
+        </svg>`;
+      }
+      if (kind === "quad_vieta") {
+        return `<svg viewBox="0 0 500 84" style="width:100%;max-width:490px;display:block;margin:4px auto 0;" role="img" aria-label="${t("韋達定理係數對應圖", "Vieta coefficient bridge diagram")}">
+          <defs><marker id="arQV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0f5241"/></marker></defs>
+          <text x="250" y="24" text-anchor="middle" font-size="15" font-weight="700" font-family="Times New Roman">ax²  +  bx  +  c  =  0</text>
+          <path d="M 192 31 L 192 48 L 116 48 L 116 54" fill="none" stroke="#0f5241" stroke-width="1.3" marker-end="url(#arQV)"/>
+          <path d="M 244 31 L 244 48 L 378 48 L 378 54" fill="none" stroke="#0f5241" stroke-width="1.3" marker-end="url(#arQV)"/>
+          <rect x="44" y="56" width="144" height="24" rx="4" fill="#eef6f3" stroke="#0f5241" stroke-width="1.1"/>
+          <text x="116" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0a3c2f" font-family="Times New Roman">α + β = −b / a</text>
+          <rect x="306" y="56" width="144" height="24" rx="4" fill="#eef6f3" stroke="#0f5241" stroke-width="1.1"/>
+          <text x="378" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0a3c2f" font-family="Times New Roman">αβ = c / a</text>
+          <text x="250" y="71" text-anchor="middle" font-size="9.5" fill="#444" font-family="Microsoft JhengHei, sans-serif">⇔  x² − Sx + P = 0</text>
+        </svg>`;
+      }
+      if (kind === "quad_word") {
+        const steps = isEn
+          ? ["1. Let x", "2. Equation", "3. Solve", "4. Check (rej.)"]
+          : ["① 設元/範圍", "② 列方程", "③ 求兩根", "④ 驗根 (rej.)"];
+        return `<svg viewBox="0 0 540 58" style="width:100%;max-width:520px;display:block;margin:4px auto 0;" role="img" aria-label="${t("應用題四步流程", "Word problem 4-step flow")}">
+          <defs><marker id="arQW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0f5241"/></marker></defs>
+          ${steps.map((lbl, idx) => {
+            const x = 6 + idx * 134;
+            const fill = idx === 3 ? "#fffaf2" : "#fff";
+            const st = idx === 3 ? "#b45309" : "#111";
+            const tc = idx === 3 ? "#7c2d12" : "#111";
+            return `<rect x="${x}" y="12" width="112" height="34" rx="6" fill="${fill}" stroke="${st}" stroke-width="1.2"/>
+              <text x="${x + 56}" y="33" text-anchor="middle" font-size="10.2" font-weight="700" fill="${tc}" font-family="Microsoft JhengHei, sans-serif">${esc(zhText(lbl))}</text>
+              ${idx < 3 ? `<line x1="${x + 112}" y1="29" x2="${x + 131}" y2="29" stroke="#0f5241" stroke-width="1.6" marker-end="url(#arQW)"/>` : ""}`;
+          }).join("")}
+        </svg>`;
+      }
+      if (kind === "log_def") {
+        // Mirrors 對數函數_整理筆記.pdf p.11 iconic boxed arrow anatomy!
+        return `<svg viewBox="0 0 500 108" style="width:100%;max-width:480px;display:block;margin:4px auto 0;" role="img" aria-label="${t("對數與指數互化結構圖", "Logarithm and index anatomy diagram")}">
+          <defs><marker id="arLD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0f5241"/></marker></defs>
+          <text x="92" y="20" text-anchor="middle" font-size="9.5" fill="#0a3c2f" font-family="Microsoft JhengHei, sans-serif">${t("底數 Base a", "Base a")}</text>
+          <line x1="92" y1="24" x2="92" y2="41" stroke="#0f5241" stroke-width="1.1" marker-end="url(#arLD)"/>
+          <rect x="44" y="44" width="22" height="26" rx="3" fill="#fff" stroke="#111" stroke-width="1.1"/>
+          <text x="55" y="61" text-anchor="middle" font-size="13" font-style="italic" font-family="Times New Roman">y</text>
+          <text x="74" y="61" text-anchor="middle" font-size="13" font-family="Times New Roman">=</text>
+          <rect x="82" y="44" width="38" height="26" rx="3" fill="#eef6f3" stroke="#0f5241" stroke-width="1.2"/>
+          <text x="101" y="61" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman">logₐ</text>
+          <text x="132" y="61" text-anchor="middle" font-size="13" font-style="italic" font-family="Times New Roman">x</text>
+          <line x1="55" y1="88" x2="55" y2="73" stroke="#0f5241" stroke-width="1.1" marker-end="url(#arLD)"/>
+          <text x="55" y="101" text-anchor="middle" font-size="9" fill="#444" font-family="Microsoft JhengHei, sans-serif">${t("結果 = 指數", "Index (result)")}</text>
+          <line x1="168" y1="57" x2="298" y2="57" stroke="#0f5241" stroke-width="1.5" marker-start="url(#arLD)" marker-end="url(#arLD)"/>
+          <text x="233" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5241" font-family="Microsoft JhengHei, sans-serif">${t("互化 Equivalent", "Equivalent")}</text>
+          <text x="336" y="61" text-anchor="middle" font-size="13" font-style="italic" font-family="Times New Roman">x</text>
+          <text x="352" y="61" text-anchor="middle" font-size="13" font-family="Times New Roman">=</text>
+          <rect x="364" y="44" width="24" height="26" rx="3" fill="#eef6f3" stroke="#0f5241" stroke-width="1.2"/>
+          <text x="376" y="61" text-anchor="middle" font-size="13" font-style="italic" font-weight="700" font-family="Times New Roman">a</text>
+          <rect x="390" y="34" width="18" height="20" rx="3" fill="#fff" stroke="#111" stroke-width="1.1"/>
+          <text x="399" y="48" text-anchor="middle" font-size="11.5" font-style="italic" font-family="Times New Roman">y</text>
+          <text x="399" y="18" text-anchor="middle" font-size="9.5" fill="#0a3c2f" font-family="Microsoft JhengHei, sans-serif">${t("指數 Index", "Index y")}</text>
+          <line x1="399" y1="21" x2="399" y2="32" stroke="#0f5241" stroke-width="1.1" marker-end="url(#arLD)"/>
+          <line x1="376" y1="88" x2="376" y2="73" stroke="#0f5241" stroke-width="1.1" marker-end="url(#arLD)"/>
+          <text x="376" y="101" text-anchor="middle" font-size="9" fill="#444" font-family="Microsoft JhengHei, sans-serif">${t("底數 a > 0, ≠ 1", "Base a > 0, ≠ 1")}</text>
+        </svg>`;
+      }
+      if (kind === "log_cob") {
+        return `<svg viewBox="0 0 480 82" style="width:100%;max-width:460px;display:block;margin:4px auto 0;" role="img" aria-label="${t("換底公式位置示意", "Change of base placement")}">
+          <defs><marker id="arLC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0f5241"/></marker></defs>
+          <rect x="26" y="20" width="90" height="42" rx="6" fill="#fff" stroke="#111" stroke-width="1.2"/>
+          <text x="71" y="46" text-anchor="middle" font-size="14" font-weight="700" font-family="Times New Roman">logₐ b</text>
+          <line x1="116" y1="41" x2="156" y2="41" stroke="#0f5241" stroke-width="1.6" marker-end="url(#arLC)"/>
+          <rect x="162" y="8" width="94" height="28" rx="4" fill="#eef6f3" stroke="#0f5241" stroke-width="1.1"/>
+          <text x="209" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a3c2f" font-family="Times New Roman">log b</text>
+          <line x1="158" y1="42" x2="260" y2="42" stroke="#111" stroke-width="1.4"/>
+          <rect x="162" y="48" width="94" height="28" rx="4" fill="#fffaf2" stroke="#b45309" stroke-width="1.1"/>
+          <text x="209" y="67" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12" font-family="Times New Roman">log a</text>
+          <text x="272" y="26" font-size="10" fill="#0a3c2f" font-family="Microsoft JhengHei, sans-serif">← ${t("真數在分子", "Arg on top")}</text>
+          <text x="272" y="66" font-size="10" fill="#7c2d12" font-family="Microsoft JhengHei, sans-serif">← ${t("底數在分母", "Base on bottom")}</text>
+        </svg>`;
+      }
+      if (kind === "log_eq") {
+        return `<svg viewBox="0 0 540 82" style="width:100%;max-width:520px;display:block;margin:4px auto 0;" role="img" aria-label="${t("對數方程求解與驗根流程", "Log equation solving and checking flow")}">
+          <defs><marker id="arLE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0f5241"/></marker></defs>
+          <rect x="6" y="18" width="110" height="44" rx="6" fill="#fff" stroke="#111" stroke-width="1.2"/>
+          <text x="61" y="38" text-anchor="middle" font-size="10" font-weight="700" font-family="Microsoft JhengHei, sans-serif">${t("同底合併", "Same Base")}</text>
+          <text x="61" y="53" text-anchor="middle" font-size="9.5" font-family="Times New Roman">k → logₐ(aᵏ)</text>
+          <line x1="116" y1="40" x2="146" y2="40" stroke="#0f5241" stroke-width="1.5" marker-end="url(#arLE)"/>
+          <rect x="149" y="8" width="174" height="28" rx="5" fill="#eef6f3" stroke="#0f5241" stroke-width="1.1"/>
+          <text x="236" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#0a3c2f" font-family="Times New Roman">logₐ P = logₐ Q ⇒ P = Q</text>
+          <rect x="149" y="44" width="174" height="28" rx="5" fill="#eef6f3" stroke="#0f5241" stroke-width="1.1"/>
+          <text x="236" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#0a3c2f" font-family="Times New Roman">logₐ P = k ⇒ P = aᵏ</text>
+          <line x1="323" y1="40" x2="354" y2="40" stroke="#0f5241" stroke-width="1.5" marker-end="url(#arLE)"/>
+          <rect x="357" y="16" width="176" height="48" rx="6" fill="#fffaf2" stroke="#b45309" stroke-width="1.2"/>
+          <text x="445" y="37" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7c2d12" font-family="Microsoft JhengHei, sans-serif">${t("⚠ 代回原式驗根", "⚠ Check EVERY log")}</text>
+          <text x="445" y="53" text-anchor="middle" font-size="9" fill="#7c2d12" font-family="Microsoft JhengHei, sans-serif">${t("真數 ≤ 0 → (rej.)", "Arg ≤ 0 → (rej.)")}</text>
+        </svg>`;
+      }
+      return buildSvg(kind);
+    }
+
+    function buildLessonDrills(sps, prefs, usedQpIds, seedOffset = 0, targetCount = 5) {
+      const used = new Set([...(usedQpIds || [])]);
+      const pools = sps.map(sp => {
+        const list = sp.exercises
+          .map((ex, idx) => ({ ex, sp, idx }))
+          .filter(x => !used.has(x.ex.id));
+        if (prefs.difficulty === "hard") list.sort((a, b) => (Number(b.ex.marks) || 0) - (Number(a.ex.marks) || 0));
+        else if (prefs.difficulty === "easy") list.sort((a, b) => (Number(a.ex.marks) || 0) - (Number(b.ex.marks) || 0));
+        if (seedOffset > 0 && list.length > 1) {
+          const rot = seedOffset % list.length;
+          return [...list.slice(rot), ...list.slice(0, rot)];
+        }
+        return list;
+      });
+      const out = [];
+      let round = 0;
+      while (out.length < targetCount && round < 12) {
+        let added = false;
+        for (const pool of pools) {
+          if (out.length >= targetCount) break;
+          if (round < pool.length) {
+            const pick = pool[round];
+            if (!used.has(pick.ex.id)) {
+              used.add(pick.ex.id);
+              out.push({
+                ...exToItem(pick.ex, pick.sp, pick.idx),
+                level: { cmi: `隨堂練習（${pick.sp.name_cmi}）`, emi: `Practice drill (${pick.sp.name_emi})` }
+              });
+              added = true;
+            }
+          }
+        }
+        if (!added) break;
+        round++;
+      }
+      // Edge fallback: parameterise variants if pool somehow < 5
+      let fIdx = 0;
+      while (out.length < targetCount && sps.length) {
+        const sp = sps[fIdx % sps.length];
+        const v = genParam(sp.id, fIdx % 3, "");
+        if (!v) break;
+        out.push({ ...v, level: { cmi: `隨堂變式（${sp.name_cmi}）`, emi: `Practice variant (${sp.name_emi})` } });
+        fIdx++;
+      }
+      return out;
+    }
+
+    function buildWarmupItems(sps, skip) {
+      const items = [];
+      if (!sps.length) return items;
+      const bp0 = CONCEPT_BLUEPRINTS[sps[0].id];
+      if (bp0?.prereq) {
+        items.push({
+          kind: "prereq",
+          q: { cmi: bp0.prereq.cmi, emi: bp0.prereq.emi },
+          ans: { cmi: bp0.prereq.ans_cmi, emi: bp0.prereq.ans_emi }
+        });
+      }
+      if (sps.length === 1) {
+        items.push({
+          kind: "bridge",
+          q: { cmi: sps[0].warm.cmi, emi: sps[0].warm.emi },
+          ans: pair(sps[0].warm_ans)
+        });
+      } else {
+        const maxBridge = skip ? 1 : Math.min(2, sps.length);
+        for (let i = 0; i < maxBridge; i++) {
+          const sp = sps[i];
+          if (i === 0 && items.length >= 1 && sps.length >= 2) {
+            items.push({
+              kind: "bridge",
+              q: { cmi: sps[1].warm.cmi, emi: sps[1].warm.emi },
+              ans: pair(sps[1].warm_ans)
+            });
+            break;
+          }
+          items.push({
+            kind: "bridge",
+            q: { cmi: sp.warm.cmi, emi: sp.warm.emi },
+            ans: pair(sp.warm_ans)
+          });
+        }
+        // If 3 subpoints and not skip, include a 3rd quick concept bridge card
+        if (!skip && sps.length >= 3) {
+          items.push({
+            kind: "bridge",
+            q: { cmi: sps[2].warm.cmi, emi: sps[2].warm.emi },
+            ans: pair(sps[2].warm_ans)
+          });
+        }
+      }
+      return items;
+    }
+
     function buildSvg(kind) {
       const logAria = state.moi === "EMI" ? "Straight-line graph of log base 2 y against x" : zhText("log2 y 對 x 的直線圖");
       const quadAria = state.moi === "EMI" ? "Parabola diagrams showing three discriminant cases" : zhText("判別式三種情況的拋物線圖");
@@ -11646,6 +12414,7 @@ Rules:
           <div class="tbl-wrap"><table class="tbl cover-student-tbl">${stRow}</table></div>
           <div class="inst-box">${o.inst.map(l => `<div>${SVG_TRI}${l}</div>`).join("")}</div>
         </div>
+        ${o.footerHtml || ""}
       </div>`;
     }
     const footer = (prefix, tag, page) => `<footer class="asa-footer"><span class="id">${prefix}-${tag}-${page}</span><span>${page}</span><span style="font-weight:700;">AstraSight Academy</span></footer>`;
@@ -11671,17 +12440,20 @@ Rules:
       const moi = state.moi, L = LG(moi), isEmi = L === "emi", teacher = state.edition === "teacher";
       const sps = planSps(plan), topics = plan.topicCodes.map(topicByCode), st = plan.student;
       const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
-      const glossary = sps.flatMap(m => m.glossary);
       const moiLabel = moi === "EMI" ? "English" : moi === "CMI" ? zhText("中文") : zhText("中英對照");
       const edLabel = isEmi ? (teacher ? "Teacher's Edition" : "Student Edition") : zhText(teacher ? "教師詳解版" : "學生版");
       const T = titleOf(topics);
       const prefs = plan.prefs || parseBriefPrefs(plan.brief);
       const hasFlow = (L === "emi" ? plan.flow?.emi : plan.flow?.cmi)?.length > 0;
+      const warmupItems = Array.isArray(plan.warmupItems) && plan.warmupItems.length ? plan.warmupItems : buildWarmupItems(sps, prefs.skip);
+      const drills = Array.isArray(plan.drills) && plan.drills.length ? plan.drills : (plan.drill ? [plan.drill] : []);
+      const nEx = sps.reduce((a, m) => a + m.examples.length, 0);
+      const nQp = sps.reduce((a, m) => a + m.examples.reduce((b, ex) => b + Math.min(2, (ex.practice_ids || []).length), 0), 0);
+      const drillTotalMarks = drills.reduce((a, q) => a + (Number(q.marks) || 0), 0);
       let html = "", page = 0;
 
       if (state.showCover) {
         page++;
-        const nEx = sps.reduce((a, m) => a + m.examples.length, 0);
         html += coverSheet({
           enOnly: isEmi,
           right: "TEACHING NOTES",
@@ -11693,118 +12465,157 @@ Rules:
           teamLbl: "COMPILED & PRESENTED BY",
           ovTitle: isEmi ? "Contents" : zhText("Contents 講義目錄"),
           st,
+          footerHtml: footer(prefix, "N", 1),
           rows: isEmi
             ? `<thead><tr><th style="width:16%;">Part</th><th>Content</th><th style="width:28%;">Focus</th></tr></thead><tbody>
-                <tr><td>1</td><td class="l">Warm-up</td><td>Pre-class Check</td></tr>
-                <tr><td>2</td><td class="l">Core Concepts &amp; Glossary</td><td>Key Definitions</td></tr>
-                <tr><td>3</td><td class="l">${teacher ? "Worked Examples &amp; Marking" : "Worked Examples"} (${nEx})</td><td>${teacher ? "1M / 1A" : "Key Applications"}</td></tr>
-                <tr class="total"><td>4</td><td class="l">Practice Drill</td><td>Consolidation</td></tr></tbody>`
+                <tr><td>1</td><td class="l">Warm-up (${warmupItems.length})</td><td>Prerequisite &amp; Bridge</td></tr>
+                <tr><td>2</td><td class="l">Core Concepts &amp; Visual Map</td><td>Formulas &amp; Diagrams</td></tr>
+                <tr><td>3</td><td class="l">${teacher ? "Worked Examples &amp; Marking" : "Worked Examples &amp; Quick Practice"} (${nEx} + ${nQp})</td><td>${teacher ? "1M / 1A · Instant Practice" : "I Do → You Do"}</td></tr>
+                <tr class="total"><td>4</td><td class="l">Practice Drill (${drills.length})</td><td>Consolidation</td></tr></tbody>`
             : `<thead><tr><th style="width:16%;">Part</th><th>${zhText("Content 內容")}</th><th style="width:28%;">${zhText("Focus 重點")}</th></tr></thead><tbody>
-                <tr><td>1</td><td class="l">${zhText("課前熱身 Warm-up")}</td><td>${zhText("課前練習")}</td></tr>
-                <tr><td>2</td><td class="l">${zhText("核心概念、圖解與術語 Concepts & Glossary")}</td><td>${zhText("HKEAA 定義")}</td></tr>
-                <tr><td>3</td><td class="l">${zhText(teacher ? "例題與步驟分" : "課堂例題")} Worked Examples（${nEx} ${zhText("題")}）</td><td>${teacher ? "1M / 1A" : zhText("重點應用")}</td></tr>
-                <tr class="total"><td>4</td><td class="l">${zhText("隨堂練習 Custom Drill")}</td><td>${zhText("即時鞏固")}</td></tr></tbody>`,
+                <tr><td>1</td><td class="l">${zhText(`課前熱身 Warm-up（${warmupItems.length} 題）`)}</td><td>${zhText("溫故知新 · 觀念銜接")}</td></tr>
+                <tr><td>2</td><td class="l">${zhText("核心概念與圖解 Core Concepts")}</td><td>${zhText("公式 · 箭頭圖示")}</td></tr>
+                <tr><td>3</td><td class="l">${zhText(teacher ? `例題精講與即時練習（${nEx} + ${nQp}）` : `例題與即時練習（${nEx} + ${nQp}）`)}</td><td>${teacher ? zhText("1M / 1A · 即學即做") : zhText("即學即做")}</td></tr>
+                <tr class="total"><td>4</td><td class="l">${zhText(`隨堂練習 Practice Drill（${drills.length} 題）`)}</td><td>${zhText("獨立鞏固")}</td></tr></tbody>`,
           inst: isEmi
             ? [
                 "Prepared in accordance with the HKDSE Mathematics (Compulsory Part) curriculum.",
-                teacher ? "Teacher's edition includes full solutions, marking points, and common pitfalls." : "Show full working clearly in the space provided.",
+                teacher ? "Teacher's edition includes full solutions, marking points, and common pitfalls." : "Show full working clearly in the space provided after each example.",
                 "Complete the follow-up homework before the next lesson."
               ]
             : [
                 zhText("本講義依 HKEAA HKDSE 數學必修部分課程編寫。"),
-                zhText(teacher ? "教師版包含完整解答、步驟分及評分注意事項。" : "例題請在留白位置寫出完整步驟。"),
+                zhText(teacher ? "教師版包含完整解答、步驟分及易錯陷阱提醒。" : "例題與即時練習請在留白橫線處寫出完整步驟。"),
                 zhText("課後請於當日完成配套課後作業。")
               ]
         });
       }
 
-      // ---- Single continuous inner flow (Part 1–4; no forced page break before Part 3)
+      // ---- Single continuous inner flow (Part 1–4)
       page++;
       const ed = state.editing;
-      let n = 0; const d = plan.drill;
-      const drillSpId = d?.spId || sps[0]?.id;
-      const drillSp = spById(drillSpId);
-      const seenArr = (plan.drillSeenIds && plan.drillSeenIds[drillSpId]) || [];
-      const seenSet = new Set(seenArr);
-      const bankRemaining = drillSp ? drillSp.exercises.filter(ex => !seenSet.has(ex.id)) : [];
-      const flowBox = hasFlow ? `<div style="border:1pt solid #0f5241;background:#f2f8f5;border-radius:6px;padding:8px 13px;margin-bottom:14px;font-size:9.3pt;line-height:1.55;">
+      let n = 0;
+      const flowBox = hasFlow ? `<div style="border:1pt solid #0f5241;background:#f2f8f5;border-radius:6px;padding:7px 12px;margin-bottom:12px;font-size:9.1pt;line-height:1.5;">
         <strong style="color:#0a3c2f;">${isEmi ? "Lesson Focus: " : L === "cmi" ? zhText("本堂教學編排：") : zhText("本堂教學編排 / Lesson Focus：")}</strong>
         ${isEmi ? esc(plan.flow.emi.join(" · ")) : L === "cmi" ? esc(zhText(plan.flow.cmi.join("；"))) : `${esc(zhText(plan.flow.cmi.join("；")))}<div class="bi-sub">${esc(plan.flow.emi.join(" · "))}</div>`}
       </div>` : "";
-      const scaffoldingBox = prefs.word ? `<div style="border-left:2.5pt solid #0f5241;background:#f6faf8;padding:6px 11px;margin:8px 0 6px;font-size:9pt;line-height:1.5;">
+      const scaffoldingBox = prefs.word ? `<div style="border-left:2.5pt solid #0f5241;background:#f6faf8;padding:5px 10px;margin:7px 0 5px;font-size:8.9pt;line-height:1.45;">
         <strong>${isEmi ? "Step-by-step Guide:" : zhText("解題坡度指引：")}</strong>
-        ${isEmi ? "1. Define variable &amp; domain → 2. Form equation / condition → 3. Solve → 4. Check &amp; write (rej.) + units." : zhText("① 審題與設元（註明範圍）→ ② 列方程或判別條件 → ③ 求解 → ④ 驗根標註 (rej.) 及單位")}
+        ${isEmi ? "1. Define variable &amp; domain → 2. Form equation → 3. Solve → 4. Check &amp; write (rej.) + units." : zhText("① 設元與範圍 → ② 列方程 → ③ 求解 → ④ 驗根標註 (rej.) 及單位")}
       </div>` : "";
-      const trapCheckStudent = prefs.trap ? `<div style="border:.9pt dashed #b45309;background:#fffaf2;border-radius:5px;padding:6px 11px;margin-top:8px;font-size:9pt;line-height:1.5;color:#7c2d12;">
-        <strong>${isEmi ? "Self-Check Before Finalising:" : zhText("易錯檢查清單：")}</strong>
-        ${isEmi ? "Sign changes · Inequality reversal (÷ negative) · Leading coeff ≠ 0 · Reject invalid roots (rej.) · Units." : zhText("正負號 · 除以負數反轉不等號 · 二次項係數 ≠ 0 · 捨去不合題意根 (rej.) · 單位")}
+      const trapCheckStudent = prefs.trap ? `<div style="border:.9pt dashed #b45309;background:#fffaf2;border-radius:5px;padding:5px 10px;margin-top:7px;font-size:8.8pt;line-height:1.45;color:#7c2d12;">
+        <strong>${isEmi ? "Quick Check:" : zhText("易錯自查：")}</strong>
+        ${isEmi ? "Signs · Flip ÷(−) · Leading coeff ≠ 0 · (rej.) · Units" : zhText("正負號 · ÷負反號 · 首項係數 ≠ 0 · (rej.) · 單位")}
       </div>` : "";
-      const drillHeadLabel = teacher ? `Drill${d.spId ? `　[${d.spId}]` : ""}` : (isEmi ? "Practice Drill" : zhText("隨堂練習"));
-      const drillAside = teacher ? inlineL(d.level, moi) : (isEmi ? "Consolidation" : zhText("即時鞏固"));
+
+      const renderConceptCard = (m) => {
+        const bp = CONCEPT_BLUEPRINTS[m.id];
+        if (!bp) return "";
+        const rowsToShow = prefs.skip ? bp.rows.slice(0, 2) : bp.rows;
+        const rowsHtml = rowsToShow.map(r => `<div class="cf-row">
+          <div class="cf-key">${fmtMath(isEmi ? r.key_emi : r.key_cmi, isEmi ? "emi" : "cmi")}${L === "bi" ? `<span class="cf-sub">${fmtMath(r.key_emi, "emi")}</span>` : ""}</div>
+          <div class="cf-arrow" aria-hidden="true">→</div>
+          <div class="cf-mid m">${fmtMath(isEmi ? r.mid_emi : r.mid_cmi, isEmi ? "emi" : "cmi")}${L === "bi" ? `<span class="cf-sub">${fmtMath(r.mid_emi, "emi")}</span>` : ""}</div>
+          <div class="cf-arrow" aria-hidden="true">→</div>
+          <div class="cf-note m">${fmtMath(isEmi ? r.note_emi : r.note_cmi, isEmi ? "emi" : "cmi")}${L === "bi" ? `<span class="cf-sub">${fmtMath(r.note_emi, "emi")}</span>` : ""}</div>
+        </div>`).join("");
+        const checksHtml = bp.checks.length
+          ? `<div class="concept-checks">${bp.checks.map(ch => `<span class="chk-pill ${prefs.trap ? "is-strong" : ""} m">${fmtMath(isEmi ? ch.emi : ch.cmi, isEmi ? "emi" : "cmi")}</span>`).join("")}</div>`
+          : "";
+        return `<div class="concept-card">
+          <div class="concept-hd">
+            <div class="concept-hd-title">${SVG_HAND}<span>${spName(m, moi)}</span></div>
+            ${teacher ? `<span class="concept-weight">${isEmi ? (EXAM_WEIGHT_EN[m.exam_weight] || m.exam_weight) : zhText(m.exam_weight)}</span>` : ""}
+          </div>
+          <div class="concept-hero m">${fmtMath(isEmi ? bp.hero.emi : bp.hero.cmi, isEmi ? "emi" : "cmi")}${L === "bi" ? `<div class="cf-sub">${fmtMath(bp.hero.emi, "emi")}</div>` : ""}</div>
+          <div class="concept-flow">${rowsHtml}</div>
+          ${checksHtml}
+          <div class="concept-svg-wrap">${buildSubSvg(bp.svg, moi)}</div>
+        </div>`;
+      };
+
+      const warmHtml = warmupItems.map((it, wi) => {
+        const key = `warmup-${wi}`;
+        const badge = it.kind === "prereq"
+          ? `<span class="warmup-tag">${isEmi ? "Prior Knowledge" : zhText("溫故知新 · Prior Knowledge")}</span>`
+          : `<span class="warmup-tag is-bridge">${isEmi ? "Concept Bridge" : zhText("觀念銜接 · Concept Bridge")}</span>`;
+        return `<div class="warmup-card">
+          <div class="warmup-head">
+            <span>${isEmi ? `Warm-up ${wi + 1}` : zhText(`熱身題 ${wi + 1}`)}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${badge}
+              ${ed === key ? "" : `<span class="sheet-tools no-print" style="margin:0;"><button type="button" data-edit="${key}">${esc(tr("btnEditSection"))}</button></span>`}
+            </div>
+          </div>
+          ${ed === key ? editorBlock(key, it.q, moi) : biHTML(it.q, moi, "q pre-line")}
+          ${teacher && ed !== key ? `<div class="ans-line m"><strong>Answer.</strong> ${inlineL(it.ans, moi)}</div>` : ""}
+          ${!teacher && ed !== key ? `<div class="work-lines" style="min-height:140px;"></div><div class="ans-blank">${isEmi ? "Ans:" : zhText("答：")} ________________________</div>` : ""}
+        </div>`;
+      }).join("");
+
+      const part3Html = sps.flatMap(m => m.examples.map(ex => {
+        n++;
+        const selfChk = (ex.student_self_check_cmi || ex.student_self_check_emi)
+          ? `<div class="self-check-box" style="border:.8pt dashed #0f5241;background:#f4f9f7;border-radius:5px;padding:5px 10px;margin-top:7px;font-size:8.9pt;line-height:1.5;color:#14201b;"><strong>${isEmi ? "Self-Check:" : zhText("作答自查：")}</strong> ${inlineL({ cmi: ex.student_self_check_cmi || "", emi: ex.student_self_check_emi || "" }, moi)}</div>`
+          : "";
+        const exCard = `<div class="ex-box">
+          <div class="ex-head"><span>Example ${n}${teacher ? `　[${m.id} · ${inlineL(ex.tag, moi)}]` : ""}</span><span>(${ex.marks} marks)</span></div>
+          <div class="ex-body">${biHTML({ cmi: ex.q_cmi, emi: ex.q_emi }, moi, "q")}
+            ${teacher ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(ex.steps, moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(ex.ans, moi)}</div>`
+              : `${trapCheckStudent}${selfChk}<div class="work-lines"></div><div class="ans-blank">${isEmi ? "Ans:" : zhText("答：")} ________________________</div>`}
+          </div>
+          ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert" : zhText("易錯陷阱")) : "Remarks"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML({ cmi: ex.trap_cmi, emi: ex.trap_emi }, moi)}</div>` : ""}
+        </div>`;
+        const qps = (ex.practice_ids || []).slice(0, 2).map(pid => m.exercises.find(x => x.id === pid)).filter(Boolean);
+        const qpHtml = qps.map((qp, qi) => `<div class="qp-box">
+          <div class="qp-head"><span>${isEmi ? `Quick Practice ${n}.${qi + 1}` : zhText(`即時練習 ${n}.${qi + 1}`)}${teacher ? `　[${esc(qp.id)}]` : ""}</span><span>(${qp.marks} marks)</span></div>
+          <div class="qp-body">${biHTML({ cmi: qp.q_cmi, emi: qp.q_emi }, moi, "q")}
+            ${teacher ? `<div style="margin-top:6px;"><div style="font-size:8.8pt;font-weight:700;color:#0a3c2f;">Solution</div>${renderEq(qp.steps, moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(pair(qp.ans), moi)}</div>`
+              : `<div class="work-lines" style="min-height:112px;"></div><div class="ans-blank">${isEmi ? "Ans:" : zhText("答：")} ________________________</div>`}
+          </div>
+        </div>`).join("");
+        return `<div class="ex-pair">${exCard}${qpHtml}</div>`;
+      })).join("");
+
+      const drillHtml = drills.map((d, di) => {
+        const key = `drill-${di}`;
+        const dSpId = d.spId || sps[0]?.id;
+        const dSp = spById(dSpId);
+        const seenArr = (plan.drillSeenIds && plan.drillSeenIds[dSpId]) || [];
+        const seenSet = new Set(seenArr);
+        const bankRem = dSp ? dSp.exercises.filter(x => !seenSet.has(x.id)).length : 0;
+        const headLbl = teacher ? `Q${di + 1}${d.spId ? `　[${d.spId} · ${d.id || "CUSTOM"}]` : ""}` : `Q${di + 1}`;
+        return `<div class="drill-item-wrap">
+          <div class="sheet-tools no-print">${ed === key ? "" : `<button type="button" data-drill-param="${di}">${esc(tr("btnNewNums"))}</button><button type="button" data-drill-bank="${di}" ${bankRem === 0 ? `disabled title="${esc(tr("btnSwapExhaustedTitle", dSp ? dSp.exercises.length : 0))}"` : `title="${esc(tr("btnSwapMoreTitle", bankRem))}"`}>${esc(bankRem === 0 ? tr("btnSwapExhausted") : tr("btnSwapMore", bankRem))}</button><button type="button" data-edit="${key}">${esc(tr("btnEditQ"))}</button>`}</div>
+          <div class="ex-box">
+            <div class="ex-head"><span>${headLbl}</span><span>${d.marks ? `(${d.marks} marks)` : ""}</span></div>
+            <div class="ex-body">
+              ${ed === key ? editorBlock(key, d.q, moi) : biHTML(d.q, moi, "q pre-line")}
+              ${scaffoldingBox}
+              ${teacher && ed !== key ? `${d.steps ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(d.steps, moi)}</div>` : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(d.ans, moi)}</div>` : (ed !== key ? `${trapCheckStudent}<div class="work-lines" style="min-height:112px;"></div><div class="ans-blank">${isEmi ? "Ans:" : zhText("答：")} ________________________</div>` : "")}
+            </div>
+            ${teacher && ed !== key ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert & Marking" : zhText("易錯陷阱與評分標準")) : "Remarks &amp; Marking"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
+          </div>
+        </div>`;
+      }).join("");
 
       html += `<div class="a4-paper a4-inner" data-feats="${[prefs.trap && "trap", prefs.word && "word", prefs.skip && "skip", prefs.detail && "detail", prefs.difficulty && `diff-${prefs.difficulty}`].filter(Boolean).join(" ")}">
         ${flowBox}
         <section class="sec">
-          <div class="sec-banner"><h3>Part 1　${isEmi ? "Warm-up" : L === "cmi" ? zhText("課前熱身") : zhText("課前熱身 Warm-up")}</h3>${prefs.skip ? `<span class="aside">${isEmi ? "Condensed" : zhText("精簡導入")}</span>` : ""}</div>
-          <div class="sheet-tools no-print">${ed === "warmup" ? "" : `<button type="button" data-edit="warmup">${esc(tr("btnEditSection"))}</button>`}</div>
-          ${ed === "warmup" ? editorBlock("warmup", plan.warmup.q, moi) : biHTML(plan.warmup.q, moi, "pre-line")}
-          ${teacher && ed !== "warmup" ? `<div class="ans-line m"><strong>Answer.</strong> ${inlineL(plan.warmup.ans, moi)}</div>` : ""}
-          ${!teacher ? `<div class="work-lines" style="min-height:84px;"></div>` : ""}
+          <div class="sec-banner"><h3>Part 1　${isEmi ? "Warm-up" : L === "cmi" ? zhText("課前熱身") : zhText("課前熱身 Warm-up")}</h3><span class="aside">${isEmi ? `${warmupItems.length} Questions` : zhText(`${warmupItems.length} 題 · 溫故知新`)}</span></div>
+          <div class="warmup-list">${warmHtml}</div>
         </section>
         <section class="sec">
-          <div class="sec-banner"><h3>Part 2　${isEmi ? "Core Concepts & Glossary" : L === "cmi" ? zhText("核心概念與術語") : zhText("核心概念與術語 Core Concepts")}</h3><span class="aside">${prefs.skip ? (isEmi ? "Key Summary (derivation condensed)" : zhText("重點速覽（已略過推導）")) : prefs.detail ? (isEmi ? "Full Derivation" : zhText("完整推導")) : (isEmi ? "Key Reference" : "HKEAA")}</span></div>
-          <div class="fbox" style="margin-bottom:14px;">
-            ${sps.map((m, i) => `<div style="${i ? "margin-top:12px;padding-top:10px;border-top:.8pt dashed #ccc;" : ""}">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin-bottom:4px;"><strong style="font-size:11pt;">${SVG_TRI}${spName(m, moi)}</strong>${teacher ? `<span style="font-size:8.8pt;color:#444;">[${isEmi ? (EXAM_WEIGHT_EN[m.exam_weight] || m.exam_weight) : zhText(m.exam_weight)}]</span>` : ""}</div>
-              ${biHTML({ cmi: m.core_cmi, emi: m.core_emi }, moi)}
-              ${prefs.skip
-                ? `<div style="margin-top:4px;font-size:8.9pt;color:#525e58;font-style:italic;">${isEmi ? "Basic derivation omitted as requested — proceed straight to worked examples." : zhText("已按要求略過基礎推導，直接進入例題與演練。")}</div>`
-                : `${prefs.detail ? `<div data-feat="detail" style="margin-top:4px;font-size:8.9pt;color:#0a3c2f;font-style:italic;">${isEmi ? "Full basic derivation kept as requested — follow each step below before the worked examples." : zhText("已按要求保留完整基礎推導，請先逐步閱讀以下要點再做例題。")}</div>` : ""}${(Array.isArray(m.concept_cmi) && m.concept_cmi.length) ? `<div class="concept-list" style="margin:6px 0 6px;font-size:9.4pt;line-height:1.58;">${(isEmi ? m.concept_emi : m.concept_cmi).map((cp, ck) => `<p class="m" style="margin:3px 0;">${fmtMath(cp, isEmi ? "emi" : "cmi")}${L === "bi" ? `<span class="bi-sub" style="display:block;">${fmtMath((m.concept_emi || [])[ck] || "", "emi")}</span>` : ""}</p>`).join("")}</div>` : ""}<ul style="margin:6px 0 0 18px;font-size:9.8pt;list-style:disc;">${(isEmi ? m.key_points_emi : m.key_points_cmi).map((kp, k) => `<li class="m">${fmtMath(kp, isEmi ? "emi" : "cmi")}${L === "bi" ? `<div class="bi-sub">${fmtMath(m.key_points_emi[k] || "", "emi")}</div>` : ""}</li>`).join("")}</ul>`}
-              ${prefs.trap ? `<div style="margin-top:6px;padding:5px 9px;border-left:2.5pt solid #b45309;background:#fffaf2;font-size:9pt;color:#7c2d12;"><strong>${isEmi ? "Common Pitfall: " : zhText("扣分陷阱提醒：")}</strong>${fmtMath(isEmi ? m.examples[0].trap_emi : m.examples[0].trap_cmi, isEmi ? "emi" : "cmi")}</div>` : ""}
-            </div>`).join("")}
-            <div style="margin-top:12px;padding-top:8px;border-top:.8pt solid #ccc;">${topics.map(t => buildSvg(t.svg)).join("")}</div>
-          </div>
-          ${isEmi
-            ? `<div class="tbl-wrap"><table class="tbl glossary-tbl"><thead><tr><th style="text-align:left;">Key Term</th></tr></thead><tbody>${glossary.map(gl => `<tr><td class="l m">${fmtMath(gl.emi, "emi")}</td></tr>`).join("")}</tbody></table></div>`
-            : `<div class="tbl-wrap"><table class="tbl glossary-tbl"><thead><tr><th style="width:50%;">English Term</th><th>${zhText("中文術語")}</th></tr></thead><tbody>${glossary.map(gl => `<tr><td class="m">${fmtMath(gl.emi, "emi")}</td><td class="m">${fmtMath(gl.cmi, "cmi")}</td></tr>`).join("")}</tbody></table></div>`}
+          <div class="sec-banner"><h3>Part 2　${isEmi ? "Core Concepts" : L === "cmi" ? zhText("核心概念") : zhText("核心概念 Core Concepts")}</h3><span class="aside">${prefs.skip ? (isEmi ? "Quick Map" : zhText("重點速覽")) : (isEmi ? "Visual Blueprint" : zhText("公式 · 箭頭圖解"))}</span></div>
+          ${sps.map(renderConceptCard).join("")}
         </section>
         <section class="sec">
-          <div class="sec-banner"><h3>Part 3　${isEmi ? "Worked Examples" : teacher ? (L === "cmi" ? zhText("例題與評分拆解") : zhText("例題與評分拆解 Worked Examples")) : (L === "cmi" ? zhText("課堂例題") : zhText("課堂例題 Worked Examples"))}</h3><span class="aside">${edLabel}</span></div>
-          ${scaffoldingBox}
-          <div class="ex-list" style="display:flex;flex-direction:column;gap:14px;">
-          ${sps.flatMap(m => m.examples.map(ex => { n++; const selfChk = (ex.student_self_check_cmi || ex.student_self_check_emi) ? `<div class="self-check-box" style="border:.8pt dashed #0f5241;background:#f4f9f7;border-radius:5px;padding:5px 10px;margin-top:7px;font-size:8.9pt;line-height:1.5;color:#14201b;"><strong>${isEmi ? "Self-Check:" : zhText("作答自查：")}</strong> ${inlineL({ cmi: ex.student_self_check_cmi || "", emi: ex.student_self_check_emi || "" }, moi)}</div>` : ""; const pIdsRow = (Array.isArray(ex.practice_ids) && ex.practice_ids.length) ? `<div class="ex-practice-ref" style="margin-top:6px;font-size:8.4pt;color:#525e58;">${isEmi ? "Related Practice:" : zhText("對應練習：")} ${ex.practice_ids.map(esc).join(", ")}</div>` : ""; return `<div class="ex-box">
-            <div class="ex-head"><span>Example ${n}${teacher ? `　[${m.id} · ${inlineL(ex.tag, moi)}]` : ""}</span><span>(${ex.marks} marks)</span></div>
-            <div class="ex-body">${biHTML({ cmi: ex.q_cmi, emi: ex.q_emi }, moi, "q")}
-              ${teacher ? `<div style="margin-top:10px;"><div style="font-size:9.2pt;font-weight:700;color:#444;">Solution</div>${renderEq(ex.steps, moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(ex.ans, moi)}</div>`
-                : `${trapCheckStudent}${selfChk}<div class="work-lines"></div><div style="text-align:right;font-size:9.2pt;color:#555;">${isEmi ? "Ans:" : zhText("答：")} ________________________</div>`}${pIdsRow}
-            </div>
-            ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert & Remarks" : zhText("易錯陷阱與評分注意")) : "Remarks"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML({ cmi: ex.trap_cmi, emi: ex.trap_emi }, moi)}${(ex.explanation_cmi || ex.explanation_emi) ? `<div class="teacher-explanation" style="margin-top:6px;padding-top:6px;border-top:.7pt dashed #cbd5e1;"><strong>${isEmi ? "Approach &amp; Verification:" : zhText("解題思路與驗算：")}</strong> ${inlineL({ cmi: ex.explanation_cmi || "", emi: ex.explanation_emi || "" }, moi)}</div>` : ""}</div>` : ""}
-          </div>`; })).join("")}
-          </div>
-          ${teacher ? sps.map(m => m.teacher_only ? `<div class="teacher-only-box" style="margin-top:12px;border:.9pt solid #475569;border-radius:6px;background:#f8fafc;padding:9px 13px;font-size:9pt;line-height:1.55;">
-            <div style="font-weight:700;color:#1e293b;margin-bottom:4px;">${isEmi ? `Marking &amp; Error Notes — ${esc(m.id)}` : zhText(`評分與錯誤診斷 — ${m.id}`)}</div>
-            <div style="font-weight:600;color:#334155;margin-top:4px;">${isEmi ? "Marking Notes" : zhText("評分注意")}</div>
-            <ul style="margin:3px 0 6px 18px;list-style:disc;">${(isEmi ? m.teacher_only.marking_notes_emi : m.teacher_only.marking_notes_cmi).map((t, ti) => `<li class="m">${fmtMath(t, isEmi ? "emi" : "cmi")}${L === "bi" ? `<div class="bi-sub">${fmtMath((m.teacher_only.marking_notes_emi || [])[ti] || "", "emi")}</div>` : ""}</li>`).join("")}</ul>
-            <div style="font-weight:600;color:#334155;">${isEmi ? "Common Error Diagnosis" : zhText("常見錯誤診斷")}</div>
-            <ul style="margin:3px 0 0 18px;list-style:disc;">${(isEmi ? m.teacher_only.error_diagnosis_emi : m.teacher_only.error_diagnosis_cmi).map((t, ti) => `<li class="m">${fmtMath(t, isEmi ? "emi" : "cmi")}${L === "bi" ? `<div class="bi-sub">${fmtMath((m.teacher_only.error_diagnosis_emi || [])[ti] || "", "emi")}</div>` : ""}</li>`).join("")}</ul>
-          </div>` : "").join("") : ""}
+          <div class="sec-banner"><h3>Part 3　${isEmi ? "Worked Examples & Quick Practice" : L === "cmi" ? zhText("例題與即時練習") : zhText("例題與即時練習 Examples & Quick Practice")}</h3><span class="aside">${edLabel}</span></div>
+          <div class="ex-list" style="display:flex;flex-direction:column;gap:16px;">${part3Html}</div>
         </section>
         <section class="sec">
-          <div class="sec-banner"><h3>Part 4　${isEmi ? "Practice Drill" : L === "cmi" ? zhText("隨堂練習") : zhText("隨堂練習 Practice Drill")}</h3><span class="aside">${drillAside}</span></div>
-          <div class="sheet-tools no-print">${ed === "drill" ? "" : `<button type="button" id="paramDrillBtn">${esc(tr("btnNewNums"))}</button><button type="button" id="bankDrillBtn" ${bankRemaining.length === 0 ? `disabled title="${esc(tr("btnSwapExhaustedTitle", drillSp ? drillSp.exercises.length : 0))}"` : `title="${esc(tr("btnSwapMoreTitle", bankRemaining.length))}"`}>${esc(bankRemaining.length === 0 ? tr("btnSwapExhausted") : tr("btnSwapMore", bankRemaining.length))}</button><button type="button" data-edit="drill">${esc(tr("btnEditQ"))}</button>`}</div>
-          <div class="ex-box" style="margin-bottom:14px;">
-            <div class="ex-head"><span>${drillHeadLabel}</span><span>${d.marks ? `(${d.marks} marks)` : ""}</span></div>
-            <div class="ex-body">
-              ${ed === "drill" ? editorBlock("drill", d.q, moi) : biHTML(d.q, moi, "q pre-line")}
-              ${scaffoldingBox}
-              ${teacher ? `${d.steps ? `<div style="margin-top:10px;">${renderEq(d.steps, moi)}</div>` : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(d.ans, moi)}</div>` : `${trapCheckStudent}<div class="work-lines" style="min-height:96px;"></div><div style="text-align:right;font-size:9.2pt;color:#555;">${isEmi ? "Ans:" : zhText("答：")} ________________________</div>`}
-            </div>
-            ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert & Marking" : zhText("易錯陷阱與評分標準")) : "Remarks &amp; Marking"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
-          </div>
-          ${sps.some(m => Array.isArray(m.practice_linkage) && m.practice_linkage.length) ? `<div class="practice-link-box" style="margin-top:10px;">
-            <div style="font-size:9.3pt;font-weight:700;margin-bottom:5px;color:#111;">${isEmi ? "Practice Linkage Guide" : L === "cmi" ? zhText("例題與練習銜接對照") : zhText("例題與練習銜接對照 / Practice Linkage")}</div>
-            <div class="tbl-wrap"><table class="tbl" style="font-size:8.7pt;"><thead><tr><th style="width:18%;">${isEmi ? "After Example" : zhText("例題")}</th><th style="width:24%;">${isEmi ? "Practice IDs" : zhText("對應練習編號")}</th><th class="l">${isEmi ? "Consolidation Purpose" : zhText("鞏固目標")}</th></tr></thead><tbody>${sps.flatMap(m => (m.practice_linkage || []).map(lk => `<tr><td>${esc(lk.after_example)}</td><td>${(lk.exercise_ids || []).map(esc).join(", ")}</td><td class="l m">${inlineL({ cmi: lk.purpose_cmi || "", emi: lk.purpose_emi || "" }, moi)}</td></tr>`)).join("")}</tbody></table></div>
-          </div>` : ""}
+          <div class="sec-banner"><h3>Part 4　${isEmi ? `Practice Drill (${drills.length} Questions)` : L === "cmi" ? zhText(`隨堂練習（${drills.length} 題）`) : zhText(`隨堂練習 Practice Drill（${drills.length} 題）`)}</h3><span class="aside">${isEmi ? `${drillTotalMarks} marks` : zhText(`共 ${drillTotalMarks} 分`)}</span></div>
+          <div class="drill-stack">${drillHtml}</div>
         </section>
         ${footer(prefix, "N", page)}
       </div>`;
@@ -11818,7 +12629,18 @@ Rules:
       stack.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => { state.editing = b.dataset.edit; renderLessonPlan(); stack.querySelector(".src-editor")?.focus(); }));
       stack.querySelectorAll("[data-cancel]").forEach(b => b.addEventListener("click", () => { state.editing = null; renderLessonPlan(); }));
       stack.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", () => {
-        const target = b.dataset.save, obj = target === "warmup" ? plan.warmup : plan.drill;
+        const target = b.dataset.save;
+        let obj = null;
+        if (target.startsWith("warmup-")) {
+          const wi = Number(target.split("-")[1]);
+          obj = (plan.warmupItems || [])[wi];
+        } else if (target.startsWith("drill-")) {
+          const di = Number(target.split("-")[1]);
+          obj = (plan.drills || [])[di];
+        } else {
+          obj = target === "warmup" ? plan.warmup : plan.drill;
+        }
+        if (!obj) { state.editing = null; renderLessonPlan(); return; }
         const prev = pair(obj.q), next = { ...prev };
         let changed = false;
         stack.querySelectorAll(".src-editor").forEach(ta => {
@@ -11834,35 +12656,39 @@ Rules:
         }
         obj.q = next;
         plan.edits[target] = true;
-        if (target === "drill") {
-          plan.drill.steps = null;
-          plan.drill.ans = pair({ cmi: "（題目已修訂，請導師核對答案）", emi: "(Question edited — tutor to confirm the answer.)" });
+        if (target.startsWith("drill")) {
+          obj.steps = null;
+          obj.ans = pair({ cmi: "（題目已修訂，請導師核對答案）", emi: "(Question edited — tutor to confirm the answer.)" });
         }
         renderLessonPlan();
         const syncNote = state.moi !== "BILINGUAL" ? tr("toastEditSingleNote", state.moi === "EMI") : "";
         showToast(tr("toastEditSaved", syncNote));
       }));
-      $("paramDrillBtn")?.addEventListener("click", () => {
-        const spId = plan.drill?.spId || planSps(plan)[0]?.id;
+      stack.querySelectorAll("[data-drill-param]").forEach(btn => btn.addEventListener("click", () => {
+        const di = Number(btn.dataset.drillParam);
+        const cur = (plan.drills || [])[di];
+        const spId = cur?.spId || planSps(plan)[0]?.id;
         const sp = spById(spId);
-        if (!sp) return;
-        const variant = inferVariant(plan.drill);
-        const v = genParam(spId, variant, plan.drill?.q?.emi || "");
+        if (!sp || !cur) return;
+        const variant = inferVariant(cur);
+        const v = genParam(spId, variant, cur?.q?.emi || "");
         if (!v) return;
-        plan.drill = v;
-        plan.edits.drill = false;
+        plan.drills[di] = { ...v, level: cur.level };
+        if (di === 0) plan.drill = plan.drills[0];
+        plan.edits[`drill-${di}`] = false;
         renderLessonPlan();
         showToast(tr("toastParamLesson", spUiName(sp), v.seed));
-      });
-      $("bankDrillBtn")?.addEventListener("click", () => {
-        const spId = plan.drill?.spId || planSps(plan)[0]?.id;
+      }));
+      stack.querySelectorAll("[data-drill-bank]").forEach(btn => btn.addEventListener("click", () => {
+        const di = Number(btn.dataset.drillBank);
+        const cur = (plan.drills || [])[di];
+        const spId = cur?.spId || planSps(plan)[0]?.id;
         const sp = spById(spId);
-        if (!sp) return;
+        if (!sp || !cur) return;
         if (!plan.drillSeenIds) plan.drillSeenIds = {};
-        if (!Array.isArray(plan.drillSeenIds[spId])) {
-          plan.drillSeenIds[spId] = plan.drill?.source === "bank" && plan.drill?.id ? [plan.drill.id] : [];
-        }
+        if (!Array.isArray(plan.drillSeenIds[spId])) plan.drillSeenIds[spId] = [];
         const seen = new Set(plan.drillSeenIds[spId]);
+        (plan.drills || []).forEach(x => { if (x && x.spId === spId && x.source === "bank" && x.id) seen.add(x.id); });
         const candidates = sp.exercises.map((ex, i) => ({ ex, i })).filter(c => !seen.has(c.ex.id));
         if (!candidates.length) {
           renderLessonPlan();
@@ -11871,13 +12697,15 @@ Rules:
         }
         const picked = candidates[0];
         plan.drillSeenIds[spId].push(picked.ex.id);
-        plan.drill = { ...exToItem(picked.ex, sp, picked.i), level: { cmi: `題庫精選（${picked.ex.id}）`, emi: `Question bank (${picked.ex.id})` } };
-        plan.edits.drill = false;
+        plan.drills[di] = { ...exToItem(picked.ex, sp, picked.i), level: { cmi: `隨堂練習（${sp.name_cmi}）`, emi: `Practice drill (${sp.name_emi})` } };
+        if (di === 0) plan.drill = plan.drills[0];
+        plan.edits[`drill-${di}`] = false;
         const left = candidates.length - 1;
         renderLessonPlan();
         showToast(tr("toastBankNextLesson", picked.ex.id, left));
-      });
+      }));
     }
+
 
     function activeNoteTopicKey(planObj) {
       const p = planObj || activePlan();
@@ -12051,6 +12879,7 @@ Rules:
           titleEn: T.en, titleZh: isEmi ? "" : `${T.zh}　${zhText("課後作業")}`, subtitle: joinSubtitles(sps, moi),
           scope: isEmi ? `${total} marks · Suggested time: about ${Math.round(total * 1.5)} min` : zhText(`滿分 ${total} 分 ｜ 建議用時約 ${Math.round(total * 1.5)} 分鐘`),
           teamLbl: "COMPILED & PRESENTED BY", ovTitle: isEmi ? "Paper Structure" : zhText("Paper Structure 試卷結構"), rows, st,
+          footerHtml: footer(prefix, "HW", 1),
           inst: isEmi
             ? (hasMc ? ["Write Part A answers in the answer grid at the top of page 2.", "For Part B, show clear working and mark rejected roots as (rej.)."] : ["Show clear working and mark rejected roots as (rej.).", "Submit before the next lesson for marking."])
             : (hasMc ? [zhText("Part A 答案請填入第 2 頁頂部的答案格。"), zhText("Part B 須寫出清楚步驟；不合題意的根要寫 (rej.)。")] : [zhText("須寫出清楚步驟；不合題意的根要寫 (rej.)。"), zhText("完成後於下一堂前交回導師批改。")])
@@ -12187,45 +13016,86 @@ Rules:
     }
     function renderParentReport(plan, d, draft) {
       const lang = state.parentLang, st = plan.student, sps = planSps(plan), sc = d.scores;
+      const prefix = `ASA-2026-DSE-MATH-CP-${plan.subIds[0]}`;
       const weak = sps.filter(sp => sc[sp.id] <= 3);
       const nQ = d.mcItems.length + d.practiceItems.length, marks = d.mcItems.length * 2 + d.practiceItems.reduce((a, q) => a + q.marks, 0), mins = Math.round(marks * 1.5);
+      const avgBeforeNum = sps.reduce((a, sp) => a + (st.mastery[sp.id] ?? 3), 0) / Math.max(1, sps.length);
+      const avgAfterNum = sps.reduce((a, sp) => a + (sc[sp.id] ?? 3), 0) / Math.max(1, sps.length);
+      const avgDiff = avgAfterNum - avgBeforeNum;
+      const avgDiffTxt = avgDiff > 0.05 ? `+${avgDiff.toFixed(1)}` : avgDiff < -0.05 ? avgDiff.toFixed(1) : (lang === "en" ? "Steady" : zhText("持平"));
+      const avgDiffCls = avgDiff > 0.05 ? "up" : avgDiff < -0.05 ? "down" : "";
       const course = { zh: zhText(`HKDSE 數學（必修部分）· ${st.moi === "EMI" ? "英文授課" : "中文授課"}`), en: `HKDSE Mathematics (Compulsory Part) · ${st.moi === "EMI" ? "English medium" : "Chinese medium"}` };
       const val = (o) => lang === "en" ? o.en : lang === "zh" ? zhText(o.zh) : `${zhText(o.zh)}<span class="sub-en">${o.en}</span>`;
       const hasCjk = /[\u4e00-\u9fff]/.test(d.summary);
       const noteLabel = (lang === "en" && hasCjk) ? pr("noteOrig", "en") : pr("note", lang);
       const hwTxt = { zh: `${nQ} 題（滿分 ${marks} 分），建議用時約 ${mins} 分鐘，請於下一堂前完成。`, en: `${nQ} questions (${marks} marks), about ${mins} minutes. Please complete before the next lesson.` };
       const estTxt = weak.length > 0
-        ? { zh: "建議於未來數堂優先鞏固上述薄弱細項（目前掌握度 3/5 或以下），配合課後練習與驗根檢查，逐步提升答題穩定度與步驟分表現。",
-            en: "Over the next few lessons, focus on consolidating the highlighted topics (currently 3/5 or below) with targeted practice and solution checks to build greater accuracy and consistency." }
+        ? { zh: "建議於未來數堂優先鞏固上述薄弱細項（掌握度 3/5 或以下），配合課後練習與驗根檢查，逐步提升答題穩定度與步驟分表現。",
+            en: "Over the next few lessons, focus on consolidating the highlighted topics (currently 3/5 or below) with targeted practice and solution checks to build consistency." }
         : { zh: "目前所選細項整體掌握穩固，建議透過限時練習維持運算準確度，並按學校進度銜接下一課題。",
-            en: "Progress across the selected topics is currently secure. Continue with timed practice to maintain accuracy and prepare smoothly for the next topic in the school scheme." };
+            en: "Progress across the selected topics is currently secure. Continue with timed practice to maintain accuracy and prepare smoothly for the next topic." };
       const nextTxt = weak.length ? { zh: weak.map(s => zhText(s.name_cmi)).join("、"), en: weak.map(s => s.name_emi).join(", ") } : { zh: "按學校進度推進新課題", en: "Move on to the next topic in the school scheme" };
       const color = L => L === "weak" ? "#b42318" : L === "mid" ? "#b45309" : "#0f5241";
+      const pipCls = L => L === "weak" ? "on-weak" : L === "mid" ? "on-mid" : "on-strong";
       const rptMark = lang === "en" ? "DRAFT · PENDING REVIEW" : zhText("草稿 · 待助教審核");
       const rptBrand = lang === "en" ? "AstraSight Academy" : zhText("知星數理　AstraSight Academy");
       const rptLangAttr = lang === "en" ? "en" : activeZhLang();
       const refColon = lang === "en" ? ": " : "：";
+      const rptRefNo = `ASA-RPT-${d.date.replace(/-/g, "")}-${d.token}`;
+      const meter = (score, L) => `<span class="rpt-meter" aria-hidden="true">${[1,2,3,4,5].map(v => `<i class="rpt-pip ${v <= score ? pipCls(L) : ""}"></i>`).join("")}</span>`;
+      const delta = (a, b) => {
+        const diff = a - b;
+        if (diff > 0) return `<span class="rpt-delta up">↑ +${diff}</span>`;
+        if (diff < 0) return `<span class="rpt-delta down">↓ ${diff}</span>`;
+        return `<span class="rpt-delta">${lang === "en" ? "—" : "→"}</span>`;
+      };
+      const kpiLbl = (zh, en) => lang === "en" ? en : lang === "zh" ? zhText(zh) : `${zhText(zh)} · ${en}`;
       return `<div class="a4-paper a4-inner rpt ${draft ? "draft-mark" : ""}" ${draft ? `data-mark="${rptMark}"` : ""} lang="${rptLangAttr}">
-        <div style="border-bottom:1.6pt solid #0f5241;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
-          <div><div style="font-size:9.5pt;color:#0f5241;font-weight:700;">${rptBrand}</div><h2 style="font-size:19pt;font-weight:700;margin:4px 0 0;">${pr("title", lang)}</h2></div>
-          <div class="k rpt-ref">${pr("ref", lang === "bi" ? "en" : lang)}${refColon}<span style="font-family:Consolas,monospace;color:#111;">ASA-RPT-${d.date.replace(/-/g, "")}-${d.token}</span></div>
+        <div class="rpt-topbar">
+          <span>HKDSE MATHEMATICS · LESSON PROGRESS DOSSIER</span>
+          <span style="font-family:Consolas,monospace;">${rptRefNo}</span>
         </div>
-        <div class="tbl-wrap" style="margin-bottom:18px;"><table class="tbl rpt-meta-tbl" style="font-size:9.8pt;"><tr>
-          <td class="l" style="width:25%;"><div class="k">${pr("student", lang)}</div><strong>${esc(st.masked_name)}</strong></td>
-          <td class="l" style="width:22%;"><div class="k">${pr("grade", lang)}</div>${val({ zh: st.grade, en: st.grade_en })}</td>
+        <div style="padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1.2pt solid #111;">
+          <div><div style="font-size:9.2pt;color:#0f5241;font-weight:700;">${rptBrand}</div><h2 style="font-size:19pt;font-weight:700;margin:3px 0 0;">${pr("title", lang)}</h2></div>
+          <div class="k rpt-ref">${pr("ref", lang === "bi" ? "en" : lang)}${refColon}<span style="font-family:Consolas,monospace;color:#111;">${rptRefNo}</span></div>
+        </div>
+        <div class="tbl-wrap" style="margin-bottom:14px;"><table class="tbl rpt-meta-tbl" style="font-size:9.6pt;"><tr>
+          <td class="l" style="width:24%;"><div class="k">${pr("student", lang)}</div><strong>${esc(st.masked_name)}</strong></td>
+          <td class="l" style="width:20%;"><div class="k">${pr("grade", lang)}</div>${val({ zh: st.grade, en: st.grade_en })}</td>
           <td class="l"><div class="k">${pr("course", lang)}</div>${val(course)}</td>
           <td class="l rpt-date-val" style="width:18%;white-space:nowrap;"><div class="k">${pr("date", lang)}</div>${d.date}</td></tr></table></div>
-        <div class="tbl-wrap" style="margin-bottom:18px;"><table class="tbl rpt-prog-tbl"><thead><tr><th style="text-align:left;">${pr("topic", lang)}</th><th style="width:13%;">${pr("before", lang)}</th><th style="width:13%;">${pr("after", lang)}</th><th style="width:22%;">${pr("status", lang)}</th></tr></thead><tbody>
-          ${sps.map(sp => { const b = st.mastery[sp.id] ?? 3, a = sc[sp.id], L = lvl(a); return `<tr><td class="l">${topicNameForParent(sp, st, lang)}</td><td>${b}/5</td><td><strong>${a}/5</strong>${a > b ? " ▲" : a < b ? " ▼" : ""}</td><td><span class="pill" style="color:${color(L)};">${pr("lvl", lang === "bi" ? "zh" : lang, L)}</span>${lang === "bi" ? `<span class="sub-en">${PR.lvl[L].en}</span>` : ""}</td></tr>`; }).join("")}
-        </tbody></table></div>
-        <div style="margin-bottom:14px;"><div style="font-weight:700;margin-bottom:2px;">${pr("summary", lang)}</div><div>${composeSummary(st, sps, sc, lang)}</div></div>
-        <div style="margin-bottom:14px;background:#f6f8f7;border-left:3px solid #0f5241;padding:10px 14px;"><div style="font-weight:700;margin-bottom:2px;">${noteLabel}</div><div>${esc(lang === "en" ? d.summary : zhText(d.summary))}</div></div>
-        <div class="rpt-pair-grid">
-          <div class="inst-box" style="border-color:#d1d5db;"><div style="font-weight:700;">${pr("hw", lang)}</div>${val(hwTxt)}</div>
-          <div class="inst-box" style="border-color:#d1d5db;"><div style="font-weight:700;">${pr("next", lang)}</div>${val(nextTxt)}</div>
+        <div class="rpt-kpi-grid">
+          <div class="rpt-kpi">
+            <div class="rpt-kpi-lbl">${kpiLbl("平均掌握度", "Avg Mastery")}</div>
+            <div class="rpt-kpi-val">${avgBeforeNum.toFixed(1)} → ${avgAfterNum.toFixed(1)}<span style="font-size:9.5pt;font-weight:600;color:#525e58;"> / 5</span> <span class="rpt-delta ${avgDiffCls}">${avgDiffTxt}</span></div>
+            <div class="rpt-kpi-sub">${lang === "en" ? `${sps.length} subtopics assessed` : zhText(`本次評估 ${sps.length} 個細項`)}</div>
+          </div>
+          <div class="rpt-kpi">
+            <div class="rpt-kpi-lbl">${kpiLbl("課後鞏固任務", "Homework")}</div>
+            <div class="rpt-kpi-val">${lang === "en" ? `${nQ} Qs · ${marks} m` : zhText(`${nQ} 題 · ${marks} 分`)}</div>
+            <div class="rpt-kpi-sub">${lang === "en" ? `Est. ~${mins} min` : zhText(`建議用時約 ${mins} 分鐘`)}</div>
+          </div>
+          <div class="rpt-kpi">
+            <div class="rpt-kpi-lbl">${kpiLbl("重點跟進", "Next Focus")}</div>
+            <div class="rpt-kpi-val" style="color:${weak.length ? "#b42318" : "#0f5241"};">${weak.length ? (lang === "en" ? `${weak.length} Priority Item(s)` : zhText(`${weak.length} 項需加強`)) : (lang === "en" ? "On Track" : zhText("整體穩固"))}</div>
+            <div class="rpt-kpi-sub">${weak.length ? (lang === "en" ? "Score 3/5 or below" : zhText("掌握度 3/5 或以下")) : (lang === "en" ? "Ready for next topic" : zhText("可銜接下一課題"))}</div>
+          </div>
         </div>
-        <div style="margin-bottom:22px;"><div style="font-weight:700;margin-bottom:2px;">${pr("est", lang)}</div>${val(estTxt)}</div>
-        <div style="border-top:.8pt solid #d1d5db;padding-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;" class="k"><span>${val(PR.privacy)}</span><span>${val(PR.team)}</span></div>
+        <div class="rpt-sec-hd">${kpiLbl("細項掌握評估", "Topic Mastery Breakdown")}</div>
+        <div class="tbl-wrap" style="margin-bottom:16px;"><table class="tbl rpt-prog-tbl"><thead><tr><th style="text-align:left;">${pr("topic", lang)}</th><th style="width:11%;">${pr("before", lang)}</th><th style="width:28%;">${pr("after", lang)}</th><th style="width:19%;">${pr("status", lang)}</th></tr></thead><tbody>
+          ${sps.map(sp => { const b = st.mastery[sp.id] ?? 3, a = sc[sp.id], L = lvl(a); return `<tr><td class="l">${topicNameForParent(sp, st, lang)}</td><td>${b}/5</td><td style="white-space:nowrap;"><strong>${a}/5</strong>${meter(a, L)}${delta(a, b)}</td><td><span class="pill" style="color:${color(L)};">${pr("lvl", lang === "bi" ? "zh" : lang, L)}</span>${lang === "bi" ? `<span class="sub-en">${PR.lvl[L].en}</span>` : ""}</td></tr>`; }).join("")}
+        </tbody></table></div>
+        <div class="rpt-sec-hd">${pr("summary", lang)}</div>
+        <div style="margin-bottom:12px;">${composeSummary(st, sps, sc, lang)}</div>
+        <div style="margin-bottom:14px;background:#f4f8f6;border-left:3pt solid #0f5241;border-radius:0 5px 5px 0;padding:10px 14px;"><div style="font-weight:700;margin-bottom:2px;color:#0a3c2f;">${noteLabel}</div><div>${esc(lang === "en" ? d.summary : zhText(d.summary))}</div></div>
+        <div class="rpt-sec-hd">${kpiLbl("課後與下堂行動計劃", "Action Plan")}</div>
+        <div class="rpt-pair-grid">
+          <div class="inst-box" style="border-color:#cbd5e1;background:#fcfcfb;"><div style="font-weight:700;color:#0a3c2f;">${pr("hw", lang)}</div>${val(hwTxt)}</div>
+          <div class="inst-box" style="border-color:#cbd5e1;background:#fcfcfb;"><div style="font-weight:700;color:#0a3c2f;">${pr("next", lang)}</div>${val(nextTxt)}</div>
+        </div>
+        <div style="margin-bottom:18px;font-size:9.3pt;"><div style="font-weight:700;margin-bottom:2px;">${pr("est", lang)}</div>${val(estTxt)}</div>
+        <div style="border-top:.8pt solid #d1d5db;padding-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;" class="k"><span>${val(PR.privacy)}</span><span>${val(PR.team)}</span></div>
+        ${footer(prefix, "RPT", 1)}
       </div>`;
     }
     function parentMessage() {
@@ -12394,9 +13264,9 @@ Rules:
           font-family: ${pdfPaperFont} !important;
         }
         .a4-paper.a4-cover {
-          display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 34px !important;
-          width: 794px !important; height: 1123px !important; min-height: 1123px !important; max-height: 1123px !important;
-          padding: 48px 52px 46px !important; overflow: hidden !important;
+          display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 24px !important;
+          width: 794px !important; height: 1058px !important; min-height: 1058px !important; max-height: 1058px !important;
+          padding: 38px 50px 22px !important; overflow: hidden !important;
         }
         .a4-paper.a4-cover .cover-hero { padding: 54px 10px 20px !important; }
         .a4-paper.a4-cover .cover-subtitle { font-family: ${pdfPaperFont} !important; letter-spacing: normal !important; word-spacing: 0.08em !important; line-height: 1.48 !important; }
@@ -12417,10 +13287,17 @@ Rules:
         .a4-paper.a4-inner .rm-head { padding: 2.5px 14px !important; }
         .a4-paper.a4-inner .rm-body { padding: 5px 14px !important; line-height: 1.45 !important; }
         .a4-paper.a4-inner .ans-line { margin-top: 4px !important; padding-top: 4px !important; }
-        .a4-paper.a4-inner .teacher-only-box { margin-top: 8px !important; padding: 6px 11px !important; line-height: 1.45 !important; }
-        .a4-paper.a4-inner .practice-link-box { margin-top: 8px !important; }
-        .a4-paper.a4-inner .concept-list { line-height: 1.48 !important; }
-        .a4-paper.a4-inner .concept-list p { margin-bottom: 5px !important; }
+        .a4-paper.a4-inner .warmup-list { gap: 9px !important; }
+        .a4-paper.a4-inner .warmup-card { padding: 8px 12px !important; }
+        .a4-paper.a4-inner .concept-card { padding: 10px 13px !important; margin-bottom: 10px !important; }
+        .a4-paper.a4-inner .concept-hero { padding: 6px 14px !important; margin: 6px auto 8px !important; }
+        .a4-paper.a4-inner .cf-row { padding: 4.5px 8px !important; font-size: 9pt !important; }
+        .a4-paper.a4-inner .qp-box { margin-top: 0 !important; }
+        .a4-paper.a4-inner .qp-body { padding: 7px 12px !important; }
+        .a4-paper.a4-inner .drill-stack { gap: 9px !important; }
+        .a4-paper.a4-inner .ex-pair { gap: 6px !important; }
+        .a4-paper.a4-inner .rpt-kpi-grid { gap: 8px !important; margin-bottom: 12px !important; }
+        .a4-paper.a4-inner .rpt-kpi { padding: 7px 10px !important; }
         .a4-paper.a4-inner .work-lines { margin: 5px 0 3px !important; }
         .a4-paper table.eq td { padding: 3px 2px !important; font-family: "Times New Roman", "Noto Serif TC", serif !important; line-height: 1.42 !important; }
         .a4-paper .m { font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif !important; }
@@ -12475,9 +13352,11 @@ Rules:
     function _normalizeCloneForCanvas(idoc, paperEl) {
       // 1) Convert .work-lines gradient into crisp explicit ruled rows (html2canvas ignores/drops faint repeating-linear-gradient)
       paperEl.querySelectorAll(".work-lines").forEach(wl => {
+        const isWarmup = !!wl.closest(".warmup-card");
         const inlineMin = parseInt(wl.style.minHeight || "0", 10);
-        const targetH = Math.min(inlineMin > 0 ? inlineMin : 104, 108);
-        const rows = Math.max(2, Math.round(targetH / 28));
+        const cap = isWarmup ? 140 : 112;
+        const targetH = Math.min(inlineMin > 0 ? inlineMin : (isWarmup ? 140 : 108), cap);
+        const rows = Math.max(isWarmup ? 5 : 2, Math.round(targetH / 28));
         wl.style.minHeight = "0";
         wl.style.height = "auto";
         wl.innerHTML = Array.from({ length: rows }, () => `<div style="height:26px;border-bottom:1px solid #d1d5db;"></div>`).join("");
@@ -12686,8 +13565,8 @@ Rules:
       const tables = [];
       const containerCap = maxSliceCssPx * 0.84;
       const subCap = maxSliceCssPx * 0.48;
-      const atomicSel = ".tbl tr, table.eq tr, svg, img, li, .concept-list p, .fbox p, .ans-line, .cover-student-tbl, .self-check-box, .ex-practice-ref, .teacher-explanation, .rm-head, .rm-body p, .sec-banner, .ex-head";
-      const containerSel = ".ex-box, .teacher-only-box, .practice-link-box, .glossary-tbl, .hw-q, .inst-box, .rpt-pair-grid";
+      const atomicSel = ".tbl tr, table.eq tr, svg, img, li, .cf-row, .concept-hero, .concept-checks, .warmup-head, .qp-head, .rpt-kpi, .fbox p, .ans-line, .cover-student-tbl, .self-check-box, .teacher-explanation, .rm-head, .rm-body p, .sec-banner, .ex-head";
+      const containerSel = ".ex-box, .warmup-card, .concept-card, .qp-box, .hw-q, .inst-box, .rpt-pair-grid, .rpt-kpi-grid";
       paperEl.querySelectorAll(atomicSel).forEach(el => {
         const r = el.getBoundingClientRect();
         const top = r.top - baseTop;
@@ -12885,11 +13764,20 @@ Rules:
         let chosenKind = null;
         let bestContainerTop = null;
         for (const b of containers) {
-          if (b.top > minFillCssY && b.top < idealCssY && b.bottom > idealCssY + 2) {
+          const isConcept = String(b.cls || "").includes("concept-card");
+          const floor = isConcept ? Math.min(minFillCssY, maxSliceCssPx * 0.42) : minFillCssY;
+          if (b.top > floor && b.top < idealCssY && b.bottom > idealCssY + 2) {
             if (bestContainerTop === null || b.top < bestContainerTop) bestContainerTop = b.top;
           }
         }
         if (bestContainerTop !== null) {
+          // Pull preceding section banner with the pushed container to avoid orphan headings
+          for (const h of (hints.headings || [])) {
+            if (h.top >= hardFloorCssY && h.bottom <= bestContainerTop && (bestContainerTop - h.top) < 72) {
+              bestContainerTop = h.top;
+              break;
+            }
+          }
           chosenCssY = bestContainerTop - 4;
           chosenKind = "container";
         }
@@ -13187,8 +14075,9 @@ Rules:
             pdfPage++;
             if (pdfPage > 1) pdf.addPage("a4", "portrait");
             const imgData = canvas.toDataURL("image/jpeg", 0.92);
-            const drawH = Math.min(A4_H_MM, (canvas.height / canvas.width) * A4_W_MM);
+            const drawH = Math.min(A4_H_MM - 15, (canvas.height / canvas.width) * A4_W_MM);
             pdf.addImage(imgData, "JPEG", 0, 0, A4_W_MM, drawH, undefined, "FAST");
+            _drawPdfFooter(pdf, prefix, docTag, pdfPage);
           } else {
             const cssToCanvas = canvas.height / elH;
             const slices = _computeSlices(canvas, hints, cssToCanvas, MAX_SLICE_CSS_PX);
