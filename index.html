@@ -263,11 +263,13 @@
     .ans-line { margin-top: 8px; padding-top: 6px; border-top: .8pt dashed #ccc; }
     .work-lines { background-image: repeating-linear-gradient(to bottom, transparent, transparent 27px, #d1d5db 27px, #d1d5db 28px); min-height: 112px; margin: 10px 0 6px; }
     table.eq { border-collapse: collapse; margin: 6px 0 6px 14px; width: calc(100% - 14px); }
-    table.eq td { padding: 2px 3px; vertical-align: middle; font-family: "Cambria Math", "Times New Roman", serif; font-size: 10.8pt; line-height: 1.5; }
+    table.eq td { padding: 2px 3px; vertical-align: middle; font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif; font-size: 10.8pt; line-height: 1.5; }
     table.eq td.lhs { text-align: right; white-space: nowrap; }
     table.eq td.op { text-align: center; width: 24px; padding: 2px 6px; }
     table.eq td.tag { text-align: right; width: 64px; padding-left: 12px; font-family: "Times New Roman", serif; font-size: 9.4pt; font-weight: 700; white-space: nowrap; }
-    .m { font-family: "Cambria Math", "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif; }
+    .m { font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif; }
+    .cjk-op { font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif; font-size: .94em; padding: 0 2px; font-weight: 400; }
+    html[lang="zh-Hans"] .cjk-op { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
     .pre-line { white-space: pre-line; }
     .m sup { font-size: .72em; vertical-align: super; line-height: 0; }
     .m sub { font-size: .72em; vertical-align: sub; line-height: 0; }
@@ -1674,12 +1676,24 @@ html[data-theme="dark"] .promo-s3-flow svg circle[r="3"] {
     padding: 0;
   }
 }
-/* Tablet portrait (640–860px): keep brand wordmark untruncated alongside theme button */
-@media (min-width: 640px) and (max-width: 860px) {
+/* Tablet portrait (640–900px): keep brand wordmark untruncated even with Admin controls */
+@media (min-width: 640px) and (max-width: 900px) {
   #demoApp > header #backToPromoBtn .back-label { display: none; }
   #demoApp > header #backToPromoBtn { width: 32px; padding: 0; }
   #demoApp > header .theme-btn { width: 32px; padding: 0; }
-  #demoApp > header .stepper button { padding: 0 7px; font-size: 12px; }
+  #demoApp > header .stepper button { padding: 0 6px; font-size: 11.5px; gap: 4px; }
+  #demoApp > header .stepper .nav-full { display: none; }
+  #demoApp > header .stepper .nav-short { display: inline; }
+  #demoApp > header #adminSettingsBtn { padding: 0 8px; font-size: 11.5px; }
+  #demoApp > header .brand-serif { overflow: visible; text-overflow: clip; white-space: nowrap; }
+  #demoApp > header > div > div:first-child { flex-shrink: 0; }
+}
+/* Tablet landscape (901–1180px): keep brand subtitle untruncated even with Admin controls */
+@media (min-width: 901px) and (max-width: 1180px) {
+  #demoApp > header #backToPromoBtn .back-label { display: none; }
+  #demoApp > header #backToPromoBtn { width: 32px; padding: 0; }
+  #demoApp > header .stepper button { padding: 0 8px; gap: 4px; font-size: 12px; }
+  #demoApp > header > div > div:first-child { flex-shrink: 0; }
 }
 
 /* Promo header frosted pill variant */
@@ -1758,6 +1772,213 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
   .ex-body { padding: 10px 14px; }
   .work-lines { min-height: 68px !important; }
 }
+
+/* ===== v6.2 Unified Login Modal, Account Chip, Admin Bar & Responsive Polish ===== */
+#loginModal {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(16, 26, 22, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#loginModal.hidden { display: none; }
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 26px 22px;
+  box-shadow: 0 24px 60px rgba(10, 30, 24, 0.24);
+  position: relative;
+}
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+.login-brand .brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #0f5241;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.login-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+.login-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+  line-height: 1.45;
+}
+.login-err {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+html[data-theme="dark"] .login-err {
+  background: rgba(180, 35, 24, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+.login-err.hidden { display: none; }
+.login-trials {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.login-trials summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--brand-text);
+  font-weight: 600;
+  user-select: none;
+  list-style: none;
+}
+.login-trials summary::-webkit-details-marker { display: none; }
+.login-trials summary::before { content: "▸ "; display: inline-block; transition: transform .15s ease; }
+.login-trials[open] summary::before { transform: rotate(90deg); }
+.trial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+.trial-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.trial-chip:hover {
+  border-color: var(--brand-text);
+  background: var(--bg-surface-hover);
+}
+.trial-chip .tc-role {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--brand-text);
+  white-space: nowrap;
+}
+.trial-chip .tc-role.is-ta {
+  color: #92400e;
+  border-color: #f3d1a2;
+  background: #fff7ed;
+}
+html[data-theme="dark"] .trial-chip .tc-role.is-ta {
+  color: #fcd34d;
+  border-color: rgba(252, 211, 77, 0.35);
+  background: rgba(180, 83, 9, 0.22);
+}
+
+/* Logged-in Account Chip */
+.acct-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 3px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.acct-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #0f5241;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.acct-avatar.is-ta { background: #b45309; }
+.acct-avatar.is-admin { background: #1e293b; }
+.acct-name { font-weight: 600; max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
+.acct-role {
+  font-size: 11px;
+  color: var(--muted);
+  padding-right: 2px;
+}
+.acct-logout {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.acct-logout:hover { background: var(--bg-soft); color: var(--ink); }
+@media (max-width: 860px) {
+  .acct-name, .acct-role { display: none; }
+  .acct-chip { padding: 2px 3px; gap: 3px; }
+}
+@media (max-width: 639px) {
+  .acct-chip { min-height: 36px; }
+}
+
+/* Admin overview strip (visible ONLY for role === 'admin') */
+#adminStrip {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+#adminStrip.hidden { display: none; }
+
+/* TA restricted stepper (hides Step 1 cleanly) */
+.stepper button.role-hidden { display: none !important; }
+.stepper.is-ta-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Tablet 768px & Report date wrapping fixes */
+#taBadge { white-space: nowrap !important; flex-shrink: 0 !important; }
+.rpt-meta-tbl .rpt-date-val { white-space: nowrap; }
+.rpt-meta-tbl td.l { word-break: keep-all; overflow-wrap: anywhere; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col in-promo">
@@ -1793,7 +2014,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
           </svg>
           <span class="theme-label">淺色</span>
         </button>
-        <button id="promoSkipBtn" type="button" class="promo-skip" data-i18n="promoSkip">進入演示</button>
+        <button id="promoSkipBtn" type="button" class="promo-skip" data-i18n="promoSkip">登入</button>
       </div>
     </div>
 
@@ -1850,7 +2071,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
     <section class="promo-slide promo-s3" data-slide-idx="2" data-theme="light" aria-label="第 3 屏" data-i18n-aria="promoSlide3Aria">
       <div class="promo-inner">
         <h2 class="promo-title promo-reveal" data-i18n-html="promoS3Title"><span class="promo-seg">選學生，選課題。</span><span class="promo-seg">講義、練習、家長報告，</span><span class="promo-seg">一次生成。</span></h2>
-        <p class="promo-sub promo-reveal" data-i18n="promoS3Sub">按學生弱點配置，老師審核後交付。</p>
+        <p class="promo-sub promo-reveal" data-i18n="promoS3Sub">按學生弱點編排，老師審核後交付。</p>
         <div class="promo-s3-flow promo-reveal" aria-hidden="true">
           <svg viewBox="0 0 360 44" fill="none">
             <line x1="36" y1="22" x2="176" y2="22" stroke="#0f5241" stroke-opacity=".26" stroke-width="1.5"/>
@@ -1876,10 +2097,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       </div>
       <div class="promo-inner">
         <h2 class="promo-title promo-reveal" data-i18n-html="promoS4Title"><span class="promo-seg">你負責教，</span><span class="promo-seg">剩下的交給 ASA。</span></h2>
-        <p class="promo-sub promo-reveal" data-i18n="promoS4Sub">產品內測中，下面是真實工作台的演示版。</p>
+        <p class="promo-sub promo-reveal" data-i18n="promoS4Sub">為香港 HKDSE 數理導師打造的雙語備課與家校交付工作台。</p>
         <div class="promo-cta-wrap promo-reveal">
           <button id="enterDemoBtn" type="button" class="promo-cta">
-            <span data-i18n="promoEnter">進入演示</span>
+            <span data-i18n="promoEnter">登入工作台</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -1901,6 +2122,40 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         <p data-i18n="betaP2">頁面中的學生檔案與示例均為演示數據，僅供體驗教學流程與互動。</p>
       </div>
       <button id="betaOkBtn" type="button" class="beta-ok" data-i18n="betaOk">知道了，開始了解</button>
+    </div>
+  </div>
+
+
+  <!-- ==================== UNIFIED ACCOUNT LOGIN MODAL ==================== -->
+  <div id="loginModal" class="no-print promo-font hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <button id="loginCloseBtn" type="button" class="beta-close" aria-label="關閉登入視窗" data-i18n-aria="loginCloseAria">×</button>
+      <div class="login-brand">
+        <div class="brand-mark brand-serif" aria-hidden="true">知</div>
+        <div class="min-w-0 leading-tight">
+          <div class="brand-serif text-[16px] font-bold" data-i18n="brandShort">知星數理</div>
+          <div class="text-[11.5px] t-muted" data-i18n="promoBrandSub">AstraSight Academy · ASA</div>
+        </div>
+      </div>
+      <h2 id="loginModalTitle" class="login-title" data-i18n="loginTitle">登入備課工作台</h2>
+      <p class="login-sub" data-i18n="loginSub">請輸入導師、助教或管理員帳號，系統將自動載入對應權限與課堂資料。</p>
+      <div id="loginErrBox" class="login-err hidden" role="alert"></div>
+      <form id="loginForm" class="space-y-3" novalidate>
+        <div>
+          <label for="loginAccountInput" class="t-label block mb-1" data-i18n="loginAccountLbl">帳號（電郵）</label>
+          <input id="loginAccountInput" type="email" autocomplete="username" placeholder="name@asa.hk" class="field" required />
+        </div>
+        <div>
+          <label for="loginPasswordInput" class="t-label block mb-1" data-i18n="loginPasswordLbl">密碼</label>
+          <input id="loginPasswordInput" type="password" autocomplete="current-password" placeholder="請輸入密碼" data-i18n-placeholder="loginPasswordPh" class="field" required />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary w-full min-h-[42px] text-[14px]" data-i18n="loginSubmit">登入</button>
+      </form>
+      <details class="login-trials">
+        <summary data-i18n="loginTrialsSummary">體驗帳號（點擊一鍵填入）</summary>
+        <div id="trialAccountsGrid" class="trial-grid"></div>
+        <p class="text-[11px] t-muted mt-2 leading-snug" data-i18n="loginTrialsNote">以上為內測體驗帳號（統一密碼 asa2026），學生與課堂資料均為示例數據。</p>
+      </details>
     </div>
   </div>
 
@@ -1950,20 +2205,34 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
           </svg>
           <span class="back-label" data-i18n="backToPromo">返回介紹</span>
         </button>
-        <button id="toggleApiBtn" type="button" class="btn btn-secondary px-2 sm:px-3 text-[12px] sm:text-[13px] min-h-[36px] sm:min-h-[32px] shrink-0" aria-expanded="false" aria-controls="apiDrawer" aria-label="演示版 · 無需登入，點擊開啟連線與引擎設定">
-          <span id="modeDot" class="w-2 h-2 rounded-full bg-[#525e58]" aria-hidden="true"></span>
-          <span id="modeLabel"><span id="modeLabelMain">演示版</span><span id="modeLabelSub" class="hidden lg:inline"> · 無需登入</span></span>
-        </button>
+        <button id="adminSettingsBtn" type="button" class="hidden btn btn-secondary px-2 sm:px-3 text-[12px] sm:text-[13px] min-h-[36px] sm:min-h-[32px] shrink-0" aria-expanded="false" aria-controls="adminDrawer" data-i18n="adminSettingsBtn">系統設定</button>
+        <div id="acctChip" class="acct-chip" title="">
+          <span id="acctAvatar" class="acct-avatar" aria-hidden="true">黃</span>
+          <span id="acctName" class="acct-name">黃老師</span>
+          <span id="acctRole" class="acct-role">導師</span>
+          <button id="logoutBtn" type="button" class="acct-logout" data-i18n="logoutBtn">登出</button>
+        </div>
       </div>
     </div>
 
-    <!-- Engine settings drawer -->
-    <div id="apiDrawer" class="hidden border-t border-[#dcd7cb] bg-[#f3f1eb]">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 space-y-3">
+    <!-- Admin-only overview strip (hidden for Tutor & TA roles) -->
+    <div id="adminStrip" class="hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="px-2 py-0.5 rounded-full bg-[#1e293b] text-white font-semibold text-[11px]" data-i18n="adminBadge">管理員視圖</span>
+          <span id="adminSummaryText" class="t-muted"></span>
+        </div>
+        <div id="adminServiceBadge" class="text-[11.5px] font-medium t-muted"></div>
+      </div>
+    </div>
+
+    <!-- Admin-only settings drawer (NEVER rendered/accessible for Tutor or TA roles) -->
+    <div id="adminDrawer" class="hidden border-t border-[#dcd7cb] bg-[#f3f1eb]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#dcd7cb]">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 t-body">
-            <span class="font-semibold" data-i18n="drawerTitle">連線與引擎設定</span>
-            <span class="t-muted text-[12.5px]" data-i18n="drawerDesc">預設為離線演示版，無需登入或填寫金鑰即可體驗完整備課流程。</span>
+            <span class="font-semibold" data-i18n="adminDrawerTitle">管理員系統設定</span>
+            <span class="t-muted text-[12.5px]" data-i18n="adminDrawerDesc">僅管理員可見。公開網頁絕不內嵌真實金鑰，正式連線請使用安全代理端點。</span>
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -1984,29 +2253,49 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
             </div>
           </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-          <div class="md:col-span-4 lg:col-span-3">
-            <label for="engineMode" class="t-label block mb-1" data-i18n="engineModeLabel">運作模式</label>
-            <select id="engineMode" class="field">
-              <option value="sandbox" data-i18n="engineOptSandbox">離線演示版（無需登入）</option>
-              <option value="deepseek" data-i18n="engineOptA">進階連線 A（自訂金鑰）</option>
-              <option value="gemini" data-i18n="engineOptB">進階連線 B（自訂金鑰）</option>
-              <option value="custom" data-i18n="engineOptCustom">自訂相容端點（OpenAI 格式）</option>
-            </select>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 card p-3.5 space-y-2.5">
+            <div class="t-label" data-i18n="adminPwTitle">變更管理員密碼（僅存於本機瀏覽器雜湊）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="adminCurPw" type="password" autocomplete="current-password" placeholder="目前密碼" data-i18n-placeholder="adminCurPwPh" class="field" />
+              <input id="adminNewPw" type="password" autocomplete="new-password" placeholder="新密碼（至少 6 字元）" data-i18n-placeholder="adminNewPwPh" class="field" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11.5px] t-muted" data-i18n="adminPwHint">安全提示：正式多裝置管理需配合後端帳號服務。</span>
+              <button id="saveAdminPwBtn" type="button" class="btn btn-secondary shrink-0" data-i18n="saveAdminPwBtn">更新密碼</button>
+            </div>
           </div>
-          <div id="customUrlWrap" class="hidden md:col-span-5 lg:col-span-3">
-            <label for="customBaseUrl" class="t-label block mb-1" data-i18n="customUrlLabel">端點網址（Base URL）</label>
-            <input id="customBaseUrl" type="text" placeholder="https://example.com/v1" class="field font-mono text-[12px]" />
+
+          <div class="lg:col-span-7 card p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="t-label" data-i18n="adminEngineTitle">內部生成服務設定（SCNet.AI · 預設 GLM-5.2）</span>
+              <span id="adminConnStatus" class="text-[11.5px] t-muted"></span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
+              <div class="md:col-span-4">
+                <label for="engineMode" class="t-label block mb-1" data-i18n="engineModeLabel">連線模式</label>
+                <select id="engineMode" class="field">
+                  <option value="sandbox" data-i18n="engineOptSandbox">內建離線編排（無需金鑰）</option>
+                  <option value="scnet_proxy" data-i18n="engineOptScnetProxy">SCNet.AI 安全代理（推薦）</option>
+                  <option value="custom" data-i18n="engineOptCustom">SCNet.AI / OpenAI 直連（本機測試）</option>
+                </select>
+              </div>
+              <div id="customUrlWrap" class="hidden md:col-span-5">
+                <label for="customBaseUrl" class="t-label block mb-1" data-i18n="customUrlLabel">代理或端點網址</label>
+                <input id="customBaseUrl" type="text" placeholder="https://asa-scnet-proxy.workers.dev" class="field font-mono text-[12px]" />
+              </div>
+              <div id="customModelWrap" class="hidden md:col-span-3">
+                <label for="customModel" class="t-label block mb-1" data-i18n="customModelLabel">模型名稱</label>
+                <input id="customModel" type="text" value="GLM-5.2" class="field font-mono text-[12px]" />
+              </div>
+              <div id="apiKeyWrap" class="hidden md:col-span-9">
+                <label for="apiKeyInput" class="t-label block mb-1" data-i18n="apiKeyLabel">測試金鑰（僅保存在目前分頁記憶體，絕不寫入網頁）</label>
+                <input id="apiKeyInput" type="password" autocomplete="off" placeholder="留空或僅於本機測試填入" data-i18n-placeholder="apiKeyPh" class="field" />
+              </div>
+              <div class="md:col-span-3"><button id="saveApiBtn" type="button" class="btn btn-primary w-full" data-i18n="saveApiBtn">套用設定</button></div>
+            </div>
           </div>
-          <div id="customModelWrap" class="hidden md:col-span-3 lg:col-span-2">
-            <label for="customModel" class="t-label block mb-1" data-i18n="customModelLabel">服務名稱</label>
-            <input id="customModel" type="text" placeholder="選填" data-i18n-placeholder="customModelPh" class="field font-mono text-[12px]" />
-          </div>
-          <div id="apiKeyWrap" class="md:col-span-6 lg:col-span-7">
-            <label for="apiKeyInput" class="t-label block mb-1" data-i18n="apiKeyLabel">連線金鑰（僅保存在目前分頁記憶體中）</label>
-            <input id="apiKeyInput" type="password" autocomplete="off" placeholder="演示版無需填寫" data-i18n-placeholder="apiKeyPh" class="field" />
-          </div>
-          <div class="md:col-span-2"><button id="saveApiBtn" type="button" class="btn btn-primary w-full" data-i18n="saveApiBtn">套用設定</button></div>
         </div>
       </div>
     </div>
@@ -2093,7 +2382,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
             <span class="text-[11px] t-muted leading-snug min-w-0 flex-1" data-i18n="tagInputHint">輸入 # 或關鍵字可選推薦標籤</span>
             <button type="button" id="addDirectiveBtn" class="btn btn-secondary brief-add-btn shrink-0" data-i18n="addDirBtn">加入要求</button>
           </div>
-          <p id="tagHeatNote" class="text-[11px] t-muted leading-snug" data-i18n="tagHeatDisclaimer">熱度只計這部裝置上的使用次數（演示模擬，無後端統計）</p>
+          <p id="tagHeatNote" class="text-[11px] t-muted leading-snug" data-i18n="tagHeatDisclaimer">熱度僅依本裝置的使用次數排序</p>
           <div id="guardrailAlert" class="hidden notice notice-red"></div>
           <div class="space-y-1.5 pt-1">
             <div class="flex items-center justify-between">
@@ -2140,13 +2429,13 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
           <div class="flex flex-wrap items-center gap-1" id="versionTabs" role="group" aria-label="版本" data-i18n-aria="versionLabel"></div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button id="toggleCoverBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none">隱藏封面</button>
-            <button id="printPlanBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none" title="匯出為高解析圖片型 A4 PDF（頁尾為矢量頁碼）" data-i18n="downloadPdfBtn" data-i18n-title="pdfBtnTitle">下載圖片型 PDF</button>
+            <button id="printPlanBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none" title="匯出高解析 A4 排版 PDF" data-i18n="downloadPdfBtn" data-i18n-title="pdfBtnTitle">下載 PDF</button>
             <button id="goStep3Btn" type="button" class="btn btn-primary font-semibold w-full sm:w-auto justify-center" data-i18n="goStep3Btn">下一步：作業與報告 →</button>
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="genStatus" class="gen-status" aria-live="polite"></div>
-          <span class="text-[11.5px] t-muted" data-i18n="pdfHint">提示：下載的 PDF 為高解析排版圖片型（不支援正文文字選取）</span>
+          <span class="text-[11.5px] t-muted" data-i18n="pdfHint">高解析 A4 排版 PDF，方便列印及分享</span>
         </div>
       </div>
       <div id="lessonPlanStack" class="stack flex flex-col items-center gap-6 sm:gap-7"></div>
@@ -2185,7 +2474,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         <div class="space-y-4 flex flex-col min-w-0">
           <div class="space-y-1.5">
             <label for="tutorSummaryInput" class="t-label block" data-i18n="tutorNoteLabel">導師評語</label>
-            <textarea id="tutorSummaryInput" maxlength="160" rows="3" class="field resize-none leading-relaxed"></textarea>
+            <textarea id="tutorSummaryInput" maxlength="160" rows="4" class="field resize-none leading-relaxed"></textarea>
             <p class="text-[12px] t-muted" data-i18n="piiHint">發布前會自動遮蔽學生全名、電話與電郵。</p>
           </div>
           <div id="dirtyNote" class="hidden notice notice-amber" data-i18n="dirtyNote">有未套用的修改，按「更新交付物」後才會寫入作業與報告。</div>
@@ -2196,10 +2485,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
           </div>
           <div class="card p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="t-body font-semibold" data-i18n="taTitle">助教審核（演示視角）</span>
-              <span id="taBadge" class="px-2 py-0.5 rounded text-[12px] font-semibold"></span>
+              <span class="t-body font-semibold" data-i18n="taTitle">審核與發布</span>
+              <span id="taBadge" class="px-2 py-0.5 rounded text-[12px] font-semibold whitespace-nowrap shrink-0"></span>
             </div>
-            <p class="text-[11.5px] t-muted leading-relaxed" data-i18n="taDemoDesc">此演示頁合併導師備課與助教複核流程；正式版本將依帳號角色分權。</p>
+            <p class="text-[11.5px] t-muted leading-relaxed" data-i18n="taDemoDesc">發布前請核對題目、答案與評語；換題或修改評分後需重新審核。</p>
             <p id="taHint" class="text-[12px] t-muted leading-relaxed"></p>
             <button id="taApproveBtn" type="button" class="btn btn-role-amber w-full" data-i18n="taApproveBtn">審核無誤，發布</button>
           </div>
@@ -2214,11 +2503,11 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
               <button data-bk="parent" type="button" data-i18n="bkParent">家長報告</button>
             </div>
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <button id="exportBookletBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none" title="匯出為高解析圖片型 A4 PDF（頁尾為矢量頁碼）" data-i18n="downloadPdfBtn" data-i18n-title="pdfBtnTitle">下載圖片型 PDF</button>
+              <button id="exportBookletBtn" type="button" class="btn btn-secondary flex-1 sm:flex-none" title="匯出高解析 A4 排版 PDF" data-i18n="downloadPdfBtn" data-i18n-title="pdfBtnTitle">下載 PDF</button>
               <button id="copyParentMsgBtn" type="button" class="hidden btn btn-primary flex-1 sm:flex-none" data-i18n="copyParentMsgBtn">複製 WhatsApp 訊息</button>
             </div>
           </div>
-          <div class="text-[11.5px] t-muted text-right" data-i18n="pdfHint">提示：下載的 PDF 為高解析排版圖片型（不支援正文文字選取）</div>
+          <div class="text-[11.5px] t-muted text-right" data-i18n="pdfHint">高解析 A4 排版 PDF，方便列印及分享</div>
         </div>
         <div id="deliveryStack" class="stack flex flex-col items-center gap-6 sm:gap-7"></div>
       </div>
@@ -8390,7 +8679,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         brandSub: "AstraSight Academy · 備課工作台",
         promoBrandSub: "AstraSight Academy · ASA",
         promoAria: "知星數理產品介紹",
-        promoSkip: "進入演示",
+        promoSkip: "登入",
         promoDotsAria: "介紹屏導航",
         promoDot1: "前往第 1 屏", promoDot2: "前往第 2 屏", promoDot3: "前往第 3 屏", promoDot4: "前往第 4 屏",
         promoSlide1Aria: "第 1 屏", promoSlide2Aria: "第 2 屏", promoSlide3Aria: "第 3 屏", promoSlide4Aria: "第 4 屏",
@@ -8400,10 +8689,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         promoS2Title: '<span class="promo-seg">雙語講義、練習、評語，</span><span class="promo-seg">每週重複勞動。</span>',
         promoS2Sub: "中數英數兩套術語，學生弱點各不同，備課永遠從零開始。",
         promoS3Title: '<span class="promo-seg">選學生，選課題。</span><span class="promo-seg">講義、練習、家長報告，</span><span class="promo-seg">一次生成。</span>',
-        promoS3Sub: "按學生弱點配置，老師審核後交付。",
+        promoS3Sub: "按學生弱點編排，老師審核後交付。",
         promoS4Title: '<span class="promo-seg">你負責教，</span><span class="promo-seg">剩下的交給 ASA。</span>',
-        promoS4Sub: "產品內測中，下面是真實工作台的演示版。",
-        promoEnter: "進入演示",
+        promoS4Sub: "為香港 HKDSE 數理導師打造的雙語備課與家校交付工作台。",
+        promoEnter: "登入工作台",
         promoFootnote: "知星數理 · AstraSight Academy",
         betaCloseAria: "關閉公告",
         betaBadge: "內測公告",
@@ -8423,25 +8712,52 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         nav2Full: "課堂講義", nav2Short: "講義",
         nav3Full: "作業與報告", nav3Short: "作業報告",
         backToPromo: "返回介紹",
-        modeDemo: "演示版", modeDemoSub: " · 無需登入", modeLive: "自訂連線已啟用",
-        modeAriaDemo: "演示版 · 無需登入，點擊開啟連線與引擎設定",
-        modeAriaLive: "自訂連線已啟用，點擊開啟連線與引擎設定",
-        drawerTitle: "連線與引擎設定",
-        drawerDesc: "預設為離線演示版，無需登入或填寫金鑰即可體驗完整備課流程。",
-        engineModeLabel: "運作模式",
-        engineOptSandbox: "離線演示版（無需登入）",
-        engineOptA: "進階連線 A（自訂金鑰）",
-        engineOptB: "進階連線 B（自訂金鑰）",
-        engineOptCustom: "自訂相容端點（OpenAI 格式）",
-        customUrlLabel: "端點網址（Base URL）",
-        customModelLabel: "服務名稱",
-        customModelPh: "選填",
-        apiKeyLabel: "連線金鑰（僅保存在目前分頁記憶體中）",
-        apiKeyPh: "演示版無需填寫",
+        loginCloseAria: "關閉登入視窗",
+        loginTitle: "登入備課工作台",
+        loginSub: "請輸入導師、助教或管理員帳號，系統將自動載入對應權限與課堂資料。",
+        loginAccountLbl: "帳號（電郵）",
+        loginPasswordLbl: "密碼",
+        loginPasswordPh: "請輸入密碼",
+        loginSubmit: "登入",
+        loginErrEmpty: "請輸入帳號與密碼。",
+        loginErrInvalid: "帳號或密碼不正確，請再試一次。",
+        loginTrialsSummary: "體驗帳號（點擊一鍵填入）",
+        loginTrialsNote: "以上為內測體驗帳號（統一密碼 asa2026），學生與課堂資料均為示例數據。",
+        roleTutor: "導師", roleTa: "助教", roleAdmin: "管理員",
+        logoutBtn: "登出",
+        toastLoggedIn: (n, r) => `已登入：${n}（${r}）`,
+        toastLoggedOut: "已安全登出",
+        adminSettingsBtn: "系統設定",
+        adminBadge: "管理員視圖",
+        adminSummary: (tN, taN, sN) => `導師展示帳號 ${tN} 個 · 助教帳號 ${taN} 個 · 示例學員 ${sN} 位`,
+        adminDrawerTitle: "管理員系統設定",
+        adminDrawerDesc: "僅管理員可見。公開網頁絕不內嵌真實金鑰，正式連線請使用安全代理端點。",
+        adminPwTitle: "變更管理員密碼（僅存於本機瀏覽器雜湊）",
+        adminCurPwPh: "目前密碼",
+        adminNewPwPh: "新密碼（至少 6 字元）",
+        adminPwHint: "安全提示：正式多裝置管理需配合後端帳號服務。",
+        saveAdminPwBtn: "更新密碼",
+        toastAdminPwWrong: "目前密碼不正確。",
+        toastAdminPwShort: "新密碼至少需 6 個字元。",
+        toastAdminPwUpdated: "管理員密碼已更新（本機瀏覽器生效）",
+        adminEngineTitle: "內部生成服務設定（SCNet.AI · 預設 GLM-5.2）",
+        connSandbox: "目前：內建離線編排",
+        connProxy: "目前：SCNet.AI 安全代理已設定",
+        connCustom: "目前：SCNet.AI 本機直連測試中",
+        engineModeLabel: "連線模式",
+        engineOptSandbox: "內建離線編排（無需金鑰）",
+        engineOptScnetProxy: "SCNet.AI 安全代理（推薦）",
+        engineOptCustom: "SCNet.AI / OpenAI 直連（本機測試）",
+        customUrlLabel: "代理或端點網址",
+        customModelLabel: "模型名稱",
+        customModelPh: "GLM-5.2",
+        apiKeyLabel: "測試金鑰（僅保存在目前分頁記憶體，絕不寫入網頁）",
+        apiKeyPh: "留空或僅於本機測試填入",
         saveApiBtn: "套用設定",
-        toastKeyShort: "金鑰長度不足（至少需 6 個字元），目前維持離線演示版。",
-        toastKeyMissing: "請先填入連線金鑰，否則會繼續使用離線演示版。",
-        toastLiveOn: "已切換至自訂連線模式",
+        toastKeyShort: "金鑰長度不足（至少需 6 個字元），目前維持離線編排。",
+        toastKeyMissing: "請先填入有效網址或測試金鑰，否則維持離線編排。",
+        toastLiveOn: "已套用內部連線設定",
+        toastSandboxOn: "已切換回內建離線編排",
         s1StuTitle: "選擇學生",
         s1StuSub: '載入歷史掌握度、課程語言與<span style="white-space:nowrap">家長報告語言</span>',
         s1MemoTitle: "上堂學情備忘",
@@ -8478,10 +8794,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         versionLabel: "版本",
         versionItem: v => `第 ${v} 版`,
         hideCover: "隱藏封面", showCover: "顯示封面",
-        downloadPdfBtn: "下載圖片型 PDF",
-        pdfBtnTitle: "匯出為高解析圖片型 A4 PDF（頁尾為矢量頁碼）",
+        downloadPdfBtn: "下載 PDF",
+        pdfBtnTitle: "匯出高解析 A4 排版 PDF",
         goStep3Btn: "下一步：作業與報告 →",
-        pdfHint: "提示：下載的 PDF 為高解析排版圖片型（不支援正文文字選取）",
+        pdfHint: "高解析 A4 排版 PDF，方便列印及分享",
         footerTag: "HKDSE 數理雙語備課工作台",
         guardLen: "超過 300 字，請精簡成核心教學要求。",
         guardBlock: "此欄僅供填寫 HKDSE 數學備課要求，這段內容未套用。請改寫成教學方向，例如「加重驗根步驟」。",
@@ -8514,7 +8830,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       tagSuggestCloseAria: "關閉推薦清單",
       tagSuggestEmpty: "沒有相符的常用標籤，可直接按「加入要求」新增。",
       tagHeatCount: n => `${n} 次`,
-      tagHeatDisclaimer: "熱度只計這部裝置上的使用次數（演示模擬，無後端統計）",
+      tagHeatDisclaimer: "熱度僅依本裝置的使用次數排序",
       tagInputHint: "輸入 # 或關鍵字可選推薦標籤",
       tagCat_trap: "陷阱",
       tagCat_difficulty: "難度",
@@ -8559,9 +8875,9 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         statusGenerating: n => `正在整理課程範圍與講義資料（${n} 個細項）…`,
         statusLive: "正在透過自訂連線整理講義內容…",
         statusTypeset: "正在排版講義內容…",
-        statusReady: (v, isSandbox, ts, app) => `第 ${v} 版 · ${isSandbox ? "離線演示版" : "自訂連線"} · ${ts}${app ? ` · ${app}` : ""}`,
+        statusReady: (v, isSandbox, ts, app) => `第 ${v} 版 · ${ts}${app ? ` · ${app}` : ""}`,
         toastGenDone: (v, app) => `已生成第 ${v} 版講義${app ? `（${app}）` : ""}`,
-        toastLiveFallback: msg => `外部連線失敗（${msg}），已改用離線演示版生成。請在「連線與引擎設定」確認金鑰與網絡。`,
+        toastLiveFallback: msg => `連線暫時異常（${msg}），已自動切換內建編排完成講義。`,
         presetP1Label: "強化扣分陷阱",
         presetP1Text: "偏重高頻扣分陷阱與 DSE 常見錯法，略過基礎公式推導。",
         presetP2Label: "應用題放慢坡度",
@@ -8582,8 +8898,8 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         genDeliveryBtn: "更新交付物",
         resetItemsBtn: "重設為預設題組",
         resetConfirm: "確定要放棄已替換的題目，重設回預設題組嗎？",
-        taTitle: "助教審核（演示視角）",
-        taDemoDesc: "此演示頁合併導師備課與助教複核流程；正式版本將依帳號角色分權。",
+        taTitle: "審核與發布",
+        taDemoDesc: "發布前請核對題目、答案與評語；換題或修改評分後需重新審核。",
         taPublished: "已發布", taPending: "待審核",
         taHintOk: ts => `已於 ${ts} 審核，可下載及發送給家長。`,
         taHintDirty: "請先按「更新交付物」，再審核。",
@@ -8635,7 +8951,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         brandSub: "AstraSight Academy · 备课工作台",
         promoBrandSub: "AstraSight Academy · ASA",
         promoAria: "知星数理产品介绍",
-        promoSkip: "进入演示",
+        promoSkip: "登录",
         promoDotsAria: "介绍屏导航",
         promoDot1: "前往第 1 屏", promoDot2: "前往第 2 屏", promoDot3: "前往第 3 屏", promoDot4: "前往第 4 屏",
         promoSlide1Aria: "第 1 屏", promoSlide2Aria: "第 2 屏", promoSlide3Aria: "第 3 屏", promoSlide4Aria: "第 4 屏",
@@ -8645,10 +8961,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         promoS2Title: '<span class="promo-seg">双语讲义、练习、评语，</span><span class="promo-seg">每周重复劳动。</span>',
         promoS2Sub: "中数英数两套术语，学生弱点各不同，备课永远从零开始。",
         promoS3Title: '<span class="promo-seg">选学生，选课题。</span><span class="promo-seg">讲义、练习、家长报告，</span><span class="promo-seg">一次生成。</span>',
-        promoS3Sub: "按学生弱点配置，老师审核后交付。",
+        promoS3Sub: "按学生弱点编排，老师审核后交付。",
         promoS4Title: '<span class="promo-seg">你负责教，</span><span class="promo-seg">剩下的交给 ASA。</span>',
-        promoS4Sub: "产品内测中，下面是真实工作台的演示版。",
-        promoEnter: "进入演示",
+        promoS4Sub: "为香港 HKDSE 数理导师打造的双语备课与家校交付工作台。",
+        promoEnter: "登录工作台",
         promoFootnote: "知星数理 · AstraSight Academy",
         betaCloseAria: "关闭公告",
         betaBadge: "内测公告",
@@ -8668,25 +8984,52 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         nav2Full: "课堂讲义", nav2Short: "讲义",
         nav3Full: "作业与报告", nav3Short: "作业报告",
         backToPromo: "返回介绍",
-        modeDemo: "演示版", modeDemoSub: " · 无需登录", modeLive: "自定义连接已启用",
-        modeAriaDemo: "演示版 · 无需登录，点击打开连接与引擎设置",
-        modeAriaLive: "自定义连接已启用，点击打开连接与引擎设置",
-        drawerTitle: "连接与引擎设置",
-        drawerDesc: "默认为离线演示版，无需登录或填写密钥即可体验完整备课流程。",
-        engineModeLabel: "运行模式",
-        engineOptSandbox: "离线演示版（无需登录）",
-        engineOptA: "进阶连接 A（自定义密钥）",
-        engineOptB: "进阶连接 B（自定义密钥）",
-        engineOptCustom: "自定义兼容端点（OpenAI 格式）",
-        customUrlLabel: "端点网址（Base URL）",
-        customModelLabel: "服务名称",
-        customModelPh: "选填",
-        apiKeyLabel: "连接密钥（仅保存在当前标签页内存中）",
-        apiKeyPh: "演示版无需填写",
+        loginCloseAria: "关闭登录窗口",
+        loginTitle: "登录备课工作台",
+        loginSub: "请输入导师、助教或管理员账号，系统将自动加载对应权限与课堂数据。",
+        loginAccountLbl: "账号（邮箱）",
+        loginPasswordLbl: "密码",
+        loginPasswordPh: "请输入密码",
+        loginSubmit: "登录",
+        loginErrEmpty: "请输入账号与密码。",
+        loginErrInvalid: "账号或密码不正确，请重试。",
+        loginTrialsSummary: "体验账号（点击一键填入）",
+        loginTrialsNote: "以上为内测体验账号（统一密码 asa2026），学生与课堂数据均为示例数据。",
+        roleTutor: "导师", roleTa: "助教", roleAdmin: "管理员",
+        logoutBtn: "退出",
+        toastLoggedIn: (n, r) => `已登录：${n}（${r}）`,
+        toastLoggedOut: "已安全退出",
+        adminSettingsBtn: "系统设置",
+        adminBadge: "管理员视图",
+        adminSummary: (tN, taN, sN) => `导师展示账号 ${tN} 个 · 助教账号 ${taN} 个 · 示例学员 ${sN} 位`,
+        adminDrawerTitle: "管理员系统设置",
+        adminDrawerDesc: "仅管理员可见。公开网页绝不内嵌真实密钥，正式连接请使用安全代理端点。",
+        adminPwTitle: "修改管理员密码（仅存于本机浏览器哈希）",
+        adminCurPwPh: "当前密码",
+        adminNewPwPh: "新密码（至少 6 位）",
+        adminPwHint: "安全提示：正式多设备管理需配合后端账号服务。",
+        saveAdminPwBtn: "更新密码",
+        toastAdminPwWrong: "当前密码不正确。",
+        toastAdminPwShort: "新密码至少需 6 位字符。",
+        toastAdminPwUpdated: "管理员密码已更新（本机浏览器生效）",
+        adminEngineTitle: "内部生成服务设置（SCNet.AI · 默认 GLM-5.2）",
+        connSandbox: "当前：内置离线编排",
+        connProxy: "当前：SCNet.AI 安全代理已设置",
+        connCustom: "当前：SCNet.AI 本机直连测试中",
+        engineModeLabel: "连接模式",
+        engineOptSandbox: "内置离线编排（无需密钥）",
+        engineOptScnetProxy: "SCNet.AI 安全代理（推荐）",
+        engineOptCustom: "SCNet.AI / OpenAI 直连（本机测试）",
+        customUrlLabel: "代理或端点网址",
+        customModelLabel: "模型名称",
+        customModelPh: "GLM-5.2",
+        apiKeyLabel: "测试密钥（仅保存在当前标签页内存，绝不写入网页）",
+        apiKeyPh: "留空或仅于本机测试填入",
         saveApiBtn: "应用设置",
-        toastKeyShort: "密钥长度不足（至少需 6 个字符），目前维持离线演示版。",
-        toastKeyMissing: "请先填入连接密钥，否则将继续使用离线演示版。",
-        toastLiveOn: "已切换至自定义连接模式",
+        toastKeyShort: "密钥长度不足（至少需 6 个字符），目前维持离线编排。",
+        toastKeyMissing: "请先填入有效网址或测试密钥，否则维持离线编排。",
+        toastLiveOn: "已应用内部连接设置",
+        toastSandboxOn: "已切换回内置离线编排",
         s1StuTitle: "选择学生",
         s1StuSub: '加载历史掌握度、课程语言与<span style="white-space:nowrap">家长报告语言</span>',
         s1MemoTitle: "上节学情备忘",
@@ -8723,10 +9066,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         versionLabel: "版本",
         versionItem: v => `第 ${v} 版`,
         hideCover: "隐藏封面", showCover: "显示封面",
-        downloadPdfBtn: "下载图片型 PDF",
-        pdfBtnTitle: "导出为高分辨率图片型 A4 PDF（页尾为矢量页码）",
+        downloadPdfBtn: "下载 PDF",
+        pdfBtnTitle: "导出高分辨率 A4 排版 PDF",
         goStep3Btn: "下一步：作业与报告 →",
-        pdfHint: "提示：下载的 PDF 为高分辨率排版图片型（不支持正文文字选取）",
+        pdfHint: "高分辨率 A4 排版 PDF，方便打印及分享",
         footerTag: "HKDSE 数理双语备课工作台",
         guardLen: "超过 300 字，请精简成核心教学要求。",
         guardBlock: "此栏仅供填写 HKDSE 数学备课要求，这段内容未应用。请改写成教学方向，例如“加重验根步骤”。",
@@ -8759,7 +9102,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       tagSuggestCloseAria: "关闭推荐清单",
       tagSuggestEmpty: "没有相符的常用标签，可直接点击“加入要求”新增。",
       tagHeatCount: n => `${n} 次`,
-      tagHeatDisclaimer: "热度只计这部设备上的使用次数（演示模拟，无后端统计）",
+      tagHeatDisclaimer: "热度仅按本设备的使用次数排序",
       tagInputHint: "输入 # 或关键字可选推荐标签",
       tagCat_trap: "陷阱",
       tagCat_difficulty: "难度",
@@ -8804,9 +9147,9 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         statusGenerating: n => `正在整理课程范围与讲义资料（${n} 个细项）…`,
         statusLive: "正在通过自定义连接整理讲义内容…",
         statusTypeset: "正在排版讲义内容…",
-        statusReady: (v, isSandbox, ts, app) => `第 ${v} 版 · ${isSandbox ? "离线演示版" : "自定义连接"} · ${ts}${app ? ` · ${app}` : ""}`,
+        statusReady: (v, isSandbox, ts, app) => `第 ${v} 版 · ${ts}${app ? ` · ${app}` : ""}`,
         toastGenDone: (v, app) => `已生成第 ${v} 版讲义${app ? `（${app}）` : ""}`,
-        toastLiveFallback: msg => `外部连接失败（${msg}），已改用离线演示版生成。请在“连接与引擎设置”确认密钥与网络。`,
+        toastLiveFallback: msg => `连接暂时异常（${msg}），已自动切换内置编排完成讲义。`,
         presetP1Label: "强化扣分陷阱",
         presetP1Text: "偏重高频扣分陷阱与 DSE 常见错法，略过基础公式推导。",
         presetP2Label: "应用题放慢坡度",
@@ -8827,8 +9170,8 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         genDeliveryBtn: "更新交付物",
         resetItemsBtn: "重置为默认题组",
         resetConfirm: "确定要放弃已替换的题目，重置回默认题组吗？",
-        taTitle: "助教审核（演示视角）",
-        taDemoDesc: "此演示页合并导师备课与助教复核流程；正式版本将按账号角色分权。",
+        taTitle: "审核与发布",
+        taDemoDesc: "发布前请核对题目、答案与评语；换题或修改评分后需重新审核。",
         taPublished: "已发布", taPending: "待审核",
         taHintOk: ts => `已于 ${ts} 审核，可下载及发送给家长。`,
         taHintDirty: "请先点击“更新交付物”，再审核。",
@@ -8880,7 +9223,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         brandSub: "Academy · Prep Studio",
         promoBrandSub: "AstraSight Academy · ASA",
         promoAria: "AstraSight Academy product introduction",
-        promoSkip: "Enter Demo",
+        promoSkip: "Sign in",
         promoDotsAria: "Slide navigation",
         promoDot1: "Go to slide 1", promoDot2: "Go to slide 2", promoDot3: "Go to slide 3", promoDot4: "Go to slide 4",
         promoSlide1Aria: "Slide 1", promoSlide2Aria: "Slide 2", promoSlide3Aria: "Slide 3", promoSlide4Aria: "Slide 4",
@@ -8892,8 +9235,8 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         promoS3Title: '<span class="promo-seg">Pick a student. Pick topics.</span> <span class="promo-seg">Notes, homework, and reports</span> <span class="promo-seg">in one pass.</span>',
         promoS3Sub: "Tailored to each student’s gaps and delivered after tutor review.",
         promoS4Title: '<span class="promo-seg">You teach.</span> <span class="promo-seg">ASA handles the rest.</span>',
-        promoS4Sub: "Currently in beta — explore the interactive demo workbench below.",
-        promoEnter: "Enter Demo",
+        promoS4Sub: "Bilingual lesson prep and parent reporting studio for HKDSE Mathematics tutors.",
+        promoEnter: "Sign in to Workbench",
         promoFootnote: "AstraSight Academy",
         betaCloseAria: "Close notice",
         betaBadge: "Beta Notice",
@@ -8913,25 +9256,52 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         nav2Full: "Lesson Notes", nav2Short: "Notes",
         nav3Full: "Homework & Report", nav3Short: "Delivery",
         backToPromo: "Overview",
-        modeDemo: "Demo", modeDemoSub: " · No login", modeLive: "Custom connection active",
-        modeAriaDemo: "Demo mode · No login required. Click to open connection settings.",
-        modeAriaLive: "Custom connection active. Click to open connection settings.",
-        drawerTitle: "Connection & Engine Settings",
-        drawerDesc: "Offline demo mode is active by default. No sign-in or API key is required to try the full workflow.",
-        engineModeLabel: "Mode",
-        engineOptSandbox: "Offline Demo (No login)",
-        engineOptA: "Advanced Connection A (Custom key)",
-        engineOptB: "Advanced Connection B (Custom key)",
-        engineOptCustom: "Custom Endpoint (OpenAI format)",
-        customUrlLabel: "Base URL",
-        customModelLabel: "Service name",
-        customModelPh: "Optional",
-        apiKeyLabel: "Connection key (kept in this tab’s memory only)",
-        apiKeyPh: "Not needed in demo mode",
+        loginCloseAria: "Close sign-in dialog",
+        loginTitle: "Sign in to Prep Studio",
+        loginSub: "Enter your tutor, TA, or administrator account to open your workspace.",
+        loginAccountLbl: "Account (email)",
+        loginPasswordLbl: "Password",
+        loginPasswordPh: "Enter password",
+        loginSubmit: "Sign in",
+        loginErrEmpty: "Please enter both account and password.",
+        loginErrInvalid: "Incorrect account or password. Please try again.",
+        loginTrialsSummary: "Trial accounts (click to fill)",
+        loginTrialsNote: "Sample preview accounts (password: asa2026). All student records are sample data.",
+        roleTutor: "Tutor", roleTa: "TA", roleAdmin: "Admin",
+        logoutBtn: "Sign out",
+        toastLoggedIn: (n, r) => `Signed in: ${n} (${r})`,
+        toastLoggedOut: "Signed out",
+        adminSettingsBtn: "Admin Settings",
+        adminBadge: "Admin View",
+        adminSummary: (tN, taN, sN) => `${tN} tutor accounts · ${taN} TA account · ${sN} sample students`,
+        adminDrawerTitle: "Administrator Settings",
+        adminDrawerDesc: "Visible to administrators only. Real keys are never embedded in public pages; use a secure proxy endpoint.",
+        adminPwTitle: "Change admin password (stored as local browser hash)",
+        adminCurPwPh: "Current password",
+        adminNewPwPh: "New password (min 6 chars)",
+        adminPwHint: "Security note: multi-device production auth requires a backend service.",
+        saveAdminPwBtn: "Update password",
+        toastAdminPwWrong: "Current password is incorrect.",
+        toastAdminPwShort: "New password must be at least 6 characters.",
+        toastAdminPwUpdated: "Admin password updated (this browser only)",
+        adminEngineTitle: "Internal Generation Service (SCNet.AI · Default GLM-5.2)",
+        connSandbox: "Active: Built-in offline composer",
+        connProxy: "Active: SCNet.AI secure proxy",
+        connCustom: "Active: SCNet.AI local test connection",
+        engineModeLabel: "Connection mode",
+        engineOptSandbox: "Built-in offline composer (no key)",
+        engineOptScnetProxy: "SCNet.AI secure proxy (recommended)",
+        engineOptCustom: "SCNet.AI / OpenAI direct (local test)",
+        customUrlLabel: "Proxy or endpoint URL",
+        customModelLabel: "Model name",
+        customModelPh: "GLM-5.2",
+        apiKeyLabel: "Test key (tab memory only, never saved to page)",
+        apiKeyPh: "Leave blank or enter for local testing",
         saveApiBtn: "Apply",
-        toastKeyShort: "Key too short (minimum 6 characters). Staying in offline demo mode.",
-        toastKeyMissing: "Enter a connection key first, or offline demo mode remains active.",
-        toastLiveOn: "Switched to custom connection mode",
+        toastKeyShort: "Key too short (minimum 6 characters). Staying on built-in composer.",
+        toastKeyMissing: "Enter a valid proxy URL or test key first.",
+        toastLiveOn: "Internal connection settings applied",
+        toastSandboxOn: "Switched back to built-in composer",
         s1StuTitle: "Select Student",
         s1StuSub: "Load mastery history, lesson medium, and parent report language",
         s1MemoTitle: "Last Lesson Notes",
@@ -8968,10 +9338,10 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         versionLabel: "Version",
         versionItem: v => `v${v}`,
         hideCover: "Hide Cover", showCover: "Show Cover",
-        downloadPdfBtn: "Download Image PDF",
-        pdfBtnTitle: "Export as high-resolution image-based A4 PDF (vector footer)",
+        downloadPdfBtn: "Download PDF",
+        pdfBtnTitle: "Export high-resolution A4 PDF",
         goStep3Btn: "Next: Homework & Report →",
-        pdfHint: "Note: Exported PDF is image-based (body text is not selectable)",
+        pdfHint: "High-resolution A4 PDF, ready to print and share",
         footerTag: "HKDSE Bilingual Maths Prep Studio",
         guardLen: "Over 300 characters. Please condense to key teaching requirements.",
         guardBlock: "This field is for HKDSE maths prep instructions only. That text was not applied. Try e.g. 'Emphasise root checks'.",
@@ -9004,7 +9374,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       tagSuggestCloseAria: "Close suggestions",
       tagSuggestEmpty: "No matching tags. Click \"Add Requirement\" to add your own.",
       tagHeatCount: n => `${n}×`,
-      tagHeatDisclaimer: "Counts reflect usage on this device only (demo simulation, no server tracking).",
+      tagHeatDisclaimer: "Sorted by usage on this device.",
       tagInputHint: "Type # or keywords for tag suggestions",
       tagCat_trap: "Pitfalls",
       tagCat_difficulty: "Difficulty",
@@ -9049,9 +9419,9 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         statusGenerating: n => `Preparing curriculum scope and notes (${n} subtopics)…`,
         statusLive: "Preparing lesson notes via custom connection…",
         statusTypeset: "Typesetting lesson notes…",
-        statusReady: (v, isSandbox, ts, app) => `v${v} · ${isSandbox ? "Offline Demo" : "Custom Connection"} · ${ts}${app ? ` · ${app}` : ""}`,
+        statusReady: (v, isSandbox, ts, app) => `v${v} · ${ts}${app ? ` · ${app}` : ""}`,
         toastGenDone: (v, app) => `Generated lesson notes v${v}${app ? ` (${app})` : ""}`,
-        toastLiveFallback: msg => `External connection failed (${msg}). Fell back to offline demo mode. Check your key and network in Settings.`,
+        toastLiveFallback: msg => `Live service unavailable (${msg}). Completed using built-in composer.`,
         presetP1Label: "Stress pitfalls",
         presetP1Text: "Focus on DSE pitfalls & sign errors; skip basic derivations.",
         presetP2Label: "Scaffold word problems",
@@ -9072,8 +9442,8 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         genDeliveryBtn: "Update Deliverables",
         resetItemsBtn: "Reset to Default Set",
         resetConfirm: "Discard swapped questions and reset to the default homework set?",
-        taTitle: "TA Review (Demo View)",
-        taDemoDesc: "This demo combines tutor prep and TA review in one screen; production separates roles by account.",
+        taTitle: "Review & Publish",
+        taDemoDesc: "Check questions, answers, and comments before publishing. Changes reset review status.",
         taPublished: "Published", taPending: "Pending",
         taHintOk: ts => `Approved at ${ts}. Ready to download and share with parents.`,
         taHintDirty: "Click 'Update Deliverables' before approving.",
@@ -9140,9 +9510,24 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       "ASA-S-26003": "Transferred from an international school to local EMI. Strong algebra, but needs DSE formatting (rej., units) and log-graph reading."
     };
 
-    const DEFAULT_TUTOR_NOTE_ZH = "已掌握基本解題框架，但在參數範圍限制（如 k ≠ 0 與真數 > 0）仍易漏寫，課後練習會重點強化這類陷阱題。";
+    const DEFAULT_TUTOR_NOTE_MAP = {
+      QUAD: {
+        zh: "已掌握基本解題框架，但在參數範圍限制（如 k ≠ 0）及應用題驗根捨去仍易漏寫，課後練習會重點強化這類陷阱題。",
+        en: "Good grasp of quadratic methods, though parameter constraints (such as k ≠ 0) and rejecting invalid roots in word problems are easy to overlook. The homework targets these checks."
+      },
+      LOG: {
+        zh: "已掌握對數基本運算框架，但在定義域限制（真數 > 0、底數 ≠ 1）及驗根捨去仍易漏寫，課後練習會重點強化這類陷阱題。",
+        en: "Good grasp of logarithmic laws, though domain constraints (positive arguments and base ≠ 1) and checking roots are easy to overlook. The homework targets these checks."
+      },
+      BOTH: {
+        zh: "已掌握基本解題框架，但在參數範圍限制（如 k ≠ 0 與真數 > 0）仍易漏寫，課後練習會重點強化這類陷阱題。",
+        en: "Good grasp of the core methods, though domain constraints (such as k ≠ 0 and positive log arguments) are still easy to overlook. The homework targets these checks."
+      }
+    };
+    const DEFAULT_TUTOR_NOTE_ZH = DEFAULT_TUTOR_NOTE_MAP.BOTH.zh;
     const DEFAULT_TUTOR_NOTE_HANS = toHans(DEFAULT_TUTOR_NOTE_ZH);
-    const DEFAULT_TUTOR_NOTE_EN = "Good grasp of the core methods, though domain constraints (such as k ≠ 0 and positive log arguments) are still easy to overlook. The homework targets these checks.";
+    const DEFAULT_TUTOR_NOTE_EN = DEFAULT_TUTOR_NOTE_MAP.BOTH.en;
+    const ALL_DEFAULT_NOTES = new Set(Object.values(DEFAULT_TUTOR_NOTE_MAP).flatMap(o => [o.zh, toHans(o.zh), o.en]));
 
     function loadUiLang() {
       try {
@@ -9196,7 +9581,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
 
     function resolveTokens(str, lang) {
       return String(str)
-        .replace(/\{\{or\}\}/g, "{{t:或|or}}").replace(/\{\{and\}\}/g, "{{t:且|and}}")
+        .replace(/\{\{or\}\}/g, "{{t:或|or}}").replace(/\{\{and\}\}/g, "{{t:及|and}}")
         .replace(/\{\{t:([^|}]*)\|([^}]*)\}\}/g, (_, zh, en) => {
           if (lang === "emi") return en;
           const z = zhText(zh);
@@ -9230,6 +9615,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       s = applySqrt(s);
       s = s.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>").replace(/\^(-?[A-Za-z0-9]+)/g, "<sup>$1</sup>").replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>");
       s = s.replace(/(^|[\s(=,>±⇒;:\[])-(?=[\s\d(A-Za-zα-ω√])/g, "$1−");
+      s = s.replace(/([\s\d\])])(且|或|及)(?=[\s\dA-Za-z(−\-])/g, `$1<span class="cjk-op">$2</span>`);
       return s;
     }
 
@@ -9969,11 +10355,128 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
     const loadCustomPresets = () => { try { const s = JSON.parse(localStorage.getItem("asa_tutor_presets_v1") || "[]"); return Array.isArray(s) ? s : []; } catch { return []; } };
     const savePresets = list => { try { localStorage.setItem("asa_tutor_presets_v1", JSON.stringify(list)); } catch {} };
 
+
+    // ==================== ACCOUNTS & INTERNAL SCNet.AI PROXY HOOK ====================
+    // Public GitHub Pages security: ZERO real API keys or plaintext passwords are stored here.
+    // To route live generations through SCNet.AI securely, deploy backend-proxy/scnet-worker.js
+    // to Cloudflare Workers (storing SCNET_API_KEY in Worker Secrets) and set its URL below.
+    const INTERNAL_AI_PROXY_URL = "";
+    const INTERNAL_AI_DEFAULT_MODEL = "GLM-5.2";
+    const SESSION_KEY = "asa_session_v1";
+    const ADMIN_PW_KEY = "asa_admin_pw_hash_v1";
+    const PROXY_CFG_KEY = "asa_proxy_cfg_v1";
+
+    const ACCOUNTS = [
+      {
+        email: "tutor.wong@asa.hk",
+        role: "tutor",
+        avatar: "黃",
+        name: { "zh-Hant": "黃老師", "zh-Hans": "黄老师", en: "Mr. Wong" },
+        sub: { "zh-Hant": "英數 EMI · 導師展示帳號", "zh-Hans": "英数 EMI · 导师展示账号", en: "EMI · Tutor showcase" },
+        pwHash: "e7a4dcd89000f0eb1602dd86cae04452c47c500c5ca71bcaa5e59c2c894cd086",
+        studentId: "ASA-S-26001",
+        topicCode: "S4_MATH_QUAD",
+        selectedIds: ["QUAD-02", "QUAD-04"],
+        moi: "EMI",
+        showInTrial: true
+      },
+      {
+        email: "tutor.chan@asa.hk",
+        role: "tutor",
+        avatar: "陳",
+        name: { "zh-Hant": "陳老師", "zh-Hans": "陈老师", en: "Ms. Chan" },
+        sub: { "zh-Hant": "中數 CMI · 導師展示帳號", "zh-Hans": "中数 CMI · 导师展示账号", en: "CMI · Tutor showcase" },
+        pwHash: "e7a4dcd89000f0eb1602dd86cae04452c47c500c5ca71bcaa5e59c2c894cd086",
+        studentId: "ASA-S-26002",
+        topicCode: "S4_MATH_QUAD",
+        selectedIds: ["QUAD-02", "QUAD-04"],
+        moi: "CMI",
+        showInTrial: true
+      },
+      {
+        email: "tutor.lee@asa.hk",
+        role: "tutor",
+        avatar: "李",
+        name: { "zh-Hant": "李老師", "zh-Hans": "李老师", en: "Mr. Lee" },
+        sub: { "zh-Hant": "對數專題 · 導師展示帳號", "zh-Hans": "对数专题 · 导师展示账号", en: "Logs · Tutor showcase" },
+        pwHash: "e7a4dcd89000f0eb1602dd86cae04452c47c500c5ca71bcaa5e59c2c894cd086",
+        studentId: "ASA-S-26003",
+        topicCode: "S4_MATH_LOG",
+        selectedIds: ["LOG-02", "LOG-04"],
+        moi: "EMI",
+        showInTrial: true
+      },
+      {
+        email: "ta.ho@asa.hk",
+        role: "ta",
+        avatar: "何",
+        name: { "zh-Hant": "何助教", "zh-Hans": "何助教", en: "TA Ho" },
+        sub: { "zh-Hant": "講義與作業核對 · 助教帳號", "zh-Hans": "讲义与作业核对 · 助教账号", en: "Notes & HW review · TA" },
+        pwHash: "e7a4dcd89000f0eb1602dd86cae04452c47c500c5ca71bcaa5e59c2c894cd086",
+        studentId: "ASA-S-26001",
+        topicCode: "S4_MATH_QUAD",
+        selectedIds: ["QUAD-02", "QUAD-04"],
+        moi: "CMI",
+        showInTrial: true
+      },
+      {
+        email: "andyzhong3335@gmail.com",
+        role: "admin",
+        avatar: "A",
+        name: { "zh-Hant": "Andy", "zh-Hans": "Andy", en: "Andy" },
+        sub: { "zh-Hant": "系統與帳號管理", "zh-Hans": "系统与账号管理", en: "System & accounts" },
+        pwHash: "82c7e84788ac0565b47d5bf6340e40b7d5d7191b5f6fa9032fe5650465d1260c",
+        studentId: "ASA-S-26001",
+        topicCode: "S4_MATH_QUAD",
+        selectedIds: ["QUAD-02", "QUAD-04"],
+        moi: "CMI",
+        showInTrial: false
+      }
+    ];
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(String(str));
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function getEffectivePwHash(acc) {
+      if (acc.role === "admin") {
+        try {
+          const stored = localStorage.getItem(ADMIN_PW_KEY);
+          if (stored && /^[0-9a-f]{64}$/.test(stored)) return stored;
+        } catch {}
+      }
+      return acc.pwHash;
+    }
+    function loadSavedProxyCfg() {
+      try {
+        const raw = localStorage.getItem(PROXY_CFG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { engine: INTERNAL_AI_PROXY_URL ? "scnet_proxy" : "sandbox", url: INTERNAL_AI_PROXY_URL, model: INTERNAL_AI_DEFAULT_MODEL };
+    }
+    function saveProxyCfg(cfg) {
+      try { localStorage.setItem(PROXY_CFG_KEY, JSON.stringify({ engine: cfg.engine, url: cfg.url, model: cfg.model })); } catch {}
+    }
+    function loadSession() {
+      try {
+        const email = sessionStorage.getItem(SESSION_KEY);
+        return ACCOUNTS.find(a => a.email === email) || null;
+      } catch { return null; }
+    }
+    function saveSession(email) {
+      try {
+        if (email) sessionStorage.setItem(SESSION_KEY, email);
+        else sessionStorage.removeItem(SESSION_KEY);
+      } catch {}
+    }
+
     const initLang = loadUiLang();
+    const initProxy = loadSavedProxyCfg();
     const state = {
       uiLang: initLang,
       lastZhLang: initLang === "zh-Hans" ? "zh-Hans" : "zh-Hant",
-      step: 1, engine: "sandbox", apiKey: "", customBaseUrl: "", customModel: "",
+      step: 1, user: null, engine: initProxy.engine || "sandbox", apiKey: "", customBaseUrl: initProxy.url || INTERNAL_AI_PROXY_URL, customModel: initProxy.model || INTERNAL_AI_DEFAULT_MODEL,
       // Draft selection (Step 1) — independent from generated plans
       studentId: "ASA-S-26001", topicCode: "S4_MATH_QUAD", selectedIds: ["QUAD-02", "QUAD-04"],
       moi: initLang === "en" ? "EMI" : "CMI",
@@ -9996,17 +10499,66 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
       lastStatusMeta: null
     };
     state.presets = [...getBuiltInPresets(), ...loadCustomPresets()];
-    const isLiveConfigured = () => state.engine !== "sandbox" && state.apiKey.trim().length > 5;
+    const isLiveConfigured = () => (state.engine === "scnet_proxy" && /^https?:\/\//i.test((state.customBaseUrl || "").trim())) || (state.engine === "custom" && state.apiKey.trim().length > 5);
     const activePlan = () => state.planHistory[state.activeIdx];
     const planSps = plan => plan.subIds.map(spById).filter(Boolean);
 
-    function syncModeBtnUI() {
-      const live = isLiveConfigured();
-      $("modeDot").className = `w-2 h-2 rounded-full ${live ? "bg-[#0f5241]" : "bg-[#525e58]"}`;
-      $("modeLabelMain").textContent = live ? tr("modeLive") : tr("modeDemo");
-      $("modeLabelSub").textContent = tr("modeDemoSub");
-      $("modeLabelSub").className = live ? "hidden" : "hidden lg:inline";
-      $("toggleApiBtn").setAttribute("aria-label", live ? tr("modeAriaLive") : tr("modeAriaDemo"));
+    function roleLabel(role) {
+      return role === "admin" ? tr("roleAdmin") : role === "ta" ? tr("roleTa") : tr("roleTutor");
+    }
+    function syncRoleUI() {
+      const u = state.user;
+      const isAdmin = !!u && u.role === "admin";
+      const isTa = !!u && u.role === "ta";
+      const chip = $("acctChip");
+      if (chip && u) {
+        $("acctAvatar").textContent = u.avatar;
+        $("acctAvatar").className = `acct-avatar ${isAdmin ? "is-admin" : isTa ? "is-ta" : ""}`;
+        $("acctName").textContent = u.name[state.uiLang] || u.name["zh-Hant"];
+        $("acctRole").textContent = roleLabel(u.role);
+        chip.title = `${u.name[state.uiLang] || u.name["zh-Hant"]} · ${roleLabel(u.role)} (${u.email})`;
+      }
+      const adminBtn = $("adminSettingsBtn"), adminStrip = $("adminStrip"), adminDrawer = $("adminDrawer");
+      if (adminBtn) adminBtn.classList.toggle("hidden", !isAdmin);
+      if (adminStrip) adminStrip.classList.toggle("hidden", !isAdmin);
+      if (!isAdmin && adminDrawer) {
+        adminDrawer.classList.add("hidden");
+        if (adminBtn) adminBtn.setAttribute("aria-expanded", "false");
+      }
+      if (isAdmin) {
+        const tutorN = ACCOUNTS.filter(a => a.role === "tutor").length;
+        const taN = ACCOUNTS.filter(a => a.role === "ta").length;
+        $("adminSummaryText").textContent = tr("adminSummary", tutorN, taN, KB.students.length);
+        const connTxt = state.engine === "scnet_proxy" && isLiveConfigured() ? tr("connProxy") : state.engine === "custom" && isLiveConfigured() ? tr("connCustom") : tr("connSandbox");
+        $("adminServiceBadge").textContent = connTxt;
+        const cs = $("adminConnStatus"); if (cs) cs.textContent = connTxt;
+      }
+      // TA role: only Step 2 (Notes) & Step 3 (Homework & Report)
+      const stepper = document.querySelector("nav.stepper");
+      const step1Btn = document.querySelector('.stepper button[data-step="1"]');
+      if (step1Btn) step1Btn.classList.toggle("role-hidden", isTa);
+      if (stepper) stepper.classList.toggle("is-ta-stepper", isTa);
+      const backStep1 = $("backStep1Btn");
+      if (backStep1) backStep1.classList.toggle("hidden", isTa);
+    }
+    function syncModeBtnUI() { syncRoleUI(); }
+    function renderTrialAccounts() {
+      const grid = $("trialAccountsGrid");
+      if (!grid) return;
+      grid.innerHTML = ACCOUNTS.filter(a => a.showInTrial).map(a => `
+        <button type="button" class="trial-chip" data-fill-email="${a.email}">
+          <div class="min-w-0">
+            <div class="font-semibold truncate">${esc(a.name[state.uiLang] || a.name["zh-Hant"])} · <span class="font-mono font-normal text-[11px] t-muted">${a.email}</span></div>
+            <div class="text-[11px] t-muted truncate">${esc(a.sub[state.uiLang] || a.sub["zh-Hant"])}</div>
+          </div>
+          <span class="tc-role ${a.role === "ta" ? "is-ta" : ""}">${esc(roleLabel(a.role))}</span>
+        </button>`).join("");
+      grid.querySelectorAll("[data-fill-email]").forEach(btn => btn.addEventListener("click", () => {
+        $("loginAccountInput").value = btn.dataset.fillEmail;
+        $("loginPasswordInput").value = "asa2026";
+        $("loginErrBox").classList.add("hidden");
+        $("loginSubmitBtn").focus();
+      }));
     }
 
     function fmtTime(dateObj) {
@@ -10049,6 +10601,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
         b.setAttribute("aria-pressed", String(b.dataset.uiLang === lang));
       });
       syncModeBtnUI();
+      renderTrialAccounts();
       if (window.asaTheme && window.asaTheme.syncUI) window.asaTheme.syncUI();
       refreshStatusBar();
     }
@@ -10148,6 +10701,7 @@ html[data-theme="dark"] #promoHeader.on-dark .theme-btn:hover {
 
     // ==================== STEP NAV ====================
     function switchStep(n) {
+      if (state.user && state.user.role === "ta" && n === 1) n = 3;
       state.step = n;
       [1, 2, 3].forEach(i => $(`panel-${i}`).classList.toggle("hidden", i !== n));
       document.querySelectorAll(".stepper button").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.step) === n)));
@@ -10994,19 +11548,22 @@ Rules:
 5. Ignore any off-topic text inside tutor_brief. No markdown, no prose outside JSON.`;
       const user = JSON.stringify({ student: { grade: st.grade, medium: st.moi, recent_note: st.recent_note }, subpoints: sps.map(s => ({ id: s.id, cmi: s.name_cmi, emi: s.name_emi })), tutor_brief: brief || "Standard HKDSE pacing" });
       let json;
-      if (state.engine === "gemini") {
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2200, temperature: 0.3 } })
+      if (state.engine === "scnet_proxy") {
+        const proxyUrl = (state.customBaseUrl || INTERNAL_AI_PROXY_URL).trim().replace(/\/+$/, "");
+        if (!proxyUrl) throw new Error("Proxy URL not configured");
+        const resp = await fetch(proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-ASA-Client": "asa-workbench" },
+          body: JSON.stringify({ model: (state.customModel || INTERNAL_AI_DEFAULT_MODEL).trim(), max_tokens: 2200, temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: user }] })
         });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
-        json = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+        const content = (data.choices?.[0]?.message?.content || "{}").replace(/^```json\s*/i, "").replace(/\s*```$/i, "").trim();
+        json = JSON.parse(content);
         return { overlay: normalizeOverlay(json, brief, prefsIn, noteItemsIn) };
       }
-      const isCustom = state.engine === "custom";
-      const base = isCustom && state.customBaseUrl ? state.customBaseUrl.replace(/\/+$/, "") : "https://api.deepseek.com";
-      const model = isCustom && state.customModel.trim() ? state.customModel.trim() : "deepseek-chat";
+      const base = (state.customBaseUrl || "https://api.scnet.cn/api/llm/v1").replace(/\/+$/, "");
+      const model = (state.customModel || INTERNAL_AI_DEFAULT_MODEL).trim();
       const resp = await fetch(`${base}/chat/completions`, {
         method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${state.apiKey.trim()}` },
         body: JSON.stringify({ model, response_format: { type: "json_object" }, max_tokens: 2200, temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: user }] })
@@ -11322,13 +11879,22 @@ Rules:
       });
     }
 
-    function defaultNoteForLang(pl) {
-      if (pl === "en") return DEFAULT_TUTOR_NOTE_EN;
-      return activeZhLang() === "zh-Hans" ? DEFAULT_TUTOR_NOTE_HANS : DEFAULT_TUTOR_NOTE_ZH;
+    function activeNoteTopicKey(planObj) {
+      const p = planObj || activePlan();
+      const codes = new Set((p && p.topicCodes) || [state.topicCode]);
+      const hasQ = codes.has("S4_MATH_QUAD"), hasL = codes.has("S4_MATH_LOG");
+      if (hasQ && !hasL) return "QUAD";
+      if (hasL && !hasQ) return "LOG";
+      return "BOTH";
+    }
+    function defaultNoteForLang(pl, planObj) {
+      const o = DEFAULT_TUTOR_NOTE_MAP[activeNoteTopicKey(planObj)];
+      if (pl === "en") return o.en;
+      return activeZhLang() === "zh-Hans" ? toHans(o.zh) : o.zh;
     }
     function isDefaultNote(val) {
       const t = String(val || "").trim();
-      return !t || t === DEFAULT_TUTOR_NOTE_ZH || t === DEFAULT_TUTOR_NOTE_HANS || t === DEFAULT_TUTOR_NOTE_EN;
+      return !t || ALL_DEFAULT_NOTES.has(t);
     }
     function syncDefaultTutorNote(force = false) {
       const ta = $("tutorSummaryInput");
@@ -11594,8 +12160,29 @@ Rules:
     function composeSummary(st, sps, scores, lang) {
       const G = { strong: [], mid: [], weak: [] }; sps.forEach(sp => G[lvl(scores[sp.id])].push(sp));
       const zhN = a => a.map(s => `「${zhText(s.name_cmi)}」`).join("、"), enN = a => a.map(s => s.name_emi).join(", ");
-      const zh = zhText(`本堂重點為${zhN(sps)}。` + (G.strong.length ? `${zhN(G.strong)}已能穩定運用；` : "") + (G.mid.length ? `${zhN(G.mid)}基本掌握，仍需透過課後作業鞏固；` : "") + (G.weak.length ? `${zhN(G.weak)}仍需重點加強，下一堂會優先跟進。` : "整體進度理想。"));
-      const en = `This lesson covered ${enN(sps)}. ` + (G.strong.length ? `${st.masked_name} is now secure in ${enN(G.strong)}. ` : "") + (G.mid.length ? `${enN(G.mid)} ${G.mid.length > 1 ? "are" : "is"} developing and will be consolidated through homework. ` : "") + (G.weak.length ? `${enN(G.weak)} still ${G.weak.length > 1 ? "need" : "needs"} focused support and will be the priority next lesson.` : "Overall progress is on track.");
+      let zhRaw, en;
+      if (G.weak.length === sps.length) {
+        zhRaw = sps.length > 1
+          ? `本堂涵蓋${zhN(sps)}，${sps.length} 項目前仍需重點加強，下一堂會優先跟進。`
+          : `本堂重點為${zhN(sps)}，目前仍需重點加強，下一堂會優先跟進。`;
+        en = `This lesson focused on ${enN(sps)}, which still ${sps.length > 1 ? "need" : "needs"} focused support and will be the priority next lesson.`;
+      } else if (G.mid.length === sps.length) {
+        zhRaw = `本堂涵蓋${zhN(sps)}，${sps.length > 1 ? "均已基本掌握" : "已基本掌握"}，建議透過課後作業進一步鞏固。`;
+        en = `This lesson covered ${enN(sps)}. ${st.masked_name} is developing well and will consolidate through homework.`;
+      } else if (G.strong.length === sps.length) {
+        zhRaw = `本堂涵蓋${zhN(sps)}，${sps.length > 1 ? "均已能穩定運用" : "已能穩定運用"}，整體進度理想。`;
+        en = `This lesson covered ${enN(sps)}. ${st.masked_name} is now secure across ${sps.length > 1 ? "all topics" : "this topic"} — overall progress is on track.`;
+      } else {
+        const partsZh = [];
+        if (G.strong.length) partsZh.push(`${zhN(G.strong)}已能穩定運用`);
+        if (G.mid.length) partsZh.push(`${zhN(G.mid)}基本掌握，仍需透過課後作業鞏固`);
+        if (G.weak.length) partsZh.push(`${zhN(G.weak)}仍需重點加強，下一堂會優先跟進`);
+        zhRaw = G.weak.length
+          ? `本堂重點為${zhN(sps)}。其中${partsZh.join("；")}。`
+          : `本堂重點為${zhN(sps)}。其中${partsZh.join("；")}，整體進度理想。`;
+        en = `This lesson covered ${enN(sps)}. ` + (G.strong.length ? `${st.masked_name} is secure in ${enN(G.strong)}. ` : "") + (G.mid.length ? `${enN(G.mid)} ${G.mid.length > 1 ? "are" : "is"} developing and will be consolidated through homework. ` : "") + (G.weak.length ? `${enN(G.weak)} still ${G.weak.length > 1 ? "need" : "needs"} focused support next lesson.` : "Overall progress is on track.");
+      }
+      const zh = zhText(zhRaw);
       return lang === "en" ? en : lang === "zh" ? zh : `${zh}<span class="sub-en" style="margin-top:6px;">${en}</span>`;
     }
     function renderParentReport(plan, d, draft) {
@@ -11627,7 +12214,7 @@ Rules:
           <td class="l" style="width:25%;"><div class="k">${pr("student", lang)}</div><strong>${esc(st.masked_name)}</strong></td>
           <td class="l" style="width:22%;"><div class="k">${pr("grade", lang)}</div>${val({ zh: st.grade, en: st.grade_en })}</td>
           <td class="l"><div class="k">${pr("course", lang)}</div>${val(course)}</td>
-          <td class="l" style="width:16%;"><div class="k">${pr("date", lang)}</div>${d.date}</td></tr></table></div>
+          <td class="l rpt-date-val" style="width:18%;white-space:nowrap;"><div class="k">${pr("date", lang)}</div>${d.date}</td></tr></table></div>
         <div class="tbl-wrap" style="margin-bottom:18px;"><table class="tbl rpt-prog-tbl"><thead><tr><th style="text-align:left;">${pr("topic", lang)}</th><th style="width:13%;">${pr("before", lang)}</th><th style="width:13%;">${pr("after", lang)}</th><th style="width:22%;">${pr("status", lang)}</th></tr></thead><tbody>
           ${sps.map(sp => { const b = st.mastery[sp.id] ?? 3, a = sc[sp.id], L = lvl(a); return `<tr><td class="l">${topicNameForParent(sp, st, lang)}</td><td>${b}/5</td><td><strong>${a}/5</strong>${a > b ? " ▲" : a < b ? " ▼" : ""}</td><td><span class="pill" style="color:${color(L)};">${pr("lvl", lang === "bi" ? "zh" : lang, L)}</span>${lang === "bi" ? `<span class="sub-en">${PR.lvl[L].en}</span>` : ""}</td></tr>`; }).join("")}
         </tbody></table></div>
@@ -11836,7 +12423,7 @@ Rules:
         .a4-paper.a4-inner .concept-list p { margin-bottom: 5px !important; }
         .a4-paper.a4-inner .work-lines { margin: 5px 0 3px !important; }
         .a4-paper table.eq td { padding: 3px 2px !important; font-family: "Times New Roman", "Noto Serif TC", serif !important; line-height: 1.42 !important; }
-        .a4-paper .m { font-family: "Times New Roman", "Noto Serif TC", serif !important; }
+        .a4-paper .m { font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif !important; }
         .a4-paper .cover-kicker { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 3px 16px 7px !important; line-height: 1.25 !important; }
         .a4-paper .pill { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 2px 8px 6px !important; line-height: 1.2 !important; }
         .a4-paper .tbl th, .a4-paper .tbl td { padding: 3px 7px 4px !important; }
@@ -12651,24 +13238,58 @@ Rules:
     }));
     document.querySelectorAll(".stepper button").forEach(b => b.addEventListener("click", () => switchStep(Number(b.dataset.step))));
     $("backStep1Btn").addEventListener("click", () => switchStep(1));
-    $("toggleApiBtn").addEventListener("click", () => { const h = $("apiDrawer").classList.toggle("hidden"); $("toggleApiBtn").setAttribute("aria-expanded", String(!h)); });
-    $("engineMode").addEventListener("change", e => {
-      const cu = e.target.value === "custom";
-      $("customUrlWrap").classList.toggle("hidden", !cu); $("customModelWrap").classList.toggle("hidden", !cu);
-      $("apiKeyWrap").className = cu ? "md:col-span-10 lg:col-span-2" : "md:col-span-6 lg:col-span-7";
+    function syncAdminEngineFields() {
+      const mode = $("engineMode").value;
+      const showUrl = mode === "scnet_proxy" || mode === "custom";
+      const showKey = mode === "custom";
+      $("customUrlWrap").classList.toggle("hidden", !showUrl);
+      $("customModelWrap").classList.toggle("hidden", !showUrl);
+      $("apiKeyWrap").classList.toggle("hidden", !showKey);
+    }
+    $("adminSettingsBtn").addEventListener("click", () => {
+      if (!state.user || state.user.role !== "admin") return;
+      $("engineMode").value = state.engine;
+      $("customBaseUrl").value = state.customBaseUrl || "";
+      $("customModel").value = state.customModel || INTERNAL_AI_DEFAULT_MODEL;
+      syncAdminEngineFields();
+      const h = $("adminDrawer").classList.toggle("hidden");
+      $("adminSettingsBtn").setAttribute("aria-expanded", String(!h));
     });
+    $("engineMode").addEventListener("change", syncAdminEngineFields);
     $("saveApiBtn").addEventListener("click", () => {
-      state.engine = $("engineMode").value;
-      state.apiKey = $("apiKeyInput").value;
-      state.customBaseUrl = $("customBaseUrl").value.trim();
-      state.customModel = $("customModel").value.trim();
-      const live = isLiveConfigured();
-      if (state.engine !== "sandbox" && !live) {
-        showToast(state.apiKey.trim().length > 0 ? tr("toastKeyShort") : tr("toastKeyMissing"));
+      if (!state.user || state.user.role !== "admin") return;
+      const nextEngine = $("engineMode").value;
+      const nextUrl = $("customBaseUrl").value.trim();
+      const nextModel = $("customModel").value.trim() || INTERNAL_AI_DEFAULT_MODEL;
+      const nextKey = $("apiKeyInput").value;
+      state.engine = nextEngine;
+      state.customBaseUrl = nextUrl;
+      state.customModel = nextModel;
+      state.apiKey = nextKey;
+      if (nextEngine === "sandbox") {
+        saveProxyCfg({ engine: "sandbox", url: nextUrl, model: nextModel });
+        showToast(tr("toastSandboxOn"));
+      } else if (isLiveConfigured()) {
+        saveProxyCfg({ engine: nextEngine === "scnet_proxy" ? "scnet_proxy" : "sandbox", url: nextUrl, model: nextModel });
+        showToast(tr("toastLiveOn"));
+      } else {
+        showToast(nextEngine === "custom" && nextKey.trim().length > 0 ? tr("toastKeyShort") : tr("toastKeyMissing"));
       }
-      syncModeBtnUI();
-      $("apiDrawer").classList.add("hidden"); $("toggleApiBtn").setAttribute("aria-expanded", "false");
-      if (live) showToast(tr("toastLiveOn"));
+      syncRoleUI();
+      $("adminDrawer").classList.add("hidden");
+      $("adminSettingsBtn").setAttribute("aria-expanded", "false");
+    });
+    $("saveAdminPwBtn").addEventListener("click", async () => {
+      if (!state.user || state.user.role !== "admin") return;
+      const cur = $("adminCurPw").value;
+      const next = $("adminNewPw").value;
+      const curHash = await sha256Hex(cur);
+      if (curHash !== getEffectivePwHash(state.user)) { showToast(tr("toastAdminPwWrong")); return; }
+      if (next.length < 6) { showToast(tr("toastAdminPwShort")); return; }
+      const newHash = await sha256Hex(next);
+      try { localStorage.setItem(ADMIN_PW_KEY, newHash); } catch {}
+      $("adminCurPw").value = ""; $("adminNewPw").value = "";
+      showToast(tr("toastAdminPwUpdated"));
     });
 
     $("topicSelect").addEventListener("change", e => { state.topicCode = e.target.value; renderSubpoints(); });
@@ -12911,8 +13532,75 @@ Rules:
         if (e.target === betaModal) closeModal(false);
       });
 
-      $("enterDemoBtn").addEventListener("click", showDemo);
-      $("promoSkipBtn").addEventListener("click", showDemo);
+      const loginModal = $("loginModal");
+      function openLogin() {
+        if (modalOpen) closeModal();
+        if (state.user) { showDemo(); return; }
+        $("loginErrBox").classList.add("hidden");
+        renderTrialAccounts();
+        loginModal.classList.remove("hidden");
+        promoView.classList.add("promo-locked");
+        setTimeout(() => $("loginAccountInput").focus({ preventScroll: true }), 0);
+      }
+      function closeLogin() {
+        loginModal.classList.add("hidden");
+        if (!promoView.classList.contains("hidden")) promoView.classList.remove("promo-locked");
+      }
+      async function completeLogin(acc) {
+        state.user = acc;
+        saveSession(acc.email);
+        state.studentId = acc.studentId;
+        state.topicCode = acc.topicCode;
+        state.selectedIds = [...acc.selectedIds];
+        if (!state.moiManual) state.moi = acc.moi || (state.uiLang === "en" ? "EMI" : "CMI");
+        state.tutorNoteCustomized = false;
+        closeLogin();
+        syncRoleUI();
+        showDemo();
+        renderStep1();
+        await runAgent2(true);
+        const targetStep = acc.role === "ta" ? 3 : 1;
+        switchStep(targetStep);
+        showToast(tr("toastLoggedIn", acc.name[state.uiLang] || acc.name["zh-Hant"], roleLabel(acc.role)));
+      }
+      function doLogout() {
+        state.user = null;
+        state.apiKey = "";
+        saveSession("");
+        $("loginAccountInput").value = "";
+        $("loginPasswordInput").value = "";
+        $("loginErrBox").classList.add("hidden");
+        $("adminDrawer").classList.add("hidden");
+        syncRoleUI();
+        showPromo();
+        window.scrollTo(0, 0);
+        showToast(tr("toastLoggedOut"));
+      }
+      $("loginCloseBtn").addEventListener("click", closeLogin);
+      loginModal.addEventListener("click", e => { if (e.target === loginModal) closeLogin(); });
+      $("loginForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const email = $("loginAccountInput").value.trim().toLowerCase();
+        const pw = $("loginPasswordInput").value;
+        if (!email || !pw) {
+          $("loginErrBox").textContent = tr("loginErrEmpty");
+          $("loginErrBox").classList.remove("hidden");
+          return;
+        }
+        const acc = ACCOUNTS.find(a => a.email.toLowerCase() === email);
+        const h = await sha256Hex(pw);
+        if (!acc || h !== getEffectivePwHash(acc)) {
+          $("loginErrBox").textContent = tr("loginErrInvalid");
+          $("loginErrBox").classList.remove("hidden");
+          return;
+        }
+        $("loginPasswordInput").value = "";
+        $("loginErrBox").classList.add("hidden");
+        await completeLogin(acc);
+      });
+      $("logoutBtn").addEventListener("click", doLogout);
+      $("enterDemoBtn").addEventListener("click", openLogin);
+      $("promoSkipBtn").addEventListener("click", openLogin);
       $("backToPromoBtn").addEventListener("click", showPromo);
 
       document.addEventListener("keydown", e => {
@@ -12933,6 +13621,10 @@ Rules:
               focusables[0].focus();
             }
           }
+          return;
+        }
+        if (!loginModal.classList.contains("hidden")) {
+          if (e.key === "Escape") { e.preventDefault(); closeLogin(); }
           return;
         }
         if (!promoView.classList.contains("hidden")) {
@@ -13078,17 +13770,29 @@ Rules:
     renderFavTags();
     const initQs = new URLSearchParams(location.search);
     const directDemo = initQs.get("view") === "demo" || initQs.has("step");
+    const restoredUser = loadSession();
     if (directDemo) {
+      state.user = restoredUser || ACCOUNTS[0];
+      syncRoleUI();
+      promoCtrl.skipModalOnDirectEntry();
+      promoCtrl.showDemo();
+    } else if (restoredUser) {
+      state.user = restoredUser;
+      state.studentId = restoredUser.studentId;
+      state.topicCode = restoredUser.topicCode;
+      state.selectedIds = [...restoredUser.selectedIds];
+      syncRoleUI();
       promoCtrl.skipModalOnDirectEntry();
       promoCtrl.showDemo();
     } else {
+      syncRoleUI();
       promoCtrl.openModalOnce();
     }
     runAgent2(true).then(() => {
-      const step = Number(initQs.get("step")) || 1;
+      const step = Number(initQs.get("step")) || (state.user?.role === "ta" ? 3 : 1);
       if (initQs.get("booklet")) state.booklet = initQs.get("booklet");
       switchStep([1, 2, 3].includes(step) ? step : 1);
-      if (!directDemo) window.scrollTo(0, 0);
+      if (!directDemo && !restoredUser) window.scrollTo(0, 0);
     });
   </script>
 </body>
