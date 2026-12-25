@@ -260,14 +260,12 @@
     .rm-head { background: #e5e7eb; color: #374151; font-weight: 700; font-size: 9.6pt; padding: 4px 14px; border-top: .9pt solid #111; border-bottom: .8pt solid #999; display: flex; align-items: center; gap: 6px; }
     .rm-body { padding: 8px 14px; font-size: 9.8pt; line-height: 1.6; }
     .bi-sub { color: #444; font-size: .95em; margin-top: 2px; }
-    .ans-line { margin-top: 8px; padding-top: 6px; border-top: .8pt dashed #ccc; }
+    .ans-line { margin-top: 8px; padding-top: 6px; border-top: .8pt dashed #ccc; text-align: left; }
     .work-lines { background-image: repeating-linear-gradient(to bottom, transparent, transparent 29px, #d1d5db 29px, #d1d5db 30px); min-height: 150px; margin: 12px 0 8px; }
-    table.eq { border-collapse: collapse; margin: 6px 0 6px 8px; width: calc(100% - 8px); }
-    table.eq td { padding: 2.5px 3px; vertical-align: middle; font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif; font-size: 10.8pt; line-height: 1.52; }
-    table.eq td.lhs { text-align: right; white-space: nowrap; }
-    table.eq td.op { text-align: center; width: 28px; min-width: 24px; padding: 2px 6px; white-space: nowrap; }
-    table.eq td.rhs { text-align: left; white-space: normal; }
-    table.eq td.step-text { text-align: left; white-space: normal; padding: 3px 4px; }
+    table.eq { border-collapse: collapse; margin: 6px 0 6px 12px; width: calc(100% - 12px); }
+    table.eq td { padding: 3px 4px; vertical-align: top; font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif; font-size: 10.8pt; line-height: 1.56; }
+    table.eq td.step-text { text-align: left; white-space: normal; word-break: break-word; }
+    table.eq .eq-op { display: inline-block; padding: 0 4px; white-space: nowrap; }
     table.eq td.tag { text-align: right; width: 64px; padding-left: 12px; font-family: "Times New Roman", serif; font-size: 9.4pt; font-weight: 700; white-space: nowrap; }
     .m { font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif; }
     .cjk-op { font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif; font-size: .94em; padding: 0 2px; font-weight: 400; }
@@ -353,7 +351,7 @@
       .ex-body { padding: 12px 12px; }
       .ex-head, .rm-head, .rm-body { padding-left: 12px; padding-right: 12px; }
       .sheet-tools { justify-content: flex-start; margin: 0 0 10px; }
-      table.eq { margin-left: 0; width: max-content; min-width: 100%; }
+      table.eq { margin-left: 4px; width: calc(100% - 4px); }
       table.eq td { font-size: 10pt; }
       table.eq td.tag { width: auto; padding-left: 8px; }
       .mc-opts { grid-template-columns: 1fr; padding-left: 12px; gap: 6px; }
@@ -11734,11 +11732,11 @@ html[data-theme="dark"] .s1-empty-card {
       const l = LG(moi);
       return `<div class="eq-scroll"><table class="eq"><tbody>${(rows || []).map(([lhs, op, rhs, tag]) => {
         const tagHtml = tag ? `[${tag}]` : "";
-        if (op === "__FULL__" || (!op && (!lhs || !rhs))) {
-          const txt = lhs || rhs || "";
-          return `<tr class="eq-full"><td colspan="3" class="step-text">${fmtMath(txt, l)}</td><td class="tag">${tagHtml}</td></tr>`;
+        if (op === "__FULL__" || !op || (!lhs && rhs) || (lhs && !rhs)) {
+          const txt = [lhs, op && op !== "__FULL__" ? op : "", rhs].filter(Boolean).join(" ");
+          return `<tr class="eq-row eq-full"><td class="step-text">${fmtMath(txt, l)}</td><td class="tag">${tagHtml}</td></tr>`;
         }
-        return `<tr><td class="lhs">${fmtMath(lhs, l)}</td><td class="op">${fmtMath(op || "", l)}</td><td class="rhs">${fmtMath(rhs, l)}</td><td class="tag">${tagHtml}</td></tr>`;
+        return `<tr class="eq-row"><td class="step-text step-eq">${fmtMath(lhs, l)}<span class="eq-op">${fmtMath(op, l)}</span>${fmtMath(rhs, l)}</td><td class="tag">${tagHtml}</td></tr>`;
       }).join("")}</tbody></table></div>`;
     }
     const workLinesHeightForMarks = m => (Number(m) || 4) >= 6 ? 210 : (Number(m) || 4) >= 4 ? 180 : 150;
@@ -14894,8 +14892,10 @@ html[data-theme="dark"] .s1-empty-card {
           const details = { scope, booklet: isNotes ? "notes" : state.booklet };
           const overflowX = document.documentElement.scrollWidth > window.innerWidth + 2;
           if (overflowX) { anomalies.push("overflowX"); details.sw = document.documentElement.scrollWidth; details.iw = window.innerWidth; }
-          const badOps = [...root.querySelectorAll("table.eq td.op")].map(td => td.innerText.trim()).filter(t => t.length > 2);
+          const badOps = [...root.querySelectorAll("table.eq .eq-op")].map(el => el.innerText.trim()).filter(t => t.length > 2);
           if (badOps.length) { anomalies.push("badOps"); details.badOps = badOps.slice(0, 5); }
+          const misalignedSteps = [...root.querySelectorAll("table.eq td.step-text")].filter(td => getComputedStyle(td).textAlign !== "left").length;
+          if (misalignedSteps) { anomalies.push("stepMisaligned"); details.misalignedSteps = misalignedSteps; }
           if (/\[\[frac:|\{\{and\}\}|\{\{or\}\}|\bundefined\b|\bNaN\b/.test(printTxt)) { anomalies.push("rawTokens"); }
           const checkEmi = (isNotes && state.moi === "EMI") || (!isNotes && state.booklet !== "parent" && state.moi === "EMI") || (!isNotes && state.booklet === "parent" && state.parentLang === "en");
           if (checkEmi) {
@@ -16955,9 +16955,9 @@ Exact JSON schema:
         $("deliveryStack").innerHTML = `<div class="a4-paper a4-inner ${dm}">
           <div class="cover-topbar" style="margin-bottom:18px;"><span>HKDSE MATHEMATICS · TEACHER'S EDITION</span><span>MARKING SCHEME</span></div>
           <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Quick Answers" : zhText("Quick Answers 答案總表")}</h3><span class="aside">Total ${total}</span></div>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Question</th><th>Answer</th><th>Marks</th></tr></thead><tbody>
-            ${d.mcItems.map((m, i) => `<tr><td>Q1(${i + 1})</td><td><strong>${letters[m.ansIdx]}</strong></td><td>2</td></tr>`).join("")}
-            ${d.practiceItems.map((q, i) => `<tr><td>Q${qNo(i)}</td><td class="m">${inlineL(q.ans, moi)}</td><td>${q.marks}</td></tr>`).join("")}</tbody></table></div></section>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Question</th><th class="l">Answer</th><th>Marks</th></tr></thead><tbody>
+            ${d.mcItems.map((m, i) => `<tr><td>Q1(${i + 1})</td><td class="l"><strong>${letters[m.ansIdx]}</strong></td><td>2</td></tr>`).join("")}
+            ${d.practiceItems.map((q, i) => `<tr><td>Q${qNo(i)}</td><td class="l m">${inlineL(q.ans, moi)}</td><td>${q.marks}</td></tr>`).join("")}</tbody></table></div></section>
           <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Solutions & Marking" : zhText("Solutions 分步詳解及評分")}</h3></div>
           <div style="display:flex;flex-direction:column;gap:14px;">
             ${d.mcItems.map((m, i) => { const dn = m.distractor_notes && Object.keys(m.distractor_notes).length ? `<div class="mc-distractor-note">${Object.entries(m.distractor_notes).map(([k,v]) => `<strong>${esc(k)}</strong>: ${fmtMath(v, L)}`).join(" ｜ ")}</div>` : ""; return `<div class="m"><strong>Q1(${i + 1}) [${letters[m.ansIdx]}]</strong>　${m.exp && typeof m.exp === "object" ? inlineL(m.exp, moi) : fmtMath(m.exp, L)}${dn}</div>`; }).join("")}
@@ -17398,10 +17398,9 @@ Exact JSON schema:
         .a4-paper.a4-inner .rpt-kpi-grid { gap: 8px !important; margin-bottom: 12px !important; }
         .a4-paper.a4-inner .rpt-kpi { padding: 7px 10px !important; }
         .a4-paper.a4-inner .work-lines { margin: 5px 0 3px !important; }
-        .a4-paper table.eq td { padding: 3px 2px !important; font-family: "Times New Roman", "Noto Serif TC", serif !important; line-height: 1.42 !important; }
-        .a4-paper table.eq td.op { white-space: nowrap !important; width: 28px !important; min-width: 24px !important; }
-        .a4-paper table.eq td.rhs { text-align: left !important; }
-        .a4-paper table.eq td.step-text { text-align: left !important; white-space: normal !important; padding: 3px 4px !important; }
+        .a4-paper table.eq td { padding: 3px 4px !important; font-family: "Times New Roman", "Noto Serif TC", serif !important; line-height: 1.48 !important; }
+        .a4-paper table.eq td.step-text { text-align: left !important; white-space: normal !important; }
+        .a4-paper table.eq .eq-op { display: inline-block !important; padding: 0 4px !important; white-space: nowrap !important; }
         .a4-paper .m { font-family: "Times New Roman", "Noto Serif TC", "Microsoft JhengHei", serif !important; }
         .a4-paper .cover-kicker { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 3px 16px 7px !important; line-height: 1.25 !important; }
         .a4-paper .pill { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 2px 8px 6px !important; line-height: 1.2 !important; }
@@ -17412,7 +17411,7 @@ Exact JSON schema:
         .a4-paper .mc-opts { grid-template-columns: repeat(2, 1fr) !important; padding-left: 26px !important; }
         .a4-paper .rpt-pair-grid { grid-template-columns: 1fr 1fr !important; }
         .a4-paper .work-lines { background: none !important; background-image: none !important; min-height: 0 !important; }
-        .a4-paper table.eq { margin: 6px 0 6px 14px !important; width: calc(100% - 14px) !important; }
+        .a4-paper table.eq { margin: 6px 0 6px 12px !important; width: calc(100% - 12px) !important; }
         .a4-paper .rpt-prog-tbl { min-width: 0 !important; }
         .a4-paper .m sup { font-size: .72em !important; vertical-align: baseline !important; position: relative !important; top: -0.45em !important; line-height: 0 !important; }
         .a4-paper .m sub { font-size: .72em !important; vertical-align: baseline !important; position: relative !important; bottom: -0.22em !important; line-height: 0 !important; }
