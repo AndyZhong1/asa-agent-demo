@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE 數學 33 單元 · 70 細項 (Tabs) 總覽 | 知星數理 AstraSight Academy</title>
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --bg-subtle: #efebe2;
+      --card: #ffffff;
+      --card-elevated: #faf9f6;
+      --border: #dcd7cb;
+      --border-strong: #c9c2b3;
+      --ink: #14201b;
+      --muted: #52615b;
+      --brand: #0f5241;
+      --brand-hover: #0a3c2f;
+      --brand-ink: #ffffff;
+      --brand-soft: #e6f1ec;
+      --brand-soft-text: #0a3c2f;
+      --brand-soft-border: #b9d6ca;
+      --warn-soft: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --danger-soft: #fee2e2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
+      --info-soft: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #bfdbfe;
+      --grid-line: rgba(20, 32, 27, 0.04);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(10, 60, 47, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0f1613;
+      --bg-subtle: #16201c;
+      --card: #18231e;
+      --card-elevated: #1e2c26;
+      --border: #2a3b34;
+      --border-strong: #374d44;
+      --ink: #edf4f0;
+      --muted: #9eb2a8;
+      --brand: #10b981;
+      --brand-hover: #34d399;
+      --brand-ink: #071912;
+      --brand-soft: rgba(16, 185, 129, 0.16);
+      --brand-soft-text: #6ee7b7;
+      --brand-soft-border: rgba(52, 211, 153, 0.35);
+      --warn-soft: rgba(217, 119, 6, 0.18);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --danger-soft: rgba(220, 38, 38, 0.2);
+      --danger-text: #fca5a5;
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --info-soft: rgba(37, 99, 235, 0.2);
+      --info-text: #93c5fd;
+      --info-border: rgba(96, 165, 250, 0.35);
+      --grid-line: rgba(237, 244, 240, 0.03);
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar-accent { height: 3px; background: var(--brand); }
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--brand); color: var(--brand-ink);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; flex-shrink: 0;
+      font-family: Georgia, "Times New Roman", "PMingLiU", serif;
+    }
+    .brand-text { min-width: 0; line-height: 1.25; }
+    .brand-title { font-size: 15px; font-weight: 700; color: var(--brand-soft-text); font-family: Georgia, "PMingLiU", serif; white-space: nowrap; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .btn:hover { border-color: var(--brand); color: var(--brand-soft-text); }
+    .btn:focus-visible, .pill:focus-visible, .matrix-btn:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .page-head h1 { margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; }
+    .page-head p { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+    .page-head code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 12.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--brand-soft);
+      color: var(--brand-soft-text);
+    }
+    .page-head-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .page-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .page-head-actions { margin-top: 0; flex-shrink: 0; }
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-val.is-warn { color: var(--warn-text); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-head h2 { margin: 0; font-size: 14.5px; font-weight: 700; }
+    .section-hint { font-size: 12px; color: var(--muted); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.matrix { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 13px; }
+    table.matrix th {
+      text-align: center; padding: 8px 6px;
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    table.matrix th:first-child { text-align: left; }
+    table.matrix th:last-child { text-align: right; }
+    table.matrix td { padding: 10px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+    table.matrix tr:last-child td { border-bottom: 0; }
+    table.matrix td:first-child { text-align: left; font-weight: 600; white-space: nowrap; }
+    table.matrix td:last-child { text-align: right; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .matrix-btn {
+      min-width: 44px; min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 12.5px; font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .matrix-btn:hover { border-color: var(--brand); color: var(--brand-soft-text); }
+    .matrix-btn.is-active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+    }
+    .checkpoint-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+    .checkpoint-list strong { color: var(--ink); }
+    .checkpoint-list code {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 12px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--brand-soft-text);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .divider-v { width: 1px; height: 22px; background: var(--border); display: none; }
+    @media (min-width: 768px) { .divider-v { display: block; } }
+    .pill {
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
+      color: var(--muted);
+      font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .pill:hover { color: var(--ink); border-color: var(--border-strong); }
+    .pill[aria-pressed="true"] {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+    }
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-elevated);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .meta-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 0 2px; font-size: 12px; color: var(--muted);
+    }
+    .legend-ok { color: var(--brand-soft-text); font-weight: 700; }
+    .legend-ai { color: var(--info-text); font-weight: 700; }
+    .topic-list { display: flex; flex-direction: column; gap: 12px; }
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topic-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .topic-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .topic-idx { font-family: Consolas, ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .topic-title-line h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .topic-code { font-family: Consolas, ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .topic-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.is-mod { border-radius: 6px; font-weight: 700; background: var(--brand-soft); color: var(--brand-soft-text); border-color: var(--brand-soft-border); }
+    .badge.is-m1 { background: var(--info-soft); color: var(--info-text); border-color: var(--info-border); }
+    .badge.is-m2 { background: rgba(124, 58, 237, 0.12); color: #6d28d9; border-color: rgba(124, 58, 237, 0.3); }
+    html[data-theme="dark"] .badge.is-m2 { background: rgba(124, 58, 237, 0.22); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.35); }
+    .badge.is-ok { background: var(--brand-soft); color: var(--brand-soft-text); border-color: var(--brand-soft-border); }
+    .badge.is-ai { background: var(--info-soft); color: var(--info-text); border-color: var(--info-border); }
+    .badge.is-warn { background: var(--warn-soft); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge.is-danger { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) { .tabs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tab-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-elevated);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tab-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .tab-id { font-family: Consolas, ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--brand-soft-text); }
+    .tab-name { font-size: 13.5px; font-weight: 600; }
+    .tab-en { font-size: 12px; color: var(--muted); }
+    .tab-weight { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tab-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .mini-tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11px;
+      font-family: Consolas, ui-monospace, monospace;
+      white-space: nowrap;
+    }
+    .mini-tag.is-q { background: var(--brand-soft); color: var(--brand-soft-text); border-color: var(--brand-soft-border); font-family: inherit; font-weight: 600; }
+    .mini-tag.is-cross { background: var(--warn-soft); color: var(--warn-text); border-color: var(--warn-border); font-family: inherit; font-weight: 600; }
+    details.l4-box {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    details.l4-box summary {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      cursor: pointer; user-select: none; list-style: none;
+    }
+    details.l4-box summary::-webkit-details-marker { display: none; }
+    details.l4-box summary::before { content: "▸ "; display: inline-block; }
+    details.l4-box[open] summary::before { content: "▾ "; }
+    .l4-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .l4-chip {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--brand-soft-border);
+      background: var(--brand-soft);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .l4-chip strong { font-family: Consolas, ui-monospace, monospace; color: var(--brand-soft-text); margin-right: 3px; }
+    .empty-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--card);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar-accent"></div>
+    <div class="header-inner">
+      <a class="brand" href="../?view=demo&step=1">
+        <div class="brand-mark" aria-hidden="true">知</div>
+        <div class="brand-text">
+          <div class="brand-title">知星數理</div>
+          <div class="brand-sub">AstraSight Academy · 課題總覽</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" class="btn" aria-label="切換深淺色主題">深色</button>
+        <a class="btn" href="../?view=demo&step=1">← 返回工作台</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="page-head-row">
+        <div>
+          <h1>HKDSE 數學 33 單元 · 70 個 L3 Tabs 總覽</h1>
+          <p>
+            數據同步自 ASA Demo（含 OpenCode v2 已入庫 <code>S4_MATH_QUAD</code> 7 L3 / 23 L4 / 230 題 + 15 綜合題）與香港 5 校共識授課年級表。點擊矩陣數字格、模組或年級即可即時篩選。
+          </p>
+        </div>
+        <div class="page-head-actions">
+          <button id="expandAllL4Btn" type="button" class="btn">展開全部 L4</button>
+          <button id="resetFiltersBtn" type="button" class="btn">重設篩選</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">總單元數 (Topics)</div>
+        <div class="kpi-val">33</div>
+        <div class="kpi-sub">CP 16 · M1 9 · M2 8</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">L3 細項 (Tabs)</div>
+        <div class="kpi-val">70</div>
+        <div class="kpi-sub">CP 45 · M1 14 · M2 11</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">L4 微技能點 &amp; 題庫</div>
+        <div class="kpi-val">23 / 300</div>
+        <div class="kpi-sub">OpenCode QUAD 230 + LOG 70</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">跨年級 / 高危提醒</div>
+        <div class="kpi-val is-warn">6 + 1</div>
+        <div class="kpi-sub">6 個跨年級 · 1 個 S6 高危</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>年級 × 模組分佈矩陣（點擊數字格快速篩選）</h2>
+        <span id="matrixHint" class="section-hint">顯示全部 33 個單元</span>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>課程模組</th>
+              <th>S4</th>
+              <th>S4–S5（跨）</th>
+              <th>S5</th>
+              <th>S5–S6（跨）</th>
+              <th>S6</th>
+              <th>小計（單元 / Tabs）</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head" style="margin-bottom:4px;">
+        <h2>建議重點核對的 3 處結構</h2>
+      </div>
+      <ul class="checkpoint-list">
+        <li><strong>跨年級邊界單元（6 個）</strong>：<code>S5_MATH_CIRCLE</code>（圓基本性質，S4–S5）、<code>S5_MATH_VAR</code>（變分，S4–S5）、<code>S5_MATH_INEQ</code>（線性規劃，S5–S6）、<code>M1_INT</code>（S5–S6）、<code>M2_LIMITS_DIFF</code>（S4–S5）、<code>M2_MATRIX</code>（S5–S6）。</li>
+        <li><strong>單元內包含高一階 Tab</strong>：<code>S4_MATH_QUAD</code> 的 <code>QUAD-07</code>（二次不等式，<code>S5-T1</code>）及 <code>S4_MATH_FUNC</code> 的 <code>FUNC-03</code>（函數圖像變換，<code>S5-T1</code>）現掛於 S4 單元下，可視需要拆為獨立 S5 單元。</li>
+        <li><strong>M1 / M2 暫僅 1–2 個 L3 Tab</strong>：目前 17 個 M1/M2 單元屬骨架層（Live AI 即時出題），待 OpenCode 完成 <code>S4_MATH_QUAD</code> 後可按四層規格擴充細拆。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="filter-bar">
+        <div id="modFilters" class="pill-group" role="group" aria-label="模組篩選"></div>
+        <div class="divider-v" aria-hidden="true"></div>
+        <div id="gradeFilters" class="pill-group" role="group" aria-label="年級篩選"></div>
+        <input id="searchInput" type="search" class="search-input" placeholder="搜尋單元名、代碼、Tab ID、L4 (如 Q1.2)…" />
+      </div>
+    </section>
+
+    <div class="meta-row">
+      <span id="resultCount"></span>
+      <span><span class="legend-ok">★ OpenCode v2 題庫</span> · <strong>● 人工校驗題庫</strong> · <span class="legend-ai">✦ AI 即時出題</span></span>
+    </div>
+
+    <section id="topicList" class="topic-list"></section>
+  </main>
+
+  <footer class="site-footer">
+    知星數理 · AstraSight Academy — HKDSE Mathematics Curriculum Review
+  </footer>
+
+  <script>
+    const THEME_KEY = "asa_theme_mode_v1";
+    const applyTheme = (mode) => {
+      const m = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", m);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = m === "dark" ? "淺色" : "深色";
+    };
+    const initTheme = (() => {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") return saved;
+      } catch {}
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    })();
+    applyTheme(initTheme);
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+    });
+
+    const TOPICS = [{"idx":1,"code":"S4_MATH_QUAD","module":"CP","name_cmi":"一元二次方程","name_emi":"Quadratic Equations","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"opencode_v2","integrated_count":15,"subpoints":[{"id":"QUAD-01","name_cmi":"因式分解法與二次公式","name_emi":"Factor Method & Quadratic Formula","exam_weight":"P1 甲部 / P2 高頻基礎","typical_year":"S4-T1","dse_scope":"P1-A1","q_count":38,"l4":[{"id":"Q0.1","title_zh":"因式分解法解一元二次方程","title_en":"Solving Quadratic Equations by Factorisation"},{"id":"Q0.2","title_zh":"開平方法與配方法解一元二次方程（含根式化簡）","title_en":"Solving Quadratic Equations by Taking Square Roots and Completing the Square"},{"id":"Q0.3","title_zh":"二次公式法與由已知兩根反構方程","title_en":"Quadratic Formula and Forming Equations from Given Roots"}]},{"id":"QUAD-02","name_cmi":"判別式與根的性質","name_emi":"Discriminant & Nature of Roots","exam_weight":"P1 甲部 / P2 必考（近 10 年 9 次）","typical_year":"S4-T1","dse_scope":"P1-A1, P1-A2, P2-A","q_count":46,"l4":[{"id":"Q1.1","title_zh":"標準化方程並準確讀出係數 a, b, c 符號","title_en":"Standard Form and Identifying Signs of Coefficients a, b, c"},{"id":"Q1.2","title_zh":"計算判別式 Δ 判定實根個數與 x 軸交點數","title_en":"Computing Discriminant Δ to Determine Number of Real Roots and x-Intercepts"},{"id":"Q1.3","title_zh":"由根的性質反求參數（僅限線性條件與首項係數檢查）","title_en":"Finding Parameter Values or Linear Ranges from Nature of Roots"},{"id":"Q1.4","title_zh":"判別式結合完全平方與有理根條件綜合判斷","title_en":"Discriminant Combined with Perfect Square and Rational Root Conditions"}]},{"id":"QUAD-03","name_cmi":"兩根之和與積","name_emi":"Sum & Product of Roots","exam_weight":"P1 乙部 / P2 必考","typical_year":"S4-T1, S4-T2","dse_scope":"P1-B, P2-B","q_count":45,"l4":[{"id":"Q2.1","title_zh":"由方程直寫兩根之和 α+β 與兩根之積 αβ","title_en":"Direct Computation of Sum and Product of Roots"},{"id":"Q2.2","title_zh":"對稱式變形（α²+β²、(α−β)²、倒數和與立方和）","title_en":"Symmetric Expressions of Roots"},{"id":"Q2.3","title_zh":"由已知兩根函數關係構造新二次方程","title_en":"Forming a New Quadratic Equation from Transformed Roots"},{"id":"Q2.4","title_zh":"含非對稱項求值（降次法代回原方程）","title_en":"Evaluating Non-Symmetric Root Expressions via Degree Reduction"}]},{"id":"QUAD-04","name_cmi":"應用題與解的檢驗","name_emi":"Word Problems & Rejecting Roots","exam_weight":"P1 甲部常考（4–5 分）","typical_year":"S4-T1, S4-T2","dse_scope":"P1-A1, P1-A2","q_count":38,"l4":[{"id":"Q6.1","title_zh":"幾何面積與圍欄問題建模及定義域約束","title_en":"Geometric Area and Fencing Modelling with Domain Constraints"},{"id":"Q6.2","title_zh":"利潤、定價與速率最值建模（非負與整數約束）","title_en":"Profit, Pricing and Rate Optimisation via Completing the Square"},{"id":"Q6.3","title_zh":"檢驗並捨去不符合現實定義域的增根（rej.）","title_en":"Checking and Rejecting Extraneous Roots Against Real Constraints"}]},{"id":"QUAD-05","name_cmi":"頂點式、對稱軸與圖像","name_emi":"Vertex Form, Axis & Graphs","exam_weight":"P1 甲部 / P2 必考","typical_year":"S4-T1","dse_scope":"P1-A1, P1-A2, P2-A","q_count":21,"l4":[{"id":"Q3.1","title_zh":"配方法化頂點式求頂點坐標與對稱軸","title_en":"Completing the Square to Find Vertex and Axis of Symmetry"},{"id":"Q3.2","title_zh":"由 a, h, k 判定開口方向、最值與圖像平移","title_en":"Opening Direction, Extreme Value and Translations from Vertex Form"},{"id":"Q3.3","title_zh":"由截距、頂點或對稱軸反求二次函數係數","title_en":"Determining Quadratic Coefficients from Intercepts, Vertex or Axis"}]},{"id":"QUAD-06","name_cmi":"拋物線與直線交點","name_emi":"Line–Parabola Intersections","exam_weight":"P1 乙部 / P2 常考","typical_year":"S4-T2","dse_scope":"P1-B, P2-B","q_count":21,"l4":[{"id":"Q4.1","title_zh":"聯立拋物線與直線消元求交點坐標","title_en":"Elimination Method for Line–Parabola Simultaneous Equations"},{"id":"Q4.2","title_zh":"由聯立方程 Δ 判定相交、相切與相離","title_en":"Using Discriminant to Classify Line–Parabola Intersections"},{"id":"Q4.3","title_zh":"相切條件反求直線參數與切點坐標","title_en":"Tangency Condition for Line Parameters and Point of Contact"}]},{"id":"QUAD-07","name_cmi":"二次不等式與參數範圍","name_emi":"Quadratic Inequalities & Ranges","exam_weight":"P1 乙部 / P2 必考","typical_year":"S5-T1","dse_scope":"P1-B, P2-B","q_count":21,"l4":[{"id":"Q5.1","title_zh":"用圖像符號法解單一二次不等式","title_en":"Solving Single Quadratic Inequalities Graphically"},{"id":"Q5.2","title_zh":"參數方程恆正、恆負與恆有實根範圍","title_en":"Parameter Ranges for Always Positive, Negative or Real Roots"},{"id":"Q5.3","title_zh":"二次不等式與線性不等式聯立取交集或整數解","title_en":"Compound Quadratic–Linear Inequalities and Integer Solutions"}]}]},{"idx":2,"code":"S4_MATH_LOG","module":"CP","name_cmi":"對數函數","name_emi":"Logarithmic Functions","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"verified_kb","integrated_count":0,"subpoints":[{"id":"LOG-01","name_cmi":"對數定義與運算法則","name_emi":"Definition & Laws of Logarithms","exam_weight":"P2 高頻基礎","typical_year":"","dse_scope":"","q_count":17,"l4":[]},{"id":"LOG-02","name_cmi":"換底公式","name_emi":"Change of Base","exam_weight":"P2 必考","typical_year":"","dse_scope":"","q_count":17,"l4":[]},{"id":"LOG-03","name_cmi":"對數方程與驗根","name_emi":"Log Equations & Checking Roots","exam_weight":"P1 / P2 常考","typical_year":"","dse_scope":"","q_count":18,"l4":[]},{"id":"LOG-04","name_cmi":"對數圖像線性化","name_emi":"Linearising with Logarithms","exam_weight":"P2 每年必考","typical_year":"","dse_scope":"","q_count":18,"l4":[]}]},{"idx":3,"code":"S4_MATH_FUNC","module":"CP","name_cmi":"函數與圖像","name_emi":"Functions and Graphs","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"FUNC-01","name_cmi":"函數記法與求值","name_emi":"Function Notation & Evaluation","exam_weight":"P1 甲部 / P2 基礎","typical_year":"S4-T1","dse_scope":"P1-A1","q_count":0,"l4":[]},{"id":"FUNC-02","name_cmi":"二次函數圖像特徵","name_emi":"Features of Quadratic Graphs","exam_weight":"P1 甲部 / P2 必考","typical_year":"S4-T1","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"FUNC-03","name_cmi":"函數圖像變換","name_emi":"Transformations of Graphs","exam_weight":"P2 乙部必考","typical_year":"S5-T1","dse_scope":"P2-B","q_count":0,"l4":[]}]},{"idx":4,"code":"S4_MATH_POLY","module":"CP","name_cmi":"續多項式（餘式／因式定理）","name_emi":"More about Polynomials","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"POLY-01","name_cmi":"多項式除法與餘式定理","name_emi":"Division & Remainder Theorem","exam_weight":"P1 甲部 / P2 必考","typical_year":"S4-T2","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"POLY-02","name_cmi":"因式定理與分解三次式","name_emi":"Factor Theorem & Factorising Cubics","exam_weight":"P1 甲部必考","typical_year":"S4-T2","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"POLY-03","name_cmi":"HCF 與 LCM 及有理分式","name_emi":"HCF, LCM & Rational Expressions","exam_weight":"P2 甲部常考","typical_year":"S4-T2","dse_scope":"P2-A","q_count":0,"l4":[]}]},{"idx":5,"code":"S4_MATH_LINE","module":"CP","name_cmi":"直線方程","name_emi":"Equations of Straight Lines","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"LINE-01","name_cmi":"斜率與平行／垂直條件","name_emi":"Slope, Parallel & Perpendicular Lines","exam_weight":"P1 甲部 / P2 必考","typical_year":"S4-T1","dse_scope":"P1-A1","q_count":0,"l4":[]},{"id":"LINE-02","name_cmi":"直線方程各形式互換","name_emi":"Forms of Straight Line Equations","exam_weight":"P1 甲部必考","typical_year":"S4-T1","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"LINE-03","name_cmi":"兩直線交點與距離公式","name_emi":"Intersections & Distance Formula","exam_weight":"P1 / P2 常考","typical_year":"S4-T1","dse_scope":"P2-A","q_count":0,"l4":[]}]},{"idx":6,"code":"S4_MATH_TRIG","module":"CP","name_cmi":"基本三角學與三角方程","name_emi":"Basic Trigonometry & Equations","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"TRIG-01","name_cmi":"任意角三角比與 ASTC","name_emi":"General Angles & ASTC Sign Rule","exam_weight":"P2 甲部必考","typical_year":"S4-T2","dse_scope":"P2-A","q_count":0,"l4":[]},{"id":"TRIG-02","name_cmi":"三角圖像與最值","name_emi":"Graphs & Extreme Values","exam_weight":"P2 乙部必考","typical_year":"S4-T2","dse_scope":"P2-B","q_count":0,"l4":[]},{"id":"TRIG-03","name_cmi":"解基本三角方程（0°–360°）","name_emi":"Solving Trigonometric Equations","exam_weight":"P1 / P2 常考","typical_year":"S4-T2","dse_scope":"P1-A2","q_count":0,"l4":[]}]},{"idx":7,"code":"S5_MATH_CIRCLE","module":"CP","name_cmi":"圓的基本性質","name_emi":"Basic Properties of Circles","year_num":5,"year_range":"S4–S5","borderline":true,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"CIRC-01","name_cmi":"弦與圓心距性質","name_emi":"Chords & Perpendicular Bisector","exam_weight":"P1 甲部 / P2 必考","typical_year":"S5-T1","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"CIRC-02","name_cmi":"圓心角與圓周角定理","name_emi":"Angle at Centre & Circumference","exam_weight":"P1 / P2 每年必考","typical_year":"S5-T1","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"CIRC-03","name_cmi":"圓內接四邊形","name_emi":"Cyclic Quadrilaterals","exam_weight":"P1 甲部 / P2 必考","typical_year":"S5-T1","dse_scope":"P1-A2","q_count":0,"l4":[]}]},{"idx":8,"code":"S5_MATH_TANGENT","module":"CP","name_cmi":"圓的切線與圓方程","name_emi":"Tangents & Equations of Circles","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"TANG-01","name_cmi":"切線性質與交錯弓形角","name_emi":"Tangent Properties & Alternate Segment","exam_weight":"P1 乙部 / P2 必考","typical_year":"S5-T1","dse_scope":"P2-B","q_count":0,"l4":[]},{"id":"TANG-02","name_cmi":"圓方程（標準式與一般式）","name_emi":"Equation of a Circle","exam_weight":"P1 乙部 / P2 每年必考","typical_year":"S5-T2","dse_scope":"P1-B","q_count":0,"l4":[]},{"id":"TANG-03","name_cmi":"直線與圓相交／相切","name_emi":"Line–Circle Intersections","exam_weight":"P1 乙部壓軸常考","typical_year":"S5-T2","dse_scope":"P1-B","q_count":0,"l4":[]}]},{"idx":9,"code":"S5_MATH_LOCUS","module":"CP","name_cmi":"軌跡","name_emi":"Locus","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"LOCS-01","name_cmi":"幾何軌跡文字描述","name_emi":"Geometric Description of Locus","exam_weight":"P1 甲部 / P2 基礎","typical_year":"S5-T2","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"LOCS-02","name_cmi":"代數法求軌跡方程","name_emi":"Equation of a Locus","exam_weight":"P1 甲部 / P2 必考","typical_year":"S5-T2","dse_scope":"P1-A2","q_count":0,"l4":[]}]},{"idx":10,"code":"S5_MATH_INEQ","module":"CP","name_cmi":"線性規劃與續不等式","name_emi":"Linear Programming","year_num":5,"year_range":"S5–S6","borderline":true,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"INEQ-01","name_cmi":"二元一次不等式區域","name_emi":"Systems of Linear Inequalities","exam_weight":"P1 乙部 / P2 必考","typical_year":"S5-T2","dse_scope":"P2-B","q_count":0,"l4":[]},{"id":"INEQ-02","name_cmi":"目標函數最值與整數點","name_emi":"Optimising Objective Functions","exam_weight":"P1 乙部必考","typical_year":"S5-T2","dse_scope":"P1-B","q_count":0,"l4":[]}]},{"idx":11,"code":"S5_MATH_VAR","module":"CP","name_cmi":"變分","name_emi":"Variations","year_num":5,"year_range":"S4–S5","borderline":true,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"VARI-01","name_cmi":"正變與反變","name_emi":"Direct & Inverse Variations","exam_weight":"P1 甲部 / P2 必考","typical_year":"S4-T2","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"VARI-02","name_cmi":"聯變與部分變","name_emi":"Joint & Partial Variations","exam_weight":"P1 甲部每年必考","typical_year":"S4-T2","dse_scope":"P1-A2","q_count":0,"l4":[]}]},{"idx":12,"code":"S5_MATH_PERM","module":"CP","name_cmi":"排列與組合","name_emi":"Permutations and Combinations","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"PERM-01","name_cmi":"排列 P(n, r) 與相鄰／分隔","name_emi":"Permutations & Restrictions","exam_weight":"P1 乙部 / P2 必考","typical_year":"S5-T2","dse_scope":"P2-B","q_count":0,"l4":[]},{"id":"PERM-02","name_cmi":"組合 C(n, r) 與分組問題","name_emi":"Combinations & Selection","exam_weight":"P1 乙部 / P2 必考","typical_year":"S5-T2","dse_scope":"P2-B","q_count":0,"l4":[]}]},{"idx":13,"code":"S5_MATH_PROB","module":"CP","name_cmi":"續概率","name_emi":"More about Probability","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"PROB-01","name_cmi":"互斥、獨立與加減乘律","name_emi":"Addition & Multiplication Laws","exam_weight":"P1 乙部 / P2 必考","typical_year":"S5-T2","dse_scope":"P2-B","q_count":0,"l4":[]},{"id":"PROB-02","name_cmi":"條件概率與結合排列組合","name_emi":"Conditional Probability & Counting","exam_weight":"P1 乙部壓軸常考","typical_year":"S5-T2","dse_scope":"P1-B","q_count":0,"l4":[]}]},{"idx":14,"code":"S5_MATH_DISP","module":"CP","name_cmi":"離差量度與標準分","name_emi":"Measures of Dispersion & z-score","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"DISP-01","name_cmi":"分佈域、四分位間距與箱形圖","name_emi":"Range, IQR & Box-and-Whisker","exam_weight":"P1 甲部 / P2 必考","typical_year":"S5-T2","dse_scope":"P1-A2","q_count":0,"l4":[]},{"id":"DISP-02","name_cmi":"標準差、標準分與數據變換","name_emi":"SD, Standard Score & Linear Effect","exam_weight":"P1 / P2 必考","typical_year":"S5-T2","dse_scope":"P2-A","q_count":0,"l4":[]}]},{"idx":15,"code":"S6_MATH_SEQ","module":"CP","name_cmi":"等差與等比數列","name_emi":"Arithmetic & Geometric Sequences","year_num":6,"year_range":"S6","borderline":false,"high_risk_ahead":true,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"SEQS-01","name_cmi":"等差數列通項與前 n 項和","name_emi":"AS General Term & Sum","exam_weight":"P1 乙部 / P2 必考","typical_year":"S6-T1","dse_scope":"P1-B","q_count":0,"l4":[]},{"id":"SEQS-02","name_cmi":"等比數列與無限項和","name_emi":"GS & Sum to Infinity","exam_weight":"P1 乙部 / P2 必考","typical_year":"S6-T1","dse_scope":"P1-B","q_count":0,"l4":[]}]},{"idx":16,"code":"S6_MATH_3DTRIG","module":"CP","name_cmi":"三角學在立體中的應用","name_emi":"Applications of Trigonometry in 3D","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"3DTR-01","name_cmi":"正弦／餘弦公式與面積","name_emi":"Sine/Cosine Rules & Area","exam_weight":"P1 乙部必考","typical_year":"S5-T1","dse_scope":"P1-B","q_count":0,"l4":[]},{"id":"3DTR-02","name_cmi":"線面夾角與二面角","name_emi":"Line–Plane & Inter-plane Angles","exam_weight":"P1 乙部壓軸必考","typical_year":"S5-T2","dse_scope":"P1-B","q_count":0,"l4":[]}]},{"idx":17,"code":"M1_BINOMIAL_EXP","module":"M1","name_cmi":"二項展式與 e^x／ln","name_emi":"Binomial Expansion & e^x / ln","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1BN-01","name_cmi":"二項展式與指定項係數","name_emi":"Binomial Expansion Coefficients","exam_weight":"M1 Sec A 必考","typical_year":"S4-T1","dse_scope":"M1-A","q_count":0,"l4":[]},{"id":"M1BN-02","name_cmi":"自然指數 e^x 與 ln 方程","name_emi":"Exponential e^x & Natural Log","exam_weight":"M1 Sec A / B 必考","typical_year":"S4-T2","dse_scope":"M1-A","q_count":0,"l4":[]}]},{"idx":18,"code":"M1_DIFF","module":"M1","name_cmi":"微分法與求導法則","name_emi":"Differentiation Rules (M1)","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1DF-01","name_cmi":"積、商與鏈式法則","name_emi":"Product, Quotient & Chain Rules","exam_weight":"M1 Sec A 必考","typical_year":"S4-T2","dse_scope":"M1-A","q_count":0,"l4":[]},{"id":"M1DF-02","name_cmi":"e^(f(x)) 與 ln(f(x)) 求導","name_emi":"Derivatives of e^u and ln u","exam_weight":"M1 Sec A / B 每年必考","typical_year":"S4-T2","dse_scope":"M1-A","q_count":0,"l4":[]}]},{"idx":19,"code":"M1_DIFF_APP","module":"M1","name_cmi":"微分應用（切線／極值／變率）","name_emi":"Applications of Differentiation","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1DA-01","name_cmi":"切線與一／二階導數判極值","name_emi":"Tangents & Local Extrema","exam_weight":"M1 Sec A / B 必考","typical_year":"S5-T1","dse_scope":"M1-B","q_count":0,"l4":[]},{"id":"M1DA-02","name_cmi":"實際變率與最優化問題","name_emi":"Rates of Change & Optimisation","exam_weight":"M1 Sec B 壓軸常考","typical_year":"S5-T1","dse_scope":"M1-B","q_count":0,"l4":[]}]},{"idx":20,"code":"M1_INT","module":"M1","name_cmi":"積分法與定積分應用","name_emi":"Integration & Applications (M1)","year_num":5,"year_range":"S5–S6","borderline":true,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1IN-01","name_cmi":"不定積分與換元法","name_emi":"Indefinite Integration & Substitution","exam_weight":"M1 Sec A 必考","typical_year":"S5-T1","dse_scope":"M1-A","q_count":0,"l4":[]},{"id":"M1IN-02","name_cmi":"定積分面積與梯形法則","name_emi":"Definite Area & Trapezoidal Rule","exam_weight":"M1 Sec A / B 必考","typical_year":"S5-T1","dse_scope":"M1-B","q_count":0,"l4":[]}]},{"idx":21,"code":"M1_PROB_COND","module":"M1","name_cmi":"條件概率與貝葉斯定理","name_emi":"Conditional Probability & Bayes' Theorem","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1PC-01","name_cmi":"全概率與貝葉斯定理","name_emi":"Total Probability & Bayes' Theorem","exam_weight":"M1 Sec A 必考","typical_year":"S5-T2","dse_scope":"M1-A","q_count":0,"l4":[]}]},{"idx":22,"code":"M1_BINOMIAL_DIST","module":"M1","name_cmi":"離散隨機變量與二項分佈","name_emi":"Binomial Distribution","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1BD-01","name_cmi":"二項情境識別與 PMF","name_emi":"Identifying B(n, p) & PMF","exam_weight":"M1 Sec A / B 每年必考","typical_year":"S5-T2","dse_scope":"M1-A","q_count":0,"l4":[]},{"id":"M1BD-02","name_cmi":"期望值、方差與至少問題","name_emi":"E(X), Var(X) & Cumulative Cases","exam_weight":"M1 Sec A / B 必考","typical_year":"S5-T2","dse_scope":"M1-B","q_count":0,"l4":[]}]},{"idx":23,"code":"M1_POISSON","module":"M1","name_cmi":"泊松分佈","name_emi":"Poisson Distribution","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1PS-01","name_cmi":"泊松 PMF 與時段縮放","name_emi":"Poisson PMF & Time-Interval Scaling","exam_weight":"M1 Sec A / B 每年必考","typical_year":"S5-T2","dse_scope":"M1-B","q_count":0,"l4":[]}]},{"idx":24,"code":"M1_NORMAL","module":"M1","name_cmi":"正態分佈與標準化","name_emi":"Normal Distribution & z-Table","year_num":6,"year_range":"S6","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1NM-01","name_cmi":"標準化求概率與查表反求","name_emi":"Standardising N(μ, σ²) & Inverse","exam_weight":"M1 Sec B 必考","typical_year":"S6-T1","dse_scope":"M1-B","q_count":0,"l4":[]}]},{"idx":25,"code":"M1_ESTIMATION","module":"M1","name_cmi":"點估計與置信區間","name_emi":"Point & Interval Estimation","year_num":6,"year_range":"S6","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M1ES-01","name_cmi":"樣本均值分佈與置信區間","name_emi":"Confidence Intervals & Sample Size","exam_weight":"M1 Sec B 壓軸必考","typical_year":"S6-T1","dse_scope":"M1-B","q_count":0,"l4":[]}]},{"idx":26,"code":"M2_MI","module":"M2","name_cmi":"數學歸納法與二項定理","name_emi":"Mathematical Induction & Binomial","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2MI-01","name_cmi":"數學歸納法規範步驟","name_emi":"Mathematical Induction Proofs","exam_weight":"M2 Sec A 每年必考","typical_year":"S4-T1","dse_scope":"M2-A","q_count":0,"l4":[]},{"id":"M2MI-02","name_cmi":"二項定理與通項計算","name_emi":"Binomial Theorem & General Term","exam_weight":"M2 Sec A 必考","typical_year":"S4-T1","dse_scope":"M2-A","q_count":0,"l4":[]}]},{"idx":27,"code":"M2_TRIG","module":"M2","name_cmi":"三角恆等式與複角公式","name_emi":"Trigonometric Identities & Formulae","year_num":4,"year_range":"S4","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2TR-01","name_cmi":"和差、倍角與積化和差","name_emi":"Compound, Double-Angle & Sum-to-Product","exam_weight":"M2 Sec A 每年必考","typical_year":"S4-T2","dse_scope":"M2-A","q_count":0,"l4":[]}]},{"idx":28,"code":"M2_LIMITS_DIFF","module":"M2","name_cmi":"極限、微分法與曲線描繪","name_emi":"Limits, Differentiation & Curve Sketching","year_num":4,"year_range":"S4–S5","borderline":true,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2LD-01","name_cmi":"極限與第一原理求導","name_emi":"Limits & First Principles","exam_weight":"M2 Sec A 必考","typical_year":"S4-T2","dse_scope":"M2-A","q_count":0,"l4":[]},{"id":"M2LD-02","name_cmi":"隱函數求導與漸近線描繪","name_emi":"Implicit Differentiation & Asymptotes","exam_weight":"M2 Sec A / B 必考","typical_year":"S5-T1","dse_scope":"M2-B","q_count":0,"l4":[]}]},{"idx":29,"code":"M2_INT_TECH","module":"M2","name_cmi":"不定積分技巧（換元與分部）","name_emi":"Integration Techniques (M2)","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2IT-01","name_cmi":"三角換元與分部積分法","name_emi":"Trig Substitution & Integration by Parts","exam_weight":"M2 Sec A / B 每年必考","typical_year":"S5-T1","dse_scope":"M2-A","q_count":0,"l4":[]}]},{"idx":30,"code":"M2_INT_APP","module":"M2","name_cmi":"定積分性質與旋轉體體積","name_emi":"Definite Integrals & Volumes of Revolution","year_num":5,"year_range":"S5","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2IA-01","name_cmi":"奇偶對稱性與旋轉體體積","name_emi":"Symmetry & Volumes of Revolution","exam_weight":"M2 Sec B 壓軸必考","typical_year":"S5-T2","dse_scope":"M2-B","q_count":0,"l4":[]}]},{"idx":31,"code":"M2_MATRIX","module":"M2","name_cmi":"矩陣與行列式","name_emi":"Matrices and Determinants","year_num":5,"year_range":"S5–S6","borderline":true,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2MX-01","name_cmi":"矩陣乘法、行列式與逆矩陣","name_emi":"Matrix Operations, det & Inverse","exam_weight":"M2 Sec A 必考","typical_year":"S5-T2","dse_scope":"M2-A","q_count":0,"l4":[]}]},{"idx":32,"code":"M2_SYS_EQ","module":"M2","name_cmi":"線性方程組與高斯消元","name_emi":"Systems of Linear Equations","year_num":6,"year_range":"S6","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2SE-01","name_cmi":"唯一解／無窮多解／無解判定","name_emi":"Consistency & Gaussian Elimination","exam_weight":"M2 Sec B 必考","typical_year":"S6-T1","dse_scope":"M2-B","q_count":0,"l4":[]}]},{"idx":33,"code":"M2_VECTORS","module":"M2","name_cmi":"向量（點積與叉積）","name_emi":"Vectors (Dot & Cross Products)","year_num":6,"year_range":"S6","borderline":false,"high_risk_ahead":false,"bank":"live_ai","integrated_count":0,"subpoints":[{"id":"M2VC-01","name_cmi":"向量點積、投影與共線","name_emi":"Dot Product, Projection & Angle","exam_weight":"M2 Sec B 每年必考","typical_year":"S6-T1","dse_scope":"M2-B","q_count":0,"l4":[]},{"id":"M2VC-02","name_cmi":"向量叉積、面積與體積","name_emi":"Cross Product, Area & Scalar Triple","exam_weight":"M2 Sec B 壓軸必考","typical_year":"S6-T1","dse_scope":"M2-B","q_count":0,"l4":[]}]}];
+
+    const MODS = [
+      { id: "ALL", label: "全部 33" },
+      { id: "CP", label: "必修 CP (16)" },
+      { id: "M1", label: "M1 (9)" },
+      { id: "M2", label: "M2 (8)" }
+    ];
+    const GRADES = ["ALL", "S4", "S4–S5", "S5", "S5–S6", "S6"];
+    const MOD_LABELS = { CP: "必修 CP", M1: "延伸單元一 M1", M2: "延伸單元二 M2" };
+
+    let curMod = "ALL";
+    let curGrade = "ALL";
+    let curSearch = "";
+    let allL4Open = false;
+
+    const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function renderMatrix() {
+      const tbody = document.getElementById("matrixBody");
+      const gradeCols = ["S4", "S4–S5", "S5", "S5–S6", "S6"];
+      tbody.innerHTML = ["CP", "M1", "M2"].map(mod => {
+        const mt = TOPICS.filter(t => t.module === mod);
+        const l3sum = mt.reduce((a, t) => a + t.subpoints.length, 0);
+        const cells = gradeCols.map(g => {
+          const items = mt.filter(t => t.year_range === g);
+          if (!items.length) return `<td>—</td>`;
+          const active = curMod === mod && curGrade === g;
+          return `<td><button type="button" class="matrix-btn${active ? " is-active" : ""}" data-cell-mod="${mod}" data-cell-grade="${g}">${items.length}</button></td>`;
+        }).join("");
+        return `<tr><td>${esc(MOD_LABELS[mod])}</td>${cells}<td>${mt.length} 單元 / ${l3sum} Tabs</td></tr>`;
+      }).join("");
+
+      tbody.querySelectorAll("[data-cell-mod]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const m = btn.dataset.cellMod, g = btn.dataset.cellGrade;
+          if (curMod === m && curGrade === g) { curMod = "ALL"; curGrade = "ALL"; }
+          else { curMod = m; curGrade = g; }
+          renderAll();
+        });
+      });
+
+      document.getElementById("matrixHint").textContent = (curMod === "ALL" && curGrade === "ALL")
+        ? "顯示全部 33 個單元"
+        : `目前矩陣篩選：${curMod === "ALL" ? "全部模組" : curMod} × ${curGrade === "ALL" ? "全部年級" : curGrade}`;
+    }
+
+    function renderFilters() {
+      const mWrap = document.getElementById("modFilters");
+      mWrap.innerHTML = MODS.map(m => `<button type="button" class="pill" data-mod="${m.id}" aria-pressed="${curMod === m.id}">${esc(m.label)}</button>`).join("");
+      mWrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curMod = b.dataset.mod; renderAll(); }));
+
+      const gWrap = document.getElementById("gradeFilters");
+      gWrap.innerHTML = GRADES.map(g => `<button type="button" class="pill" data-grade="${g}" aria-pressed="${curGrade === g}">${esc(g === "ALL" ? "全部年級" : g)}</button>`).join("");
+      gWrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curGrade = b.dataset.grade; renderAll(); }));
+    }
+
+    function bankBadge(t) {
+      if (t.bank === "opencode_v2") {
+        const q = t.subpoints.reduce((a, s) => a + s.q_count, 0);
+        return `<span class="badge is-ok">★ OpenCode v2 · ${q} 題 + ${t.integrated_count} 綜合</span>`;
+      }
+      if (t.bank === "verified_kb") {
+        const q = t.subpoints.reduce((a, s) => a + s.q_count, 0);
+        return `<span class="badge">● 已校驗題庫 · ${q} 題</span>`;
+      }
+      return `<span class="badge is-ai">✦ AI 即時出題</span>`;
+    }
+
+    function renderList() {
+      const ql = curSearch.trim().toLowerCase();
+      const filtered = TOPICS.filter(t => {
+        if (curMod !== "ALL" && t.module !== curMod) return false;
+        if (curGrade !== "ALL" && t.year_range !== curGrade) return false;
+        if (!ql) return true;
+        const hay = [
+          t.code, t.module, t.name_cmi, t.name_emi, t.year_range,
+          ...t.subpoints.flatMap(s => [
+            s.id, s.name_cmi, s.name_emi, s.typical_year, s.dse_scope,
+            ...s.l4.flatMap(m => [m.id, m.title_zh, m.title_en])
+          ])
+        ].join(" ").toLowerCase();
+        return hay.includes(ql);
+      });
+
+      const l3Count = filtered.reduce((a, t) => a + t.subpoints.length, 0);
+      document.getElementById("resultCount").textContent = `共顯示 ${filtered.length} 個單元 · ${l3Count} 個 L3 Tabs`;
+
+      const listEl = document.getElementById("topicList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-box">找不到符合條件的課題，請調整篩選或搜尋關鍵字。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const modCls = t.module === "M1" ? " is-m1" : (t.module === "M2" ? " is-m2" : "");
+        const gradePill = t.borderline
+          ? `<span class="badge is-warn">跨年級 ${esc(t.year_range)}</span>`
+          : (t.high_risk_ahead
+            ? `<span class="badge is-danger">${esc(t.year_range)} · 高危未學先考 ⚠</span>`
+            : `<span class="badge">${esc(t.year_range)}</span>`);
+
+        const tabsHtml = t.subpoints.map(s => {
+          const crossHint = (t.year_num === 4 && s.typical_year && s.typical_year.startsWith("S5"))
+            ? `<span class="mini-tag is-cross">跨至 ${esc(s.typical_year)}</span>`
+            : "";
+          const l4Html = s.l4.length
+            ? `<details class="l4-box"${allL4Open ? " open" : ""}>
+                <summary>展開 ${s.l4.length} 個 L4 微技能點（${esc(s.l4[0].id)}–${esc(s.l4[s.l4.length - 1].id)}）</summary>
+                <div class="l4-chips">${s.l4.map(m => `<span class="l4-chip"><strong>${esc(m.id)}</strong>${esc(m.title_zh)}</span>`).join("")}</div>
+              </details>`
+            : "";
+          return `<div class="tab-card">
+            <div class="tab-head">
+              <div style="min-width:0;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <span class="tab-id">${esc(s.id)}</span>
+                  <span class="tab-name">${esc(s.name_cmi)}</span>
+                  ${crossHint}
+                </div>
+                <div class="tab-en">${esc(s.name_emi)}</div>
+              </div>
+              <div class="tab-tags">
+                ${s.typical_year ? `<span class="mini-tag">${esc(s.typical_year)}</span>` : ""}
+                ${s.dse_scope ? `<span class="mini-tag">${esc(s.dse_scope)}</span>` : ""}
+                ${s.q_count > 0 ? `<span class="mini-tag is-q">${s.q_count} 題</span>` : ""}
+              </div>
+            </div>
+            <div class="tab-weight">${esc(s.exam_weight)}</div>
+            ${l4Html}
+          </div>`;
+        }).join("");
+
+        return `<article class="topic-card" data-code="${esc(t.code)}">
+          <div class="topic-top">
+            <div style="min-width:0;">
+              <div class="topic-title-line">
+                <span class="topic-idx">${String(t.idx).padStart(2, "0")}</span>
+                <span class="badge is-mod${modCls}">${esc(t.module)}</span>
+                <h3>${esc(t.name_cmi)}</h3>
+                <code class="topic-code">${esc(t.code)}</code>
+              </div>
+              <div class="topic-sub">${esc(t.name_emi)} · ${t.subpoints.length} 個 L3 Tabs</div>
+            </div>
+            <div class="badge-row">${gradePill}${bankBadge(t)}</div>
+          </div>
+          <div class="tabs-grid">${tabsHtml}</div>
+        </article>`;
+      }).join("");
+    }
+
+    function renderAll() { renderMatrix(); renderFilters(); renderList(); }
+
+    document.getElementById("searchInput").addEventListener("input", e => { curSearch = e.target.value || ""; renderList(); });
+    document.getElementById("expandAllL4Btn").addEventListener("click", () => {
+      allL4Open = !allL4Open;
+      document.getElementById("expandAllL4Btn").textContent = allL4Open ? "收起全部 L4" : "展開全部 L4";
+      renderList();
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      curMod = "ALL"; curGrade = "ALL"; curSearch = "";
+      document.getElementById("searchInput").value = "";
+      renderAll();
+    });
+    renderAll();
+  </script>
+</body>
+</html>
