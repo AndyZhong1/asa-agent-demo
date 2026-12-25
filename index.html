@@ -2680,6 +2680,41 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
   gap: 4px;
   margin-top: 4px;
 }
+.stu-focused-card {
+  border-radius: 12px;
+  border: 1.5px solid #0f5241;
+  background: #fff;
+  padding: 15px 16px;
+  box-shadow: 0 1px 3px rgba(10, 60, 47, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stu-focused-name { color: #0a3c2f; }
+.stu-focused-moi { color: #0f5241; }
+.stu-cur-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e6f1ec;
+  color: #0a3c2f;
+  border: 1px solid #b9d6ca;
+  white-space: nowrap;
+}
+.stu-progress-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #ece8de;
+  font-size: 12px;
+  color: #46544e;
+}
 .stu-mod-pill {
   display: inline-flex;
   align-items: center;
@@ -3160,6 +3195,23 @@ html[data-theme="dark"] .other-grade-pills button[aria-pressed="true"] {
   background: var(--bg-elevated);
   color: var(--brand-soft-text);
 }
+html[data-theme="dark"] .stu-focused-card {
+  background: var(--bg-elevated);
+  border-color: var(--brand-soft-border);
+}
+html[data-theme="dark"] .stu-focused-name,
+html[data-theme="dark"] .stu-focused-moi {
+  color: var(--brand-soft-text);
+}
+html[data-theme="dark"] .stu-cur-badge {
+  background: var(--brand-soft);
+  color: var(--brand-soft-text);
+  border-color: var(--brand-soft-border);
+}
+html[data-theme="dark"] .stu-progress-strip {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
 html[data-theme="dark"] .sp-meta-row { color: var(--muted); }
 html[data-theme="dark"] .s1-empty-card {
   background: var(--bg-subtle);
@@ -3504,9 +3556,12 @@ html[data-theme="dark"] .s1-empty-card {
   <section id="panel-1" class="panel hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-5 lg:px-6 py-5 sm:py-6 lg:py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
       <div class="lg:col-span-4 space-y-4 min-w-0">
-        <div>
-          <h2 class="text-[18px] font-bold" data-i18n="s1StuTitle">選擇學生</h2>
-          <p class="t-body t-muted mt-1" data-i18n-html="s1StuSub">載入歷史掌握度、課程語言與<span style="white-space:nowrap">家長報告語言</span></p>
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 id="s1StuHeading" class="text-[18px] font-bold" data-i18n="s1CurStuTitle">目前學生</h2>
+            <p id="s1StuSubtitle" class="t-body t-muted mt-1" data-i18n="s1CurStuSub">已鎖定本堂對象；如需更換請點「切換學生」</p>
+          </div>
+          <button id="switchStudentBtn" type="button" class="btn btn-secondary shrink-0 text-[12.5px] min-h-[34px] px-3" aria-expanded="false" data-i18n="s1SwitchStuBtn">切換學生</button>
         </div>
         <div id="studentList" class="grid grid-cols-1 gap-2.5"></div>
         <div id="studentBrief" class="card p-4 t-body leading-relaxed space-y-1.5"></div>
@@ -10427,6 +10482,12 @@ html[data-theme="dark"] .s1-empty-card {
         toastSandboxOn: "已切換回內建離線編排",
         s1StuTitle: "選擇學生",
         s1StuSub: '載入歷史掌握度、課程語言與<span style="white-space:nowrap">家長報告語言</span>',
+        s1CurStuTitle: "目前學生",
+        s1CurStuSub: "已鎖定本堂對象；如需更換請點「切換學生」",
+        s1SwitchStuBtn: "切換學生",
+        s1CancelSwitchBtn: "取消",
+        s1CurStuBadge: "目前",
+        s1StuProgressSummary: (learnedN, weakN) => `已學 ${learnedN} 單元 · 薄弱 ${weakN} 項`,
         s1MemoTitle: "上堂學情備忘",
         s1TopicTitle: "勾選本堂課題",
         s1TopicSub: "僅顯示該生已修讀科目；掌握度 ≤ 3 的細項已標示",
@@ -10770,6 +10831,12 @@ html[data-theme="dark"] .s1-empty-card {
         toastSandboxOn: "已切换回内置离线编排",
         s1StuTitle: "选择学生",
         s1StuSub: '加载历史掌握度、课程语言与<span style="white-space:nowrap">家长报告语言</span>',
+        s1CurStuTitle: "当前学生",
+        s1CurStuSub: "已锁定本节对象；如需更换请点击“切换学生”",
+        s1SwitchStuBtn: "切换学生",
+        s1CancelSwitchBtn: "取消",
+        s1CurStuBadge: "当前",
+        s1StuProgressSummary: (learnedN, weakN) => `已学 ${learnedN} 单元 · 薄弱 ${weakN} 项`,
         s1MemoTitle: "上节学情备忘",
         s1TopicTitle: "勾选本节课题",
         s1TopicSub: "仅显示该生已修读科目；掌握度 ≤ 3 的细项已标示",
@@ -11113,6 +11180,12 @@ html[data-theme="dark"] .s1-empty-card {
         toastSandboxOn: "Switched back to built-in composer",
         s1StuTitle: "Select Student",
         s1StuSub: "Load mastery history, lesson medium, and parent report language",
+        s1CurStuTitle: "Current Student",
+        s1CurStuSub: "Focused on this student; click Switch to change",
+        s1SwitchStuBtn: "Switch",
+        s1CancelSwitchBtn: "Cancel",
+        s1CurStuBadge: "Current",
+        s1StuProgressSummary: (learnedN, weakN) => `${learnedN} learned · ${weakN} weak`,
         s1MemoTitle: "Last Lesson Notes",
         s1TopicTitle: "Choose Subtopics",
         s1TopicSub: "Scoped to enrolled subjects only; subtopics at ≤ 3/5 are flagged",
@@ -12374,6 +12447,7 @@ html[data-theme="dark"] .s1-empty-card {
       topicSearch: "",
       otherPickerOpen: false,
       otherGradeFilter: "ALL",
+      studentPickerOpen: false,
       editingProfileTags: false,
       opencodeManifest: null
     };
@@ -12581,6 +12655,7 @@ html[data-theme="dark"] .s1-empty-card {
     // ==================== STEP NAV ====================
     function switchStep(n) {
       if (state.user && state.user.role === "ta" && n === 1) n = 3;
+      if (n !== 1) state.studentPickerOpen = false;
       state.step = n;
       [1, 2, 3].forEach(i => $(`panel-${i}`).classList.toggle("hidden", i !== n));
       document.querySelectorAll(".stepper button").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.step) === n)));
@@ -12677,16 +12752,79 @@ html[data-theme="dark"] .s1-empty-card {
       const enrolled = getStudentModules(cur);
       if (!enrolled.includes(state.moduleFilter)) state.moduleFilter = enrolled[0];
 
-      $("studentList").innerHTML = KB.students.map(s => {
-        const on = s.id === state.studentId;
-        const smods = getStudentModules(s);
-        return `<button type="button" data-sid="${s.id}" aria-pressed="${on}" class="stu w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex flex-row md:flex-col lg:flex-row items-center md:items-start lg:items-center justify-between gap-2.5 sm:gap-3 md:gap-2 lg:gap-3 ${on ? "border-[#0f5241] bg-white ring-1 ring-[#0f5241]/25" : "border-[#dcd7cb] bg-[#faf9f6] hover:border-[#0f5241]/50"}">
-          <div class="min-w-0"><div class="text-[15px] font-bold ${on ? "text-[#0a3c2f]" : ""}">${esc(stName(s))} <span class="text-[12.5px] font-normal t-muted whitespace-nowrap">${esc(stGrade(s))}</span></div>
-          <div class="text-[12px] sm:text-[12.5px] t-muted mt-0.5">${s.id} · ${esc(stSpoken(s))}</div>
-          <div class="stu-mod-pills">${renderModPillsHtml(smods)}</div></div>
-          <div class="w-auto md:w-full lg:w-auto flex flex-col md:flex-row lg:flex-col items-end md:items-center lg:items-end justify-between md:pt-2 md:border-t md:border-[#efece5] lg:pt-0 lg:border-t-0 text-right md:text-left lg:text-right shrink-0 gap-1"><div class="text-[12px] font-semibold ${on ? "text-[#0f5241]" : "t-muted"}">${s.moi === "EMI" ? tr("moiEmiTag") : tr("moiCmiTag")}</div><div class="text-[12px] t-muted">${tr("parentPrefix")}${plLabel(s.parent_lang)}</div></div>
-        </button>`;
-      }).join("");
+      const stuHeading = $("s1StuHeading");
+      const stuSub = $("s1StuSubtitle");
+      const swBtn = $("switchStudentBtn");
+      if (stuHeading) stuHeading.textContent = state.studentPickerOpen ? tr("s1StuTitle") : tr("s1CurStuTitle");
+      if (stuSub) {
+        if (state.studentPickerOpen) stuSub.innerHTML = tr("s1StuSub");
+        else stuSub.textContent = tr("s1CurStuSub");
+      }
+      if (swBtn) {
+        swBtn.textContent = state.studentPickerOpen ? tr("s1CancelSwitchBtn") : tr("s1SwitchStuBtn");
+        swBtn.setAttribute("aria-expanded", String(state.studentPickerOpen));
+      }
+
+      if (state.studentPickerOpen) {
+        $("studentList").innerHTML = KB.students.map(s => {
+          const on = s.id === state.studentId;
+          const smods = getStudentModules(s);
+          return `<button type="button" data-sid="${s.id}" aria-pressed="${on}" class="stu w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex flex-row md:flex-col lg:flex-row items-center md:items-start lg:items-center justify-between gap-2.5 sm:gap-3 md:gap-2 lg:gap-3 ${on ? "border-[#0f5241] bg-white ring-1 ring-[#0f5241]/25" : "border-[#dcd7cb] bg-[#faf9f6] hover:border-[#0f5241]/50"}">
+            <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap text-[15px] font-bold ${on ? "text-[#0a3c2f]" : ""}"><span>${esc(stName(s))}</span><span class="text-[12.5px] font-normal t-muted whitespace-nowrap">${esc(stGrade(s))}</span>${on ? `<span class="stu-cur-badge">${esc(tr("s1CurStuBadge"))}</span>` : ""}</div>
+            <div class="text-[12px] sm:text-[12.5px] t-muted mt-0.5">${s.id} · ${esc(stSpoken(s))}</div>
+            <div class="stu-mod-pills">${renderModPillsHtml(smods)}</div></div>
+            <div class="w-auto md:w-full lg:w-auto flex flex-col md:flex-row lg:flex-col items-end md:items-center lg:items-end justify-between md:pt-2 md:border-t md:border-[#efece5] lg:pt-0 lg:border-t-0 text-right md:text-left lg:text-right shrink-0 gap-1"><div class="text-[12px] font-semibold ${on ? "text-[#0f5241]" : "t-muted"}">${s.moi === "EMI" ? tr("moiEmiTag") : tr("moiCmiTag")}</div><div class="text-[12px] t-muted">${tr("parentPrefix")}${plLabel(s.parent_lang)}</div></div>
+          </button>`;
+        }).join("");
+        $("studentBrief").classList.add("hidden");
+        document.querySelectorAll(".stu").forEach(b => b.addEventListener("click", () => {
+          const picked = b.dataset.sid;
+          state.studentPickerOpen = false;
+          if (picked && picked !== state.studentId) {
+            // Do not overwrite global state.moi here; only apply the new student's moi when generating a new plan (UAT-010)
+            state.studentId = picked;
+            state.editingProfileTags = false;
+            state.topicSearch = "";
+            state.otherPickerOpen = false;
+            state.otherGradeFilter = "ALL";
+            const si = $("topicSearchInput"); if (si) si.value = "";
+            const nextSt = studentById(state.studentId);
+            const nextMods = getStudentModules(nextSt);
+            if (!nextMods.includes(state.moduleFilter)) state.moduleFilter = nextMods[0];
+            const curTopic = topicByCode(state.topicCode);
+            if (!curTopic || !nextMods.includes(curTopic.module || "CP") || getTopicStatus(nextSt, curTopic) === "unlearned") {
+              const defT = pickDefaultTopicForModule(nextSt, state.moduleFilter);
+              if (defT) state.topicCode = defT.code;
+            }
+            recommend();
+          }
+          renderStep1();
+        }));
+      } else {
+        const learnedCount = KB.topics.filter(t => enrolled.includes(t.module || "CP") && getTopicStatus(cur, t) === "learned").length;
+        const weakTotal = getWeakLearnedSubpoints(cur, null).length;
+        $("studentList").innerHTML = `<div class="stu-focused-card" data-active-sid="${cur.id}">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="stu-focused-name text-[16px] font-bold">${esc(stName(cur))}</span>
+                <span class="text-[12.5px] t-muted whitespace-nowrap">${esc(stGrade(cur))}</span>
+                <span class="stu-cur-badge">${esc(tr("s1CurStuBadge"))}</span>
+              </div>
+              <div class="text-[12px] t-muted mt-1">${cur.id} · ${esc(stSpoken(cur))}</div>
+              <div class="stu-mod-pills">${renderModPillsHtml(enrolled)}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-0.5">
+              <div class="stu-focused-moi text-[12px] font-semibold">${cur.moi === "EMI" ? tr("moiEmiTag") : tr("moiCmiTag")}</div>
+              <div class="text-[12px] t-muted">${tr("parentPrefix")}${plLabel(cur.parent_lang)}</div>
+            </div>
+          </div>
+          <div class="stu-progress-strip">
+            <span>${esc(tr("s1StuProgressSummary", learnedCount, weakTotal))}</span>
+          </div>
+        </div>`;
+        $("studentBrief").classList.remove("hidden");
+      }
 
       const editorHtml = state.editingProfileTags ? `<div class="profile-mod-editor" role="group" aria-label="${esc(tr("s1ProfileModsTitle"))}">${VALID_MODULES.map(m => `<button type="button" class="profile-mod-toggle" data-toggle-mod="${m}" aria-pressed="${enrolled.includes(m)}">${esc(modLabelText(m))}</button>`).join("")}</div>` : "";
       $("studentBrief").innerHTML = `<div class="font-semibold shrink-0">${tr("s1MemoTitle")}</div><p class="t-muted min-w-0">${esc(stNote(cur))}</p>
@@ -12704,26 +12842,6 @@ html[data-theme="dark"] .s1-empty-card {
       });
       $("studentBrief").querySelectorAll("[data-toggle-mod]").forEach(btn => btn.addEventListener("click", () => {
         toggleStudentModule(cur, btn.dataset.toggleMod);
-      }));
-
-      document.querySelectorAll(".stu").forEach(b => b.addEventListener("click", () => {
-        // Do not overwrite global state.moi here; only apply the new student's moi when generating a new plan (UAT-010)
-        state.studentId = b.dataset.sid;
-        state.editingProfileTags = false;
-        state.topicSearch = "";
-        state.otherPickerOpen = false;
-        state.otherGradeFilter = "ALL";
-        const si = $("topicSearchInput"); if (si) si.value = "";
-        const nextSt = studentById(state.studentId);
-        const nextMods = getStudentModules(nextSt);
-        if (!nextMods.includes(state.moduleFilter)) state.moduleFilter = nextMods[0];
-        const curTopic = topicByCode(state.topicCode);
-        if (!curTopic || !nextMods.includes(curTopic.module || "CP") || getTopicStatus(nextSt, curTopic) === "unlearned") {
-          const defT = pickDefaultTopicForModule(nextSt, state.moduleFilter);
-          if (defT) state.topicCode = defT.code;
-        }
-        recommend();
-        renderStep1();
       }));
 
       // Render strictly student-enrolled modules (un-enrolled modules are completely hidden)
@@ -17607,6 +17725,10 @@ Exact JSON schema:
       showToast(tr("toastAdminPwUpdated"));
     });
 
+    $("switchStudentBtn")?.addEventListener("click", () => {
+      state.studentPickerOpen = !state.studentPickerOpen;
+      renderStep1();
+    });
     $("step1ViewGroup")?.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
       state.step1View = b.dataset.view || "unit";
       state.topicSearch = "";
@@ -17904,6 +18026,7 @@ Exact JSON schema:
         state.topicSearch = "";
         state.otherPickerOpen = false;
         state.otherGradeFilter = "ALL";
+        state.studentPickerOpen = false;
         state.editingProfileTags = false;
         if (!state.moiManual) state.moi = acc.moi || (state.uiLang === "en" ? "EMI" : "CMI");
         state.tutorNoteCustomized = false;
@@ -18140,6 +18263,7 @@ Exact JSON schema:
       state.moduleFilter = (rMod && rEnrolled.includes(rMod)) ? rMod : rEnrolled[0];
       state.otherPickerOpen = false;
       state.otherGradeFilter = "ALL";
+      state.studentPickerOpen = false;
       syncRoleUI();
       promoCtrl.skipModalOnDirectEntry();
       promoCtrl.showDemo();
