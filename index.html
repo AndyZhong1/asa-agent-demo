@@ -272,6 +272,8 @@
     .m sup { font-size: .72em; vertical-align: super; line-height: 0; }
     .m sub { font-size: .72em; vertical-align: sub; line-height: 0; }
     /* ASA-FIX-PATCH-20261222-D01-D05-v2 */
+    /* Fix Tailwind preflight img{display:block} corrupting html2canvas 1.4.1 FontMetrics baseline probe */
+    img[src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"] { display: inline !important; }
     .mfrac { display: inline-block; vertical-align: middle; margin: 0 2px; line-height: 1.2; font-size: .9em; text-align: center; }
     .mfrac > .num { display: block; border-bottom: .9pt solid currentColor; padding: 0 3px 2px; white-space: nowrap; text-align: center; }
     .mfrac > .den { display: block; padding: 2px 3px 0; white-space: nowrap; text-align: center; }
@@ -11837,7 +11839,10 @@ Rules:
         .a4-paper .m { font-family: "Times New Roman", "Noto Serif TC", serif !important; }
         .a4-paper .cover-kicker { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 3px 16px 7px !important; line-height: 1.25 !important; }
         .a4-paper .pill { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 2px 8px 6px !important; line-height: 1.2 !important; }
-        .a4-paper .tbl th, .a4-paper .tbl td { padding: 3px 7px 5px !important; }
+        .a4-paper .tbl th, .a4-paper .tbl td { padding: 3px 7px 4px !important; }
+        .a4-paper .glossary-tbl th, .a4-paper .glossary-tbl td { padding: 2px 7px 3px !important; line-height: 1.38 !important; font-size: 9pt !important; }
+        .a4-paper .cover-kicker { padding: 4px 16px !important; }
+        .a4-paper .pill { padding: 2px 8px !important; }
         .a4-paper .mc-opts { grid-template-columns: repeat(2, 1fr) !important; padding-left: 26px !important; }
         .a4-paper .rpt-pair-grid { grid-template-columns: 1fr 1fr !important; }
         .a4-paper .work-lines { background: none !important; background-image: none !important; min-height: 0 !important; }
