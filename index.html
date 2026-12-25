@@ -11596,10 +11596,116 @@ html[data-theme="dark"] .s1-empty-card {
       return out;
     }
 
+    const EMI_PHRASE_MAP = [
+      ["由於方程為二次方程，故", "Since it is a quadratic equation, "],
+      ["由於方程為二次方程", "Since it is a quadratic equation"],
+      ["因方程為二次方程，故", "Since it is a quadratic equation, "],
+      ["因方程為二次方程", "Since it is a quadratic equation"],
+      ["（因方程為二次方程）", "(since quadratic)"],
+      ["（二次方程）", "(quadratic)"],
+      ["因長度必須為正數，捨去", "Since length > 0, reject "],
+      ["因長度必須為正數", "Since length > 0"],
+      ["因闊必須為正數，捨去", "Since width > 0, reject "],
+      ["因闊必須為正數", "Since width > 0"],
+      ["因寬必須為正數", "Since width > 0"],
+      ["因年齡必須為正數", "Since age > 0"],
+      ["因正整數", "since positive integer"],
+      ["因 n 為正偶數，捨去", "Since n is a positive even integer, reject "],
+      ["因 n 為正整數，捨去", "Since n is a positive integer, reject "],
+      ["因判別式", "Since discriminant"],
+      ["展開並移項：", "Expand and rearrange: "],
+      ["展開並移項", "Expand and rearrange"],
+      ["展開並化簡", "Expand and simplify"],
+      ["移項並化簡", "Rearrange and simplify"],
+      ["移項：", "Rearrange: "],
+      ["移項得", "Rearranging: "],
+      ["移項", "Rearrange"],
+      ["配方得", "Completing the square: "],
+      ["配方：", "Complete the square: "],
+      ["配方", "Complete the square"],
+      ["因式分解得", "Factorising: "],
+      ["因式分解：", "Factorise: "],
+      ["因式分解", "Factorise"],
+      ["分解得", "Factorising: "],
+      ["展開得", "Expanding: "],
+      ["代入得", "Substituting: "],
+      ["代入", "Sub. "],
+      ["化簡得", "Simplifying: "],
+      ["化簡", "Simplify"],
+      ["整理得", "Rearranging: "],
+      ["聯立", "Simultaneous: "],
+      ["解得", "gives "],
+      ["兩根之和", "Sum of roots"],
+      ["兩根之積", "Product of roots"],
+      ["綜合條件", "Combining conditions"],
+      ["結合", "Combining "],
+      ["（捨去負根）", "(rej.)"],
+      ["（捨去）", "(rej.)"],
+      ["捨去負根", "reject negative root"],
+      ["捨去", "reject "],
+      ["兩個相異有理根", "two distinct rational roots"],
+      ["兩個相異實根", "two distinct real roots"],
+      ["沒有實根", "no real roots"],
+      ["無實根", "no real roots"],
+      ["有實根", "real roots"],
+      ["重根", "equal roots"],
+      ["判別式", "Discriminant"],
+      ["垂直平分線", "perpendicular bisector"],
+      ["最大利潤", "max profit"],
+      ["最大值", "max value"],
+      ["最小值", "min value"],
+      ["長方形", "rectangle"],
+      ["軌跡為", "Locus is "],
+      ["軌跡", "locus"],
+      ["因此", "Therefore "],
+      ["所以", "So "],
+      ["由於", "Since "],
+      ["設", "Let "],
+      ["故", "Hence "],
+      ["即", "i.e. "],
+      ["由", "From "],
+      ["當", "When "],
+      ["若", "If "],
+      ["得", " ⇒ "],
+      ["為", " = "],
+      ["長", "length"],
+      ["闊", "width"],
+      ["寬", "width"],
+      ["元", " HKD"],
+      ["歲", " yrs"],
+      ["及", " and "],
+      ["且", " and "],
+      ["或", " or "],
+      ["而", " and "]
+    ];
+    function sanitizeEmiText(str) {
+      if (str == null || str === "") return "";
+      let s = String(str);
+      if (!/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(s)) return s;
+      for (const [zh, en] of EMI_PHRASE_MAP) {
+        if (s.includes(zh)) s = s.split(zh).join(en);
+      }
+      s = s.replace(/[，、]/g, ", ")
+           .replace(/。/g, ". ")
+           .replace(/：/g, ": ")
+           .replace(/；/g, "; ")
+           .replace(/（/g, "(")
+           .replace(/）/g, ")")
+           .replace(/[「『]/g, "'")
+           .replace(/[」』]/g, "'")
+           .replace(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+/g, " ")
+           .replace(/\s+([,.;:)])/g, "$1")
+           .replace(/(\()\s+/g, "$1")
+           .replace(/\s{2,}/g, " ")
+           .trim();
+      return s;
+    }
+
     function fmtMath(str, lang) {
       if (str == null || str === "") return "";
       const resolved = resolveTokens(str, lang || "bi");
-      let s = esc(lang === "emi" ? resolved : zhText(resolved));
+      const safe = lang === "emi" ? sanitizeEmiText(resolved) : zhText(resolved);
+      let s = esc(safe);
       for (let _fi = 0; _fi < 3; _fi++) {
         const next = s.replace(/\[\[frac:([^|\[\]]+)\|([^\[\]]+)\]\]/g, (_, n, d) => `<span class="mfrac"><span class="num">${n}</span><span class="den">${d}</span></span>`);
         if (next === s) break;
@@ -11611,6 +11717,8 @@ html[data-theme="dark"] .s1-empty-card {
       s = s.replace(/([\s\d\])])(且|或|及)(?=[\s\dA-Za-z(−\-])/g, `$1<span class="cjk-op">$2</span>`);
       return s;
     }
+
+    const pickSteps = (item, isEmi) => (isEmi && Array.isArray(item?.steps_emi) && item.steps_emi.length) ? item.steps_emi : (item?.steps || []);
 
     function biHTML(p, moi, cls = "") {
       p = pair(p);
@@ -14573,12 +14681,12 @@ html[data-theme="dark"] .s1-empty-card {
       if (v == null) return { ...fallback };
       if (typeof v === "string" || typeof v === "number") {
         const clean = sanitizeAiMath(v);
-        return { cmi: clean || fallback.cmi, emi: clean || fallback.emi };
+        return { cmi: clean || fallback.cmi, emi: sanitizeEmiText(clean || fallback.emi) };
       }
       if (typeof v === "object") {
         const c = sanitizeAiMath(v.cmi ?? v.zh ?? v.tc ?? v.emi ?? v.en ?? "");
-        const e = sanitizeAiMath(v.emi ?? v.en ?? v.cmi ?? v.zh ?? "");
-        return { cmi: c || fallback.cmi, emi: e || fallback.emi };
+        const e = sanitizeEmiText(sanitizeAiMath(v.emi ?? v.en ?? v.cmi ?? v.zh ?? ""));
+        return { cmi: c || fallback.cmi, emi: e || sanitizeEmiText(fallback.emi) };
       }
       return { ...fallback };
     }
@@ -14813,7 +14921,8 @@ ${rawRequirements.length ? `- Follow EVERY item in tutor_requirements_verbatim v
 Output VALID JSON ONLY (no markdown fences, no commentary).
 Rules:
 1. ZERO Simplified Chinese in any cmi field — use Hong Kong Traditional Chinese (HKEAA terms, prefer 「並／及／而」 instead of 「且」).
-2. Math markup: [[frac:num|den]] for fractions, ^ for powers (x^2, a^(m+n)), _ for subscripts (log_2 x), √(...) for square roots. ZERO LaTeX backslashes or $ signs.
+2. STRICT EMI PURITY: ALL "emi"/"en" fields AND "steps_emi" MUST be 100% pure English + math symbols with ZERO Chinese characters (never write 及, 或, 設, 捨去, 兩根之和 in English fields; use "and", "or", "(rej.)", "Let ...", "Sum of roots", "Product of roots").
+3. Math markup: [[frac:num|den]] for fractions, ^ for powers (x^2, a^(m+n)), _ for subscripts (log_2 x), √(...) for square roots. ZERO LaTeX backslashes or $ signs.
 3. Step formatting: Each entry in "steps" MUST be either:
    - a clean aligned equation ["lhs", singleOp, "rhs", "1M"] where singleOp is EXACTLY one of =, ≠, <, >, ≤, ≥, ⇒, ⇔, OR
    - a full-width prose/conclusion row ["complete sentence", "", "", "1A"] (NEVER put prose in lhs with "=" and duplicate text in rhs!).
@@ -14863,6 +14972,7 @@ Exact JSON schema:
       "q_cmi": "",
       "q_emi": "",
       "steps": [["lhs","=","rhs","1M"]],
+      "steps_emi": [["lhs","=","rhs","1M"]],
       "ans": {"cmi":"","emi":""},
       "trap_cmi": "short pitfall reminder",
       "trap_emi": "short pitfall reminder",
@@ -14872,6 +14982,7 @@ Exact JSON schema:
           "q_cmi": "",
           "q_emi": "",
           "steps": [["lhs","=","rhs","1M"]],
+          "steps_emi": [["lhs","=","rhs","1M"]],
           "ans": {"cmi":"","emi":""}
         }
       ]
@@ -14892,6 +15003,7 @@ Exact JSON schema:
       "marks": 5,
       "q": {"cmi":"","emi":""},
       "steps": [["lhs","=","rhs","1M"]],
+      "steps_emi": [["lhs","=","rhs","1M"]],
       "ans": {"cmi":"","emi":""},
       "trap": {"cmi":"","emi":""},
       "rubric": {"cmi":"[1M] ... [1A] ...","emi":"[1M] ... [1A] ..."}
@@ -14990,8 +15102,9 @@ Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE 
                 id: `AI-QP-${ei + 1}.${qi + 1}`,
                 marks: qpSum >= 1 && qpSum <= 12 ? qpSum : Math.max(1, Math.min(12, Number(qp.marks) || 4)),
                 q_cmi: sanitizeAiMath(qp.q_cmi || qp.q?.cmi || qp.q || ""),
-                q_emi: sanitizeAiMath(qp.q_emi || qp.q?.emi || qp.q || ""),
+                q_emi: sanitizeEmiText(sanitizeAiMath(qp.q_emi || qp.q?.emi || qp.q || "")),
                 steps: qpSteps,
+                steps_emi: Array.isArray(qp.steps_emi) && qp.steps_emi.length ? normalizeSteps(qp.steps_emi) : null,
                 ans: cleanPair(qp.ans, { cmi: "（見步驟）", emi: "(See steps)" }),
                 source: "ai"
               };
@@ -15004,11 +15117,12 @@ Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE 
               tag: cleanPair(ex.tag, { cmi: "精講例題", emi: "Worked Example" }),
               marks: exSum >= 1 && exSum <= 12 ? exSum : Math.max(1, Math.min(12, Number(ex.marks) || 5)),
               q_cmi: sanitizeAiMath(ex.q_cmi || ex.q?.cmi || ex.q || ""),
-              q_emi: sanitizeAiMath(ex.q_emi || ex.q?.emi || ex.q || ""),
+              q_emi: sanitizeEmiText(sanitizeAiMath(ex.q_emi || ex.q?.emi || ex.q || "")),
               steps: exSteps,
+              steps_emi: Array.isArray(ex.steps_emi) && ex.steps_emi.length ? normalizeSteps(ex.steps_emi) : null,
               ans: cleanPair(ex.ans, { cmi: "（見步驟）", emi: "(See steps)" }),
               trap_cmi: sanitizeAiMath(ex.trap_cmi || ex.trap?.cmi || ""),
-              trap_emi: sanitizeAiMath(ex.trap_emi || ex.trap?.emi || ""),
+              trap_emi: sanitizeEmiText(sanitizeAiMath(ex.trap_emi || ex.trap?.emi || "")),
               quick_practices: qps,
               source: "ai"
             };
@@ -15040,6 +15154,7 @@ Requirements: EXACTLY 8 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE 
               marks: drSum >= 2 && drSum <= 12 ? drSum : Math.max(2, Math.min(12, Number(dr.marks) || 5)),
               q: cleanPair(dr.q || { cmi: dr.q_cmi, emi: dr.q_emi }),
               steps: drSteps,
+              steps_emi: Array.isArray(dr.steps_emi) && dr.steps_emi.length ? normalizeSteps(dr.steps_emi) : null,
               ans: cleanPair(dr.ans, { cmi: "（見詳解）", emi: "(See solution)" }),
               trap: cleanPair(dr.trap || { cmi: dr.trap_cmi, emi: dr.trap_emi }),
               rubric: cleanPair(dr.rubric),
@@ -15090,10 +15205,11 @@ TASK: KEEP the EXACT same question context, sentence wording, structure, paramet
 Recompute EVERY step, final answer, trap, and rubric with 100% verified arithmetic!
 Rules:
 1. Hong Kong Traditional Chinese in cmi (zero Simplified Chinese).
+STRICT EMI PURITY: ALL "emi" fields AND "steps_emi" MUST be 100% pure English + math symbols with ZERO Chinese characters.
 2. Math markup: [[frac:a|b]], ^, _, √(...), zero LaTeX backslashes or $.
 3. Each row in "steps": either ["lhs", singleOp, "rhs", "1M"] (singleOp in =, ≠, <, >, ≤, ≥, ⇒, ⇔) OR ["complete sentence", "", "", "1A"]. NEVER put prose in lhs with "=" and repeat text in rhs.
 4. "marks" must equal exact sum of [1M]/[1A] tags in "steps".
-Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans":{"cmi":"","emi":""},"trap":{"cmi":"","emi":""},"rubric":{"cmi":"","emi":""}}`;
+Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"steps_emi":[["lhs","=","rhs","1M"]],"ans":{"cmi":"","emi":""},"trap":{"cmi":"","emi":""},"rubric":{"cmi":"","emi":""}}`;
       const userText = JSON.stringify({
         subpoint: { id: sp.id, cmi: sp.name_cmi, emi: sp.name_emi },
         original_question: { cmi: cur.q?.cmi || "", emi: cur.q?.emi || "", marks: cur.marks || 4 },
@@ -15104,6 +15220,7 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans
       const nextQ = cleanPair(dr.q);
       if (!nextQ.cmi && !nextQ.emi) throw new Error("Empty question");
       const stArr = normalizeSteps(dr.steps);
+      const stEmi = Array.isArray(dr.steps_emi) && dr.steps_emi.length ? normalizeSteps(dr.steps_emi) : null;
       const sum = _sumStepMarks(stArr);
       const baseId = String(cur.id || sp.id).replace(/-N[A-Z0-9]+$/, "");
       return {
@@ -15113,6 +15230,7 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans
         marks: sum >= 2 && sum <= 12 ? sum : (cur.marks || Math.max(2, Number(dr.marks) || 4)),
         q: nextQ,
         steps: stArr,
+        steps_emi: stEmi,
         ans: cleanPair(dr.ans, { cmi: "（見詳解）", emi: "(See solution)" }),
         trap: cleanPair(dr.trap, pair(cur.trap)),
         rubric: cleanPair(dr.rubric, pair(cur.rubric)),
@@ -15126,10 +15244,11 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans
       const sys = `You are an HKDSE Mathematics question writer at AstraSight Academy. Output VALID JSON ONLY with ONE brand-new original HKDSE question (Paper 1 Section A2 / Section B / 5* standard) with a DIFFERENT scenario and method from "avoid_questions".
 Rules:
 1. Hong Kong Traditional Chinese in cmi (zero Simplified Chinese).
+STRICT EMI PURITY: ALL "emi" fields AND "steps_emi" MUST be 100% pure English + math symbols with ZERO Chinese characters.
 2. Math markup: [[frac:a|b]], ^, _, √(...), zero LaTeX backslashes or $.
 3. Each row in "steps": either ["lhs", singleOp, "rhs", "1M"] (singleOp in =, ≠, <, >, ≤, ≥, ⇒, ⇔) OR ["complete sentence", "", "", "1A"]. NEVER put prose in lhs with "=" and repeat text in rhs.
 4. "marks" must equal exact sum of [1M]/[1A] tags in "steps".
-Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans":{"cmi":"","emi":""},"trap":{"cmi":"","emi":""},"rubric":{"cmi":"","emi":""}}`;
+Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"steps_emi":[["lhs","=","rhs","1M"]],"ans":{"cmi":"","emi":""},"trap":{"cmi":"","emi":""},"rubric":{"cmi":"","emi":""}}`;
       const userText = JSON.stringify({
         subpoint: { id: sp.id, cmi: sp.name_cmi, emi: sp.name_emi },
         avoid_questions: (avoidStems || []).slice(0, 10),
@@ -15140,6 +15259,7 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans
       const nextQ = cleanPair(dr.q);
       if (!nextQ.cmi && !nextQ.emi) throw new Error("Empty question");
       const stArr = normalizeSteps(dr.steps);
+      const stEmi = Array.isArray(dr.steps_emi) && dr.steps_emi.length ? normalizeSteps(dr.steps_emi) : null;
       const sum = _sumStepMarks(stArr);
       const baseId = String(cur.id || sp.id).replace(/-R[A-Z0-9]+$/, "").replace(/-N[A-Z0-9]+$/, "");
       return {
@@ -15149,6 +15269,7 @@ Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"ans
         marks: sum >= 2 && sum <= 12 ? sum : Math.max(2, Math.min(12, Number(dr.marks) || 5)),
         q: nextQ,
         steps: stArr,
+        steps_emi: stEmi,
         ans: cleanPair(dr.ans, { cmi: "（見詳解）", emi: "(See solution)" }),
         trap: cleanPair(dr.trap),
         rubric: cleanPair(dr.rubric),
@@ -15177,6 +15298,7 @@ ${cleanNote ? `- Incorporate the tutor's post-lesson note verbatim in focus and 
       const sysCommon = `${priorityBlock}You are the Senior HKDSE Mathematics Curriculum Editor at AstraSight Academy (知星數理).
 Output VALID JSON ONLY (no markdown fences, no commentary).
 Use Hong Kong Traditional Chinese in cmi/zh (prefer 「並／及／而」 instead of 「且」). ZERO Simplified Chinese.
+STRICT EMI PURITY: ALL "emi"/"en" fields AND "steps_emi" MUST be 100% pure English + math symbols with ZERO Chinese characters.
 Math markup: [[frac:num|den]], ^, _, √(...). ZERO LaTeX backslashes or $ signs.
 Step formatting: Each row in "steps" MUST be either ["lhs", singleOp, "rhs", "1M"] (singleOp in =, ≠, <, >, ≤, ≥, ⇒, ⇔) OR ["complete sentence", "", "", "1A"]. NEVER put prose in lhs with "=" and duplicate text in rhs.
 PDPO privacy: ONLY refer to the student by the masked label provided — never invent real names, emails, or phone numbers.
@@ -15220,6 +15342,7 @@ Exact JSON schema:
       "tag": {"cmi":"專攻弱點","emi":"Weak point"},
       "q": {"cmi":"","emi":""},
       "steps": [["lhs","=","rhs","1M"]],
+      "steps_emi": [["lhs","=","rhs","1M"]],
       "ans": {"cmi":"","emi":""},
       "trap": {"cmi":"","emi":""}
     }
@@ -15369,7 +15492,14 @@ Exact JSON schema:
         const cTag = resolveTagLabel(ni, "zh-Hant");
         const eTag = resolveTagLabel(ni, "en");
         if (cTag) { flowCmi.push(`已納入：${cTag}`); tagsCmi.push(cTag); }
-        if (eTag) { flowEmi.push(`Included: ${eTag}`); tagsEmi.push(eTag); }
+        if (eTag) {
+          const hasCjk = /[\u4e00-\u9fff]/.test(eTag);
+          const safeE = hasCjk ? "Custom tutor instruction applied" : eTag;
+          if (!flowEmi.includes(hasCjk ? safeE : `Included: ${safeE}`)) {
+            flowEmi.push(hasCjk ? safeE : `Included: ${safeE}`);
+          }
+          tagsEmi.push(safeE);
+        }
       });
     }
     function buildSandbox(st, sps, brief, prefsIn, noteItemsIn) {
@@ -16124,7 +16254,7 @@ Exact JSON schema:
         const exCard = `<div class="ex-box">
           <div class="ex-head"><span>Example ${n}${teacher ? `　[${m.id} · ${inlineL(ex.tag, moi)}]` : ""}</span><span>(${ex.marks} marks)</span></div>
           <div class="ex-body">${biHTML({ cmi: ex.q_cmi, emi: ex.q_emi }, moi, "q")}
-            ${teacher ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(ex.steps || [], moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(ex.ans, moi)}</div>`
+            ${teacher ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(pickSteps(ex, isEmi), moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(ex.ans, moi)}</div>`
               : `<div class="work-lines" style="min-height:${workLinesHeightForMarks(ex.marks)}px;"></div>`}
           </div>
           ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert" : zhText("易錯陷阱")) : "Remarks"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML({ cmi: ex.trap_cmi || "", emi: ex.trap_emi || "" }, moi)}</div>` : ""}
@@ -16132,7 +16262,7 @@ Exact JSON schema:
         const qpHtml = qps.map((qp, qi) => `<div class="qp-box">
           <div class="qp-head"><span>${isEmi ? `Quick Practice ${n}.${qi + 1}` : zhText(`即時練習 ${n}.${qi + 1}`)}${teacher ? `　[${esc(qp.id)}]` : ""}</span><span>(${qp.marks} marks)</span></div>
           <div class="qp-body">${biHTML({ cmi: qp.q_cmi, emi: qp.q_emi }, moi, "q")}
-            ${teacher ? `<div style="margin-top:6px;"><div style="font-size:8.8pt;font-weight:700;color:#0a3c2f;">Solution</div>${renderEq(qp.steps || [], moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(pair(qp.ans), moi)}</div>`
+            ${teacher ? `<div style="margin-top:6px;"><div style="font-size:8.8pt;font-weight:700;color:#0a3c2f;">Solution</div>${renderEq(pickSteps(qp, isEmi), moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(pair(qp.ans), moi)}</div>`
               : `<div class="work-lines" style="min-height:${workLinesHeightForMarks(qp.marks)}px;"></div>`}
           </div>
         </div>`).join("");
@@ -16159,7 +16289,7 @@ Exact JSON schema:
             <div class="ex-body">
               ${ed === key ? editorBlock(key, d.q, moi) : biHTML(d.q, moi, "q pre-line")}
               ${teacher ? scaffoldingBox : ""}
-              ${teacher && ed !== key ? `${d.steps ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(d.steps, moi)}</div>` : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(d.ans, moi)}</div>` : (ed !== key ? `<div class="work-lines" style="min-height:${workLinesHeightForMarks(d.marks)}px;"></div>` : "")}
+              ${teacher && ed !== key ? `${d.steps ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(pickSteps(d, isEmi), moi)}</div>` : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(d.ans, moi)}</div>` : (ed !== key ? `<div class="work-lines" style="min-height:${workLinesHeightForMarks(d.marks)}px;"></div>` : "")}
             </div>
             ${teacher && ed !== key ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert & Marking" : zhText("易錯陷阱與評分標準")) : "Remarks &amp; Marking"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
           </div>
@@ -16504,6 +16634,7 @@ Exact JSON schema:
                   marks: prSum >= 2 && prSum <= 12 ? prSum : Math.max(2, Math.min(12, Number(q.marks) || 5)),
                   q: cleanPair(q.q || { cmi: q.q_cmi, emi: q.q_emi }),
                   steps: prSteps,
+                  steps_emi: Array.isArray(q.steps_emi) && q.steps_emi.length ? normalizeSteps(q.steps_emi) : null,
                   ans: cleanPair(q.ans, { cmi: "（見步驟）", emi: "(See steps)" }),
                   trap: cleanPair(q.trap || { cmi: q.trap_cmi, emi: q.trap_emi }),
                   tag: cleanPair(q.tag, scVal <= 3 ? { cmi: "專攻弱點", emi: "Weak point" } : { cmi: "鞏固當堂", emi: "Consolidation" }),
@@ -16685,7 +16816,7 @@ Exact JSON schema:
           <div style="display:flex;flex-direction:column;gap:14px;">
             ${d.mcItems.map((m, i) => { const dn = m.distractor_notes && Object.keys(m.distractor_notes).length ? `<div class="mc-distractor-note">${Object.entries(m.distractor_notes).map(([k,v]) => `<strong>${esc(k)}</strong>: ${fmtMath(v, L)}`).join(" ｜ ")}</div>` : ""; return `<div class="m"><strong>Q1(${i + 1}) [${letters[m.ansIdx]}]</strong>　${m.exp && typeof m.exp === "object" ? inlineL(m.exp, moi) : fmtMath(m.exp, L)}${dn}</div>`; }).join("")}
             ${d.practiceItems.map((q, i) => `<div class="ex-box"><div class="ex-head"><span>Q${qNo(i)}　[${q.id}]</span><span>(${q.marks} marks)</span></div>
-              <div class="ex-body">${q.steps ? renderEq(q.steps, moi) : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(q.ans, moi)}</div></div>
+              <div class="ex-body">${q.steps ? renderEq(pickSteps(q, isEmi), moi) : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(q.ans, moi)}</div></div>
               <div class="rm-head">${SVG_HAND}<span>Remarks</span></div><div class="rm-body">${biHTML(q.trap, moi)}</div></div>`).join("")}
           </div>
           <div style="text-align:center;font-size:9.5pt;font-weight:700;margin-top:22px;color:#333;">— End of Marking Scheme —</div></section>
@@ -18095,13 +18226,13 @@ Exact JSON schema:
     $("goStep2Btn").addEventListener("click", () => {
       const plan = activePlan();
       if (draftMatchesPlan(plan) && (!isLiveConfigured() || (plan && plan.engine !== "sandbox"))) { switchStep(2); return; }
-      // Follow current global language unless user manually changed moi in Step 2 (and never override on student switch per UAT-010)
-      if (!state.moiManual && state.moi !== "BILINGUAL") state.moi = state.uiLang === "en" ? "EMI" : "CMI";
+      // Follow student's medium (EMI/CMI) unless tutor manually switched moi in Step 2 (or BILINGUAL)
+      if (!state.moiManual && state.moi !== "BILINGUAL") { const _st = studentById(state.studentId); state.moi = _st?.moi || (state.uiLang === "en" ? "EMI" : "CMI"); }
       switchStep(2); runAgent2(false);
     });
     $("goStep3Btn").addEventListener("click", () => switchStep(3));
     $("staleRegenBtn").addEventListener("click", () => {
-      if (!state.moiManual && state.moi !== "BILINGUAL") state.moi = state.uiLang === "en" ? "EMI" : "CMI";
+      if (!state.moiManual && state.moi !== "BILINGUAL") { const _st = studentById(state.studentId); state.moi = _st?.moi || (state.uiLang === "en" ? "EMI" : "CMI"); }
       runAgent2(false);
     });
 
