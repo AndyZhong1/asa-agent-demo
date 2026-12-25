@@ -14521,6 +14521,7 @@ html[data-theme="dark"] .s1-empty-card {
            .replace(/\$\$/g, "").replace(/\$/g, "")
            .replace(/([A-Za-z0-9)\]])\s*且\s*(?=[A-Za-z0-9(−\-])/g, "$1 及 ")
            .replace(/^且\s+/g, "而 ")
+           .replace(/([，,；;])\s*且\s*(?=[A-Za-z0-9(−\-])/g, "$1而 ")
            .replace(/([，,；;])\s*且\s*/g, "$1而")
            .replace(/\^\{([^{}]+)\}/g, "^($1)")
            .replace(/_\{([^{}]+)\}/g, "_$1");
@@ -15044,6 +15045,7 @@ Requirements: EXACTLY 4 original MC questions (ansIdx in 0..3, double-check corr
       const hwMarks = existingItems ? (existingItems.mcItems.length * 2 + existingItems.practiceItems.reduce((a, q) => a + (q.marks || 4), 0)) : 34;
       const sysRpt = `${sysCommon}
 Write a crisp, reassuring, executive-grade bilingual Parent Lesson Progress Report in warm, professional Hong Kong academy tone (no fluff, no mention of AI).
+IMPORTANT: homework_questions and homework_marks describe the UPCOMING post-lesson homework assignment (total available marks), NOT a test score already achieved by the student — NEVER write that the student "scored" or "取得" homework_marks.
 Exact JSON schema:
 {
   "summary": {"zh":"2-3句具體總結本堂表現與前後分數變化","en":"2-3 sentence specific summary referencing score progress"},
