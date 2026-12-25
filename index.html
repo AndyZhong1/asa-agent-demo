@@ -2368,9 +2368,33 @@ html[data-theme="dark"] .trial-chip .tc-role.is-ta {
   height: 28px;
   object-fit: cover;
   border-radius: 5px;
-  border: 1px solid rgba(15, 82, 65, .2);
+  background: #fff;
+  border: 1px solid rgba(15, 82, 65, .35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
   flex-shrink: 0;
 }
+.img-thumb-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.img-thumb-wrap .thumb-kind-pill {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-size: 7.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  background: #991b1b;
+  color: #fff;
+  border: 1px solid #fff;
+  pointer-events: none;
+}
+.img-thumb-wrap .thumb-kind-pill.hidden { display: none !important; }
+html[data-theme="dark"] .img-thumb-wrap .thumb-kind-pill { border-color: #13231d; }
     .img-preview-chip .img-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .img-preview-chip .img-rm {
   border: 0;
@@ -3667,9 +3691,12 @@ html[data-theme="dark"] .s1-empty-card {
           <div class="space-y-1 pt-0.5">
             <div class="img-attach-row">
               <input id="refImageInput" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" />
-              <button type="button" id="refImageBtn" class="img-attach-btn" data-i18n="attachImgBtn">📎 上傳參考檔案（圖片 / PDF / Word，≤ 100MB）</button>
+              <button type="button" id="refImageBtn" class="img-attach-btn" data-i18n="attachImgBtn">📎 上傳參考檔（≤ 100 MB）</button>
               <div id="refImagePreview" class="img-preview-chip hidden">
-                <img id="refImageThumb" alt="" class="hidden" />
+                <span class="img-thumb-wrap">
+                  <img id="refImageThumb" alt="" class="hidden" />
+                  <span id="refImageKindPill" class="thumb-kind-pill hidden">PDF</span>
+                </span>
                 <span id="refImageBadge" class="file-badge hidden">PDF</span>
                 <span class="file-meta-wrap">
                   <span id="refImageName" class="img-name"></span>
@@ -3776,9 +3803,12 @@ html[data-theme="dark"] .s1-empty-card {
             <p class="text-[12px] t-muted" data-i18n="piiHint">發布前會自動遮蔽學生全名、電話與電郵。</p>
             <div class="img-attach-row pt-1">
               <input id="s3ImageInput" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" />
-              <button type="button" id="s3ImageBtn" class="img-attach-btn" data-i18n="attachS3ImgBtn">📎 上傳錯題檔案（圖片 / PDF / Word，≤ 100MB）</button>
+              <button type="button" id="s3ImageBtn" class="img-attach-btn" data-i18n="attachS3ImgBtn">📎 上傳錯題檔（≤ 100 MB）</button>
               <div id="s3ImagePreview" class="img-preview-chip hidden">
-                <img id="s3ImageThumb" alt="" class="hidden" />
+                <span class="img-thumb-wrap">
+                  <img id="s3ImageThumb" alt="" class="hidden" />
+                  <span id="s3ImageKindPill" class="thumb-kind-pill hidden">PDF</span>
+                </span>
                 <span id="s3ImageBadge" class="file-badge hidden">PDF</span>
                 <span class="file-meta-wrap">
                   <span id="s3ImageName" class="img-name"></span>
@@ -3839,7 +3869,7 @@ html[data-theme="dark"] .s1-empty-card {
 
   </div>
 
-  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-[360px] z-50 hidden px-4 py-2.5 rounded-lg bg-[#0a3c2f] text-white text-[13px] font-medium shadow-xl" style="overflow-wrap:anywhere;word-break:break-word;"></div>
+  <div id="toast" role="status" aria-live="polite" class="no-print pointer-events-none fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:bottom-5 sm:w-auto sm:max-w-[420px] z-50 hidden px-4 py-2.5 rounded-xl bg-[#0a3c2f] text-white text-[13px] font-medium shadow-xl text-center" style="overflow-wrap:anywhere;word-break:break-word;"></div>
 
   <script>
     // ==================== ICONS ====================
@@ -10464,8 +10494,8 @@ html[data-theme="dark"] .s1-empty-card {
         saveApiBtn: "套用設定",
         toastTestOk: (m, ms) => `連線成功：${m}（${ms} ms）`,
         toastTestFail: msg => `連線失敗：${msg}`,
-        attachImgBtn: "📎 上傳參考檔案（圖片 / PDF / Word，≤ 100MB）",
-        attachS3ImgBtn: "📎 上傳錯題檔案（圖片 / PDF / Word，≤ 100MB）",
+        attachImgBtn: "📎 上傳參考檔（≤ 100 MB）",
+        attachS3ImgBtn: "📎 上傳錯題檔（≤ 100 MB）",
         attachImgHint: "支援 PNG/JPG、PDF、Word (.docx)，上限 100 MB；可拖曳或貼上截圖（Ctrl+V）。檔案僅於本機瀏覽器解析，請勿上傳含學生姓名或聯絡方式之文件。",
         removeImgAria: "移除檔案",
         toastImgAdded: (name, meta) => `已載入參考檔案：${name}${meta ? `（${meta}）` : ""}`,
@@ -10816,8 +10846,8 @@ html[data-theme="dark"] .s1-empty-card {
         saveApiBtn: "应用设置",
         toastTestOk: (m, ms) => `连接成功：${m}（${ms} ms）`,
         toastTestFail: msg => `连接失败：${msg}`,
-        attachImgBtn: "📎 上传参考文件（图片 / PDF / Word，≤ 100MB）",
-        attachS3ImgBtn: "📎 上传错题文件（图片 / PDF / Word，≤ 100MB）",
+        attachImgBtn: "📎 上传参考文件（≤ 100 MB）",
+        attachS3ImgBtn: "📎 上传错题文件（≤ 100 MB）",
         attachImgHint: "支持 PNG/JPG、PDF、Word (.docx)，上限 100 MB；可拖拽或粘贴截图（Ctrl+V）。文件仅在本地浏览器解析，请勿上传含学生姓名或联系方式的文件。",
         removeImgAria: "移除文件",
         toastImgAdded: (name, meta) => `已加载参考文件：${name}${meta ? `（${meta}）` : ""}`,
@@ -11168,8 +11198,8 @@ html[data-theme="dark"] .s1-empty-card {
         saveApiBtn: "Apply",
         toastTestOk: (m, ms) => `Connected: ${m} (${ms} ms)`,
         toastTestFail: msg => `Connection failed: ${msg}`,
-        attachImgBtn: "📎 Attach reference (Image / PDF / Word, ≤ 100MB)",
-        attachS3ImgBtn: "📎 Attach mistake file (Image / PDF / Word, ≤ 100MB)",
+        attachImgBtn: "📎 Attach reference (≤ 100 MB)",
+        attachS3ImgBtn: "📎 Attach mistake file (≤ 100 MB)",
         attachImgHint: "Supports PNG/JPG, PDF, and Word (.docx) up to 100 MB. Drag & drop or paste screenshots (Ctrl+V). Parsed locally in your browser; omit student PII.",
         removeImgAria: "Remove file",
         toastImgAdded: (name, meta) => `Attached: ${name}${meta ? ` (${meta})` : ""}`,
@@ -14397,6 +14427,7 @@ html[data-theme="dark"] .s1-empty-card {
       const att = kind === "s3" ? state.s3Image : state.refImage;
       const box = $(kind === "s3" ? "s3ImagePreview" : "refImagePreview");
       const thumb = $(kind === "s3" ? "s3ImageThumb" : "refImageThumb");
+      const kindPill = $(kind === "s3" ? "s3ImageKindPill" : "refImageKindPill");
       const badge = $(kind === "s3" ? "s3ImageBadge" : "refImageBadge");
       const nameEl = $(kind === "s3" ? "s3ImageName" : "refImageName");
       const metaEl = $(kind === "s3" ? "s3ImageMeta" : "refImageMeta");
@@ -14406,10 +14437,19 @@ html[data-theme="dark"] .s1-empty-card {
         if (tUrl) {
           thumb.src = tUrl;
           thumb.classList.remove("hidden");
+          if (kindPill) {
+            if (att.kind === "pdf") {
+              kindPill.textContent = "PDF";
+              kindPill.classList.remove("hidden");
+            } else {
+              kindPill.classList.add("hidden");
+            }
+          }
           if (badge) { badge.className = "file-badge hidden"; }
         } else {
           thumb.removeAttribute("src");
           thumb.classList.add("hidden");
+          if (kindPill) kindPill.classList.add("hidden");
           if (badge) {
             const isDoc = att.kind === "docx" || att.kind === "doc";
             badge.textContent = att.kind === "pdf" ? "PDF" : isDoc ? "DOC" : "FILE";
@@ -14422,6 +14462,7 @@ html[data-theme="dark"] .s1-empty-card {
       } else {
         thumb.removeAttribute("src");
         thumb.classList.add("hidden");
+        if (kindPill) kindPill.classList.add("hidden");
         if (badge) badge.classList.add("hidden");
         nameEl.textContent = "";
         if (metaEl) metaEl.textContent = "";
@@ -14479,8 +14520,8 @@ html[data-theme="dark"] .s1-empty-card {
            .replace(/\\([()\[\]])/g, "")
            .replace(/\$\$/g, "").replace(/\$/g, "")
            .replace(/([A-Za-z0-9)\]])\s*且\s*(?=[A-Za-z0-9(−\-])/g, "$1 及 ")
-           .replace(/^且\s+/g, "並")
-           .replace(/([，,；;])\s*且\s*/g, "$1並")
+           .replace(/^且\s+/g, "而 ")
+           .replace(/([，,；;])\s*且\s*/g, "$1而")
            .replace(/\^\{([^{}]+)\}/g, "^($1)")
            .replace(/_\{([^{}]+)\}/g, "_$1");
       return s.trim();
@@ -14697,6 +14738,7 @@ Requirements: 2 warmups (3 if 3 subpoints; first is prereq prior knowledge, rest
       const sysB = `${sysCommon}
 Generate Part 3 (Worked Examples + Immediate Quick Practice) and Part 4 (5-Question Practice Drill).
 Double-check EVERY arithmetic step, discriminant sign, inequality flip, rejected root (rej.), and ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps" (align equations as ["lhs","=","rhs","1M"])!
+For leading-coefficient restrictions (e.g. kx^2 + ... = 0 requires k ≠ 0), ALWAYS write the complete combined range (e.g. "k < 3 及 k ≠ 0") in the final [1A] step row as well as in "ans".
 Exact JSON schema:
 {
   "examples": [
@@ -14983,7 +15025,7 @@ Exact JSON schema:
     }
   ]
 }
-Requirements: EXACTLY 4 original MC questions (ansIdx in 0..3, double-check correct option!) and EXACTLY 6 original short-answer questions (marks 3-6 each, verified arithmetic & rejected roots).`;
+Requirements: EXACTLY 4 original MC questions (ansIdx in 0..3, double-check correct option!) and EXACTLY 6 original short-answer questions (marks 3-6 each, verified arithmetic & rejected roots). For leading-coefficient restrictions (k ≠ 0), include the complete combined range in the final [1A] step row. For right-triangle or geometry word problems, keep "trap" focused on rejecting non-positive lengths (rej.) and writing units (do NOT add redundant triangle-inequality remarks when Pythagoras already holds).`;
         const s3Imgs = attachment?.images || (attachment?.dataUrl ? [attachment.dataUrl] : []);
         const s3Text = attachment?.text ? scrubPII(attachment.text, st).clean.slice(0, MAX_REF_TEXT_CHARS) : "";
         jobs.push(requestLiveJson({
@@ -15793,12 +15835,12 @@ Exact JSON schema:
                 <tr class="total"><td>4</td><td class="l">${zhText(`隨堂練習 Practice Drill（${drills.length} 題）`)}</td><td>${zhText("獨立鞏固")}</td></tr></tbody>`,
           inst: isEmi
             ? [
-                "Prepared in accordance with the HKDSE Mathematics (Compulsory Part) curriculum.",
+                `Prepared in accordance with the ${_modMeta.courseEn} curriculum.`,
                 teacher ? "Teacher's edition includes full solutions, marking points, and common pitfalls." : "Show full working clearly in the space provided after each example.",
                 "Complete the follow-up homework before the next lesson."
               ]
             : [
-                zhText("本講義依 HKEAA HKDSE 數學必修部分課程編寫。"),
+                zhText(`本講義依 HKEAA ${_modMeta.courseZh}課程編寫。`),
                 zhText(teacher ? "教師版包含完整解答、步驟分及易錯陷阱提醒。" : "例題與即時練習請在留白橫線處寫出完整步驟。"),
                 zhText("課後請於當日完成配套課後作業。")
               ]
@@ -18029,13 +18071,15 @@ Exact JSON schema:
         if (!promoView.classList.contains("hidden")) promoView.classList.remove("promo-locked");
       }
       async function completeLogin(acc) {
+        const prevPlan = activePlan();
+        const reuseTaDraft = acc.role === "ta" && prevPlan && prevPlan.student?.id === acc.studentId && state.delivery && state.delivery.planVersion === prevPlan.version;
         state.user = acc;
         saveSession(acc.email);
         state.studentId = acc.studentId;
-        state.topicCode = acc.topicCode;
-        state.selectedIds = [...acc.selectedIds];
+        state.topicCode = reuseTaDraft ? (prevPlan.topicCodes[0] || acc.topicCode) : acc.topicCode;
+        state.selectedIds = reuseTaDraft ? [...prevPlan.subIds] : [...acc.selectedIds];
         const stObj = studentById(acc.studentId);
-        const modFromTopic = topicByCode(acc.topicCode)?.module;
+        const modFromTopic = topicByCode(state.topicCode)?.module;
         const enrolled = getStudentModules(stObj);
         state.moduleFilter = (modFromTopic && enrolled.includes(modFromTopic)) ? modFromTopic : enrolled[0];
         state.step1View = "unit";
@@ -18045,19 +18089,37 @@ Exact JSON schema:
         state.studentPickerOpen = false;
         state.editingProfileTags = false;
         if (!state.moiManual) state.moi = acc.moi || (state.uiLang === "en" ? "EMI" : "CMI");
-        state.tutorNoteCustomized = false;
+        if (!reuseTaDraft) state.tutorNoteCustomized = false;
         closeLogin();
         syncRoleUI();
         showDemo();
         renderStep1();
-        await runAgent2(true);
-        const targetStep = acc.role === "ta" ? 3 : 1;
-        switchStep(targetStep);
+        if (reuseTaDraft) {
+          state.deliveryBusy = false;
+          setDeliveryStatus("", false);
+          switchStep(3);
+        } else if (acc.role === "ta") {
+          await runAgent2(true);
+          await runAgent3(true);
+          state.deliveryBusy = false;
+          setDeliveryStatus("", false);
+          switchStep(3);
+        } else {
+          if (prevPlan && prevPlan.student?.id !== acc.studentId) {
+            state.delivery = null;
+            state.deliveryDirty = false;
+            setDeliveryStatus("", false);
+          }
+          await runAgent2(true);
+          switchStep(1);
+        }
         showToast(tr("toastLoggedIn", acc.name[state.uiLang] || acc.name["zh-Hant"], roleLabel(acc.role)));
       }
       function doLogout() {
         state.user = null;
         state.apiKey = "";
+        state.deliveryBusy = false;
+        setDeliveryStatus("", false);
         saveSession("");
         $("loginAccountInput").value = "";
         $("loginPasswordInput").value = "";
