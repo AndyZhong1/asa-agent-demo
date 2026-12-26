@@ -2591,12 +2591,14 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
 }
 .s1-view-seg {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 3px;
   padding: 3px;
   border-radius: 10px;
   background: #eae6dd;
   border: 1px solid #d8d2c6;
   flex-shrink: 0;
+  max-width: 100%;
 }
 .s1-view-seg button {
   display: inline-flex;
@@ -2644,6 +2646,238 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
 .s1-weak-cnt.is-zero {
   background: #e6f1ec;
   color: #0a3c2f;
+}
+.s1-learned-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e6f1ec;
+  color: #0a3c2f;
+  font-variant-numeric: tabular-nums;
+}
+.s1-tl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f6f4ee;
+  border: 1px solid #dfdacf;
+}
+.s1-tl-filter-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eae6dd;
+  border: 1px solid #d8d2c6;
+  max-width: 100%;
+}
+.s1-tl-filter-seg button {
+  min-height: 30px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: #45544e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.s1-tl-filter-seg button[aria-pressed="true"] {
+  background: #fff;
+  color: #0a3c2f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.s1-tl-filter-seg button[data-learned-filter="reinforce"][aria-pressed="true"] {
+  color: #991b1b;
+}
+.s1-tl-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid #cfc9bc;
+  background: #fff;
+  color: #14201b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s, transform .08s;
+}
+.s1-tl-sort-btn:hover {
+  border-color: #0f5241;
+  color: #0a3c2f;
+  background: #f3f9f6;
+}
+.s1-tl-sort-btn:active { transform: translateY(0.5px); }
+.s1-tl-filter-seg button:focus-visible,
+.s1-tl-sort-btn:focus-visible,
+.tl-sp-chip:focus-visible {
+  outline: 2px solid #0f5241;
+  outline-offset: 2px;
+}
+.tl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tl-item {
+  position: relative;
+  padding-left: 22px;
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 20px;
+  bottom: -12px;
+  width: 2px;
+  background: #dcd7cb;
+}
+.tl-item:last-child::before { display: none; }
+.tl-dot {
+  position: absolute;
+  left: 2px;
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .14);
+  background: #8a928d;
+}
+.tl-dot.is-weak { background: #b42318; }
+.tl-dot.is-mid { background: #b45309; }
+.tl-dot.is-strong { background: #0f5241; }
+.tl-dot.is-unrated { background: #8a928d; }
+.tl-card {
+  border-radius: 12px;
+  border: 1px solid #dcd7cb;
+  background: #fff;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.tl-card:hover { border-color: rgba(15, 82, 65, 0.42); }
+.tl-card.has-selected {
+  border-color: #0f5241;
+  box-shadow: 0 1px 3px rgba(10, 60, 47, 0.08);
+}
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tl-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tl-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tl-date-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f2efe8;
+  border: 1px solid #ded8cc;
+  color: #3d4b45;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tl-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+.tl-title-main {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #14201b;
+}
+.tl-title-sub {
+  font-size: 12.5px;
+  color: #53625b;
+}
+.tl-sp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tl-sp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid #d8d2c6;
+  background: #faf9f6;
+  color: #21302a;
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.tl-sp-chip:hover {
+  border-color: #0f5241;
+  background: #f3f9f6;
+}
+.tl-sp-chip.is-selected {
+  border-color: #0f5241;
+  background: #e6f1ec;
+  color: #0a3c2f;
+  font-weight: 600;
+}
+.tl-sp-chk {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f5241;
+  flex-shrink: 0;
+}
+.tl-sp-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tl-sp-score {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .s1-search-wrap {
   position: relative;
@@ -3082,9 +3316,19 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
 @media (max-width: 639px) {
   .s1-search-wrap { max-width: none; flex: 1 1 100%; }
   .s1-view-seg { width: 100%; }
-  .s1-view-seg button { flex: 1; justify-content: center; min-height: 36px; }
+  .s1-view-seg button { flex: 1 1 auto; justify-content: center; min-height: 36px; }
   .mod-seg button { min-height: 34px; }
   .s1-mini-btn { min-height: 34px; padding: 4px 11px; }
+  .s1-tl-filter-seg { width: 100%; }
+  .s1-tl-filter-seg button { flex: 1; justify-content: center; min-height: 34px; }
+  .s1-tl-sort-btn { width: 100%; justify-content: center; min-height: 36px; }
+  .tl-sp-chip { min-height: 34px; }
+}
+@media (max-width: 480px) {
+  .s1-view-seg button { padding: 3px 8px; font-size: 12px; gap: 4px; }
+  .tl-item { padding-left: 18px; }
+  .tl-item::before { left: 5px; }
+  .tl-dot { left: 0; }
 }
 html[data-theme="dark"] .mod-seg,
 html[data-theme="dark"] .s1-view-seg {
@@ -3135,10 +3379,71 @@ html[data-theme="dark"] .s1-weak-cnt:not(.is-zero) {
   color: #fca5a5;
   border-color: rgba(248, 113, 113, 0.35);
 }
-html[data-theme="dark"] .s1-weak-cnt.is-zero {
+html[data-theme="dark"] .s1-weak-cnt.is-zero,
+html[data-theme="dark"] .s1-learned-cnt {
   background: var(--brand-soft);
   color: var(--brand-soft-text);
 }
+html[data-theme="dark"] .s1-tl-bar {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .s1-tl-filter-seg {
+  background: var(--bg-card);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .s1-tl-filter-seg button { color: var(--muted); }
+html[data-theme="dark"] .s1-tl-filter-seg button[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  color: var(--brand-soft-text);
+}
+html[data-theme="dark"] .s1-tl-filter-seg button[data-learned-filter="reinforce"][aria-pressed="true"] {
+  color: #fca5a5;
+}
+html[data-theme="dark"] .s1-tl-sort-btn {
+  background: var(--bg-elevated);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .s1-tl-sort-btn:hover {
+  border-color: var(--brand-soft-border);
+  color: var(--brand-soft-text);
+}
+html[data-theme="dark"] .tl-item::before { background: var(--line); }
+html[data-theme="dark"] .tl-dot { border-color: var(--bg-card); box-shadow: 0 0 0 1px var(--line); }
+html[data-theme="dark"] .tl-dot.is-weak { background: #f87171; }
+html[data-theme="dark"] .tl-dot.is-mid { background: #fbbf24; }
+html[data-theme="dark"] .tl-dot.is-strong { background: #34d399; }
+html[data-theme="dark"] .tl-card {
+  background: var(--bg-card);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .tl-card.has-selected {
+  background: var(--bg-elevated);
+  border-color: var(--brand-soft-border);
+}
+html[data-theme="dark"] .tl-date-pill {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tl-title-main { color: var(--ink); }
+html[data-theme="dark"] .tl-title-sub { color: var(--muted); }
+html[data-theme="dark"] .tl-sp-chip {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tl-sp-chip:hover {
+  border-color: var(--brand-soft-border);
+  color: var(--brand-soft-text);
+}
+html[data-theme="dark"] .tl-sp-chip.is-selected {
+  background: var(--brand-soft);
+  border-color: var(--brand-soft-border);
+  color: var(--brand-soft-text);
+}
+html[data-theme="dark"] .tl-sp-chk { color: var(--brand-soft-text); }
 html[data-theme="dark"] .s1-search-input {
   background: var(--bg-elevated);
   border-color: var(--line);
@@ -3605,6 +3910,7 @@ html[data-theme="dark"] .s1-empty-card {
           </div>
           <div id="step1ViewGroup" class="s1-view-seg" role="group" aria-label="Step 1 view" data-i18n-aria="s1ViewAria">
             <button type="button" data-view="unit" aria-pressed="true" data-i18n="s1ViewUnit">按單元瀏覽</button>
+            <button type="button" data-view="learned" aria-pressed="false"><span data-i18n="s1ViewLearned">已學時間線</span><span id="learnedViewCount" class="s1-learned-cnt">0</span></button>
             <button type="button" data-view="weak" aria-pressed="false"><span data-i18n="s1ViewWeak">優先補弱</span><span id="weakViewCount" class="s1-weak-cnt">0</span></button>
           </div>
         </div>
@@ -3628,6 +3934,7 @@ html[data-theme="dark"] .s1-empty-card {
         </div>
         <div id="aheadWarningBanner" class="hidden notice notice-amber flex flex-wrap items-center justify-between gap-2"></div>
         <div id="weakBar" class="hidden s1-weak-bar"></div>
+        <div id="learnedTimelineBar" class="hidden s1-tl-bar"></div>
         <div id="otherTopicsPanel" class="hidden other-topics-panel"></div>
         <div id="subpointGrid" class="grid grid-cols-1 gap-2.5"></div>
         <div id="unlearnedDrawerWrap" class="hidden"></div>
@@ -3890,6 +4197,12 @@ html[data-theme="dark"] .s1-empty-card {
           "grade_level": 4,
           "enrolled_modules": ["CP"],
           "learned_topics": ["S4_MATH_QUAD", "S4_MATH_LOG", "S4_MATH_FUNC", "S4_MATH_LINE"],
+          "learned_dates": {
+            "S4_MATH_LINE": "2026-09-18",
+            "S4_MATH_FUNC": "2026-10-16",
+            "S4_MATH_QUAD": "2026-11-14",
+            "S4_MATH_LOG": "2026-12-19"
+          },
           "moi": "EMI",
           "parent_lang": "zh",
           "spoken_lang": "粵語講解英數",
@@ -3906,7 +4219,7 @@ html[data-theme="dark"] .s1-empty-card {
             "FUNC-01": 4,
             "FUNC-02": 3,
             "LINE-01": 4,
-            "LINE-02": 3
+            "LINE-02": 4
           }
         },
         {
@@ -3923,6 +4236,21 @@ html[data-theme="dark"] .s1-empty-card {
             "S4_MATH_POLY", "S4_MATH_TRIG", "S5_MATH_VAR", "S5_MATH_CIRCLE",
             "S5_MATH_TANGENT", "M1_BINOMIAL_EXP", "M1_DIFF", "M1_DIFF_APP", "M1_INT"
           ],
+          "learned_dates": {
+            "S4_MATH_LINE": "2025-09-20",
+            "S4_MATH_FUNC": "2025-10-18",
+            "S4_MATH_QUAD": "2025-11-22",
+            "S4_MATH_POLY": "2026-01-17",
+            "S4_MATH_LOG": "2026-03-07",
+            "S4_MATH_TRIG": "2026-04-25",
+            "S5_MATH_VAR": "2026-09-26",
+            "S5_MATH_CIRCLE": "2026-11-07",
+            "S5_MATH_TANGENT": "2026-12-12",
+            "M1_BINOMIAL_EXP": "2025-10-11",
+            "M1_DIFF": "2026-02-14",
+            "M1_DIFF_APP": "2026-10-24",
+            "M1_INT": "2026-12-18"
+          },
           "moi": "CMI",
           "parent_lang": "zh",
           "spoken_lang": "粵語授課",
@@ -3936,10 +4264,20 @@ html[data-theme="dark"] .s1-empty-card {
             "LOG-02": 3,
             "LOG-03": 2,
             "LOG-04": 3,
+            "FUNC-01": 4,
+            "FUNC-02": 4,
+            "LINE-01": 4,
+            "LINE-02": 4,
+            "POLY-01": 4,
+            "POLY-02": 4,
+            "TRIG-01": 4,
+            "TRIG-03": 3,
+            "VARI-01": 5,
+            "VARI-02": 4,
             "CIRC-02": 3,
             "TANG-02": 2,
             "M1BN-01": 4,
-            "M1BN-02": 3,
+            "M1BN-02": 4,
             "M1DF-01": 4,
             "M1DF-02": 3,
             "M1DA-01": 2,
@@ -3961,6 +4299,14 @@ html[data-theme="dark"] .s1-empty-card {
             "S4_MATH_QUAD", "S4_MATH_LOG", "S4_MATH_FUNC", "S4_MATH_LINE",
             "M2_MI", "M2_TRIG"
           ],
+          "learned_dates": {
+            "S4_MATH_LINE": "2026-09-19",
+            "S4_MATH_FUNC": "2026-10-17",
+            "S4_MATH_QUAD": "2026-11-15",
+            "S4_MATH_LOG": "2026-12-20",
+            "M2_MI": "2026-10-10",
+            "M2_TRIG": "2026-12-05"
+          },
           "moi": "EMI",
           "parent_lang": "en",
           "spoken_lang": "英語授課",
@@ -3975,9 +4321,11 @@ html[data-theme="dark"] .s1-empty-card {
             "LOG-03": 2,
             "LOG-04": 2,
             "FUNC-02": 3,
+            "LINE-01": 5,
+            "LINE-02": 4,
             "M2MI-01": 4,
             "M2MI-02": 2,
-            "M2TR-01": 3
+            "M2TR-01": 4
           }
         }
       ],
@@ -10194,20 +10542,92 @@ html[data-theme="dark"] .s1-empty-card {
       out.sort((a, b) => a.score - b.score || (a.id < b.id ? -1 : 1));
       return out;
     }
+    function getTodayIsoDate() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function getTopicLearnedDate(st, topic) {
+      if (!topic) return "";
+      const ov = getStudentProfileEntry(st);
+      return (ov.learned_dates && ov.learned_dates[topic.code]) || (st?.learned_dates && st.learned_dates[topic.code]) || "";
+    }
+    function getTopicMasterySummary(st, topic) {
+      const subpoints = topic?.subpoints || [];
+      let assessedCount = 0;
+      let minScore = 6;
+      let weakCount = 0;
+      let reinforceCount = 0;
+      const weakSubpoints = [];
+      for (const sp of subpoints) {
+        const hasExplicit = st?.mastery && Object.prototype.hasOwnProperty.call(st.mastery, sp.id);
+        if (!hasExplicit) continue;
+        const sc = st.mastery[sp.id];
+        assessedCount++;
+        if (sc < minScore) minScore = sc;
+        if (sc <= 2) weakCount++;
+        if (sc <= 3) {
+          reinforceCount++;
+          weakSubpoints.push({ ...sp, score: sc });
+        }
+      }
+      weakSubpoints.sort((a, b) => a.score - b.score || (a.id < b.id ? -1 : 1));
+      const level = assessedCount === 0 ? "unrated" : (weakCount > 0 ? "weak" : (reinforceCount > 0 ? "mid" : "strong"));
+      return {
+        assessedCount,
+        totalCount: subpoints.length,
+        minScore: assessedCount === 0 ? null : minScore,
+        weakCount,
+        reinforceCount,
+        needsReinforce: reinforceCount > 0,
+        level,
+        weakSubpoints
+      };
+    }
+    function compareLearnedTopics(st, a, b, order = "desc") {
+      const da = getTopicLearnedDate(st, a);
+      const db = getTopicLearnedDate(st, b);
+      if (da && !db) return -1;
+      if (!da && db) return 1;
+      if (da && db && da !== db) {
+        return order === "asc" ? da.localeCompare(db) : db.localeCompare(da);
+      }
+      const rankDiff = topicBankRank(a) - topicBankRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      return String(a?.code || "").localeCompare(String(b?.code || ""));
+    }
+    function getLearnedTopicsForStudent(st, modFilter, { order = "desc", onlyReinforce = false } = {}) {
+      const enrolled = getStudentModules(st);
+      const out = KB.topics.filter(t => {
+        const mod = t.module || "CP";
+        if (!enrolled.includes(mod)) return false;
+        if (modFilter && mod !== modFilter) return false;
+        if (getTopicStatus(st, t) !== "learned") return false;
+        if (onlyReinforce && !getTopicMasterySummary(st, t).needsReinforce) return false;
+        return true;
+      });
+      out.sort((a, b) => compareLearnedTopics(st, a, b, order));
+      return out;
+    }
     function setTopicLearned(st, topicCode, learned) {
       updateStudentProfileEntry(st, cur => {
         const addSet = new Set(Array.isArray(cur.learned_added) ? cur.learned_added : []);
         const unSet = new Set(Array.isArray(cur.unlearned_overrides) ? cur.unlearned_overrides : []);
+        const dates = cur.learned_dates && typeof cur.learned_dates === "object" ? { ...cur.learned_dates } : {};
         const inBase = Array.isArray(st.learned_topics) && st.learned_topics.includes(topicCode);
         if (learned) {
           unSet.delete(topicCode);
           if (!inBase) addSet.add(topicCode);
+          if (!dates[topicCode] && !(st?.learned_dates && st.learned_dates[topicCode])) {
+            dates[topicCode] = getTodayIsoDate();
+          }
         } else {
           addSet.delete(topicCode);
           unSet.add(topicCode);
+          delete dates[topicCode];
         }
         cur.learned_added = [...addSet];
         cur.unlearned_overrides = [...unSet];
+        cur.learned_dates = dates;
         return cur;
       });
     }
@@ -10533,7 +10953,26 @@ html[data-theme="dark"] .s1-empty-card {
         s1TopicSub: "僅顯示該生已修讀科目；掌握度 ≤ 3 的細項已標示",
         s1ViewAria: "課題檢視方式",
         s1ViewUnit: "按單元瀏覽",
+        s1ViewLearned: "已學時間線",
         s1ViewWeak: "優先補弱",
+        s1LearnedFilterAria: "篩選已學課題",
+        s1LearnedFilterAll: n => `全部已學 (${n})`,
+        s1LearnedFilterReinforce: n => `需再加強 (${n})`,
+        s1LearnedSortDesc: "↓ 最近 → 最早",
+        s1LearnedSortAsc: "↑ 最早 → 最近",
+        s1LearnedSortTitle: "點擊切換由最近到最早或由最早到最近排列",
+        s1LearnedDateUndated: "未記錄日期",
+        s1TlBadgeWeak: (minS, cnt) => `需加強 · ${cnt} 項 ≤ 3/5（最低 ${minS}/5）`,
+        s1TlBadgeMid: cnt => `待鞏固 · ${cnt} 項 3/5`,
+        s1TlBadgeStrong: "已穩固 · ≥ 4/5",
+        s1TlBadgeUnrated: "尚未評分",
+        s1TlPickWeakBtn: "選薄弱項",
+        s1TlOpenUnitBtn: "進入單元",
+        s1TlPickedWeakToast: (t, n) => `已勾選「${t}」的 ${n} 個薄弱細項`,
+        s1TlEmptyNoLearned: "此科目暫無已學課題紀錄，可前往「按單元瀏覽」標記已學進度。",
+        s1TlEmptyAllStrong: "目前科目所有已學課題均已穩固（≥ 4/5），暫無需要再加強的單元。",
+        s1TlShowAllBtn: "顯示全部已學",
+        s1TlGoUnitBtn: "前往按單元瀏覽",
         modFilterAria: "已修讀科目",
         s1SearchPh: "搜尋課題、細項或 Q1.2…",
         s1SearchClearAria: "清除搜尋",
@@ -10894,7 +11333,26 @@ html[data-theme="dark"] .s1-empty-card {
         s1TopicSub: "仅显示该生已修读科目；掌握度 ≤ 3 的细项已标示",
         s1ViewAria: "课题视图切换",
         s1ViewUnit: "按单元浏览",
+        s1ViewLearned: "已学时间线",
         s1ViewWeak: "优先补弱",
+        s1LearnedFilterAria: "筛选已学课题",
+        s1LearnedFilterAll: n => `全部已学 (${n})`,
+        s1LearnedFilterReinforce: n => `需再加强 (${n})`,
+        s1LearnedSortDesc: "↓ 最近 → 最早",
+        s1LearnedSortAsc: "↑ 最早 → 最近",
+        s1LearnedSortTitle: "点击切换从最近到最早或从最早到最近排列",
+        s1LearnedDateUndated: "未记录日期",
+        s1TlBadgeWeak: (minS, cnt) => `需加强 · ${cnt} 项 ≤ 3/5（最低 ${minS}/5）`,
+        s1TlBadgeMid: cnt => `待巩固 · ${cnt} 项 3/5`,
+        s1TlBadgeStrong: "已稳固 · ≥ 4/5",
+        s1TlBadgeUnrated: "尚未评分",
+        s1TlPickWeakBtn: "选薄弱项",
+        s1TlOpenUnitBtn: "进入单元",
+        s1TlPickedWeakToast: (t, n) => `已勾选“${t}”的 ${n} 个薄弱细项`,
+        s1TlEmptyNoLearned: "此科目暂无已学课题记录，可前往“按单元浏览”标记已学进度。",
+        s1TlEmptyAllStrong: "目前科目所有已学课题均已稳固（≥ 4/5），暂无需要再加强的单元。",
+        s1TlShowAllBtn: "显示全部已学",
+        s1TlGoUnitBtn: "前往按单元浏览",
         modFilterAria: "已修读科目",
         s1SearchPh: "搜索课题、细项或 Q1.2…",
         s1SearchClearAria: "清除搜索",
@@ -11255,7 +11713,26 @@ html[data-theme="dark"] .s1-empty-card {
         s1TopicSub: "Scoped to enrolled subjects only; subtopics at ≤ 3/5 are flagged",
         s1ViewAria: "Topic view mode",
         s1ViewUnit: "By Unit",
+        s1ViewLearned: "Timeline",
         s1ViewWeak: "Weak First",
+        s1LearnedFilterAria: "Filter learned topics",
+        s1LearnedFilterAll: n => `All Learned (${n})`,
+        s1LearnedFilterReinforce: n => `Needs Review (${n})`,
+        s1LearnedSortDesc: "↓ Newest → Oldest",
+        s1LearnedSortAsc: "↑ Oldest → Newest",
+        s1LearnedSortTitle: "Click to toggle chronological order",
+        s1LearnedDateUndated: "Date not set",
+        s1TlBadgeWeak: (minS, cnt) => `Needs support · ${cnt} ≤ 3/5 (min ${minS}/5)`,
+        s1TlBadgeMid: cnt => `Developing · ${cnt} at 3/5`,
+        s1TlBadgeStrong: "Secure · ≥ 4/5",
+        s1TlBadgeUnrated: "Not rated yet",
+        s1TlPickWeakBtn: "Pick Weak",
+        s1TlOpenUnitBtn: "Open Unit",
+        s1TlPickedWeakToast: (t, n) => `Selected ${n} weak subtopic${n === 1 ? "" : "s"} in ${t}`,
+        s1TlEmptyNoLearned: "No learned topics recorded in this subject yet. Open By Unit to mark progress.",
+        s1TlEmptyAllStrong: "All learned topics in this subject are secure (≥ 4/5).",
+        s1TlShowAllBtn: "Show All Learned",
+        s1TlGoUnitBtn: "Go to By Unit",
         modFilterAria: "Enrolled subjects",
         s1SearchPh: "Search unit, subtopic or Q1.2…",
         s1SearchClearAria: "Clear search",
@@ -12709,6 +13186,8 @@ html[data-theme="dark"] .s1-empty-card {
       deliveryBusy: false,
       moduleFilter: "CP",
       step1View: "unit",
+      learnedSortOrder: "desc",
+      learnedFilter: "all",
       topicSearch: "",
       otherPickerOpen: false,
       otherGradeFilter: "ALL",
@@ -12946,7 +13425,9 @@ html[data-theme="dark"] .s1-empty-card {
       const yr = topic.year_range || `S${topic.year_num || 4}`;
       const parts = [];
       if (stt === "learned") {
-        parts.push(`<span class="topic-status-pill is-learned">${esc(tr("s1StatusLearned"))}</span>`);
+        const curSt = studentById(state.studentId);
+        const lDate = getTopicLearnedDate(curSt, topic);
+        parts.push(`<span class="topic-status-pill is-learned">${esc(`${tr("s1StatusLearned")}${lDate ? ` · ${lDate}` : ""}`)}</span>`);
       } else if (stt === "current") {
         parts.push(`<span class="topic-status-pill is-current">${esc(tr("s1StatusCurrent", yr))}</span>`);
       } else {
@@ -13054,6 +13535,7 @@ html[data-theme="dark"] .s1-empty-card {
             state.topicSearch = "";
             state.otherPickerOpen = false;
             state.otherGradeFilter = "ALL";
+            state.learnedFilter = "all";
             const si = $("topicSearchInput"); if (si) si.value = "";
             const nextSt = studentById(state.studentId);
             const nextMods = getStudentModules(nextSt);
@@ -13129,6 +13611,7 @@ html[data-theme="dark"] .s1-empty-card {
             state.moduleFilter = b.dataset.mod;
             state.otherPickerOpen = false;
             state.otherGradeFilter = "ALL";
+            state.learnedFilter = "all";
             const nextDef = pickDefaultTopicForModule(cur, state.moduleFilter);
             if (nextDef) state.topicCode = nextDef.code;
             renderStep1();
@@ -13155,9 +13638,11 @@ html[data-theme="dark"] .s1-empty-card {
       // Build grouped <optgroup> dropdown for current enrolled module
       const isEnUi = state.uiLang === "en";
       const modTopics = KB.topics.filter(t => (t.module || "CP") === state.moduleFilter);
-      const learnedTopics = modTopics.filter(t => getTopicStatus(cur, t) === "learned").sort((a, b) => topicBankRank(a) - topicBankRank(b));
+      const learnedTopics = modTopics.filter(t => getTopicStatus(cur, t) === "learned").sort((a, b) => compareLearnedTopics(cur, a, b, state.learnedSortOrder));
       const currentTopics = modTopics.filter(t => getTopicStatus(cur, t) === "current").sort((a, b) => topicBankRank(a) - topicBankRank(b));
       const unlearnedTopics = modTopics.filter(t => getTopicStatus(cur, t) === "unlearned").sort((a, b) => (a.year_num || 6) - (b.year_num || 6));
+      const lCntEl = $("learnedViewCount");
+      if (lCntEl) lCntEl.textContent = String(learnedTopics.length);
 
       if (!modTopics.some(t => t.code === state.topicCode)) {
         const defT = learnedTopics[0] || currentTopics[0] || modTopics[0];
@@ -13233,7 +13718,7 @@ html[data-theme="dark"] .s1-empty-card {
     }
     function updateSelectionFooter() {
       const others = state.selectedIds.map(spById).filter(sp => sp && sp.topicCode !== state.topicCode);
-      $("otherSelected").classList.toggle("hidden", !others.length || state.step1View === "weak" || Boolean(state.topicSearch.trim()));
+      $("otherSelected").classList.toggle("hidden", !others.length || state.step1View === "weak" || state.step1View === "learned" || Boolean(state.topicSearch.trim()));
       $("otherSelected").innerHTML = others.length ? `<span class="t-muted">${tr("otherSelectedLbl")}</span>${others.map(sp => `<span class="inline-block mr-1.5 mt-1 px-2 py-0.5 rounded border border-[#dcd7cb] bg-white text-[12.5px]">${esc(spUiName(sp))}</span>`).join("")}` : "";
       $("selectedCount").textContent = state.selectedIds.length;
       const al = $("selectionAlert");
@@ -13251,6 +13736,7 @@ html[data-theme="dark"] .s1-empty-card {
       const metaRow = $("topicMetaRow");
       const aheadBanner = $("aheadWarningBanner");
       const weakBar = $("weakBar");
+      const tlBar = $("learnedTimelineBar");
       const otherPanel = $("otherTopicsPanel");
       const drawerWrap = $("unlearnedDrawerWrap");
       const grid = $("subpointGrid");
@@ -13261,6 +13747,7 @@ html[data-theme="dark"] .s1-empty-card {
         if (metaRow) metaRow.classList.add("hidden");
         if (aheadBanner) aheadBanner.classList.add("hidden");
         if (weakBar) weakBar.classList.add("hidden");
+        if (tlBar) { tlBar.classList.add("hidden"); tlBar.innerHTML = ""; }
         if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
         if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
         grid.classList.remove("hidden");
@@ -13295,6 +13782,7 @@ html[data-theme="dark"] .s1-empty-card {
         if (unitCtrl) unitCtrl.classList.add("hidden");
         if (metaRow) metaRow.classList.add("hidden");
         if (aheadBanner) aheadBanner.classList.add("hidden");
+        if (tlBar) { tlBar.classList.add("hidden"); tlBar.innerHTML = ""; }
         if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
         if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
         grid.classList.remove("hidden");
@@ -13325,6 +13813,132 @@ html[data-theme="dark"] .s1-empty-card {
         return;
       }
 
+      // Path B.2: Learned Topics Timeline view (sort newest<->oldest + filter needs reinforcement)
+      if (state.step1View === "learned") {
+        if (unitCtrl) unitCtrl.classList.add("hidden");
+        if (metaRow) metaRow.classList.add("hidden");
+        if (aheadBanner) aheadBanner.classList.add("hidden");
+        if (weakBar) weakBar.classList.add("hidden");
+        if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
+        if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
+        grid.classList.remove("hidden");
+
+        const allLearned = getLearnedTopicsForStudent(st, state.moduleFilter, { order: state.learnedSortOrder, onlyReinforce: false });
+        const reinforceLearned = allLearned.filter(t => getTopicMasterySummary(st, t).needsReinforce);
+        if (tlBar) {
+          tlBar.classList.remove("hidden");
+          tlBar.innerHTML = `
+            <div id="learnedFilterGroup" class="s1-tl-filter-seg" role="group" aria-label="${esc(tr("s1LearnedFilterAria"))}">
+              <button type="button" data-learned-filter="all" aria-pressed="${state.learnedFilter === "all"}">${esc(tr("s1LearnedFilterAll", allLearned.length))}</button>
+              <button type="button" data-learned-filter="reinforce" aria-pressed="${state.learnedFilter === "reinforce"}">${esc(tr("s1LearnedFilterReinforce", reinforceLearned.length))}</button>
+            </div>
+            <button type="button" id="learnedSortBtn" class="s1-tl-sort-btn" data-sort-order="${state.learnedSortOrder}" title="${esc(tr("s1LearnedSortTitle"))}" aria-label="${esc(tr("s1LearnedSortTitle"))}">${esc(state.learnedSortOrder === "desc" ? tr("s1LearnedSortDesc") : tr("s1LearnedSortAsc"))}</button>`;
+          tlBar.querySelectorAll("[data-learned-filter]").forEach(btn => btn.addEventListener("click", () => {
+            state.learnedFilter = btn.dataset.learnedFilter || "all";
+            renderSubpoints();
+          }));
+          $("learnedSortBtn")?.addEventListener("click", () => {
+            state.learnedSortOrder = state.learnedSortOrder === "desc" ? "asc" : "desc";
+            renderStep1();
+          });
+        }
+
+        const list = state.learnedFilter === "reinforce" ? reinforceLearned : allLearned;
+        if (!allLearned.length) {
+          grid.innerHTML = `<div class="s1-empty-card"><p>${esc(tr("s1TlEmptyNoLearned"))}</p><button type="button" id="tlGoUnitBtn" class="btn btn-secondary mt-3">${esc(tr("s1TlGoUnitBtn"))}</button></div>`;
+          $("tlGoUnitBtn")?.addEventListener("click", () => { state.step1View = "unit"; renderStep1(); });
+        } else if (!list.length) {
+          grid.innerHTML = `<div class="s1-empty-card"><p>${esc(tr("s1TlEmptyAllStrong"))}</p><button type="button" id="tlShowAllBtn" class="btn btn-secondary mt-3">${esc(tr("s1TlShowAllBtn"))}</button></div>`;
+          $("tlShowAllBtn")?.addEventListener("click", () => { state.learnedFilter = "all"; renderSubpoints(); });
+        } else {
+          grid.innerHTML = `<div class="tl-list">${list.map(t => {
+            const lDate = getTopicLearnedDate(st, t);
+            const ms = getTopicMasterySummary(st, t);
+            const badgeCls = ms.level === "weak" ? "is-ahead-risk" : ms.level === "mid" ? "is-unlearned" : ms.level === "strong" ? "is-learned" : "is-borderline";
+            const badgeTxt = ms.level === "weak"
+              ? tr("s1TlBadgeWeak", ms.minScore, ms.reinforceCount)
+              : ms.level === "mid"
+                ? tr("s1TlBadgeMid", ms.reinforceCount)
+                : ms.level === "strong"
+                  ? tr("s1TlBadgeStrong")
+                  : tr("s1TlBadgeUnrated");
+            const totalQ = (t.subpoints || []).reduce((a, s) => a + (s.examples?.length || 0) + (s.exercises?.length || 0) + (s.mc?.length || 0), 0);
+            const primaryTitle = isEnUi ? t.name_emi : uiZh(t.name_cmi);
+            const secondaryTitle = isEnUi ? "" : t.name_emi;
+            const hasSel = (t.subpoints || []).some(sp => state.selectedIds.includes(sp.id));
+            const chipsHtml = (t.subpoints || []).map(sp => {
+              const on = state.selectedIds.includes(sp.id);
+              const hasScore = st?.mastery && Object.prototype.hasOwnProperty.call(st.mastery, sp.id);
+              const sc = hasScore ? st.mastery[sp.id] : null;
+              const scCls = hasScore ? `lvl-${lvl(sc)}` : "t-muted";
+              const spTitle = isEnUi ? sp.name_emi : uiZh(sp.name_cmi);
+              return `<button type="button" class="tl-sp-chip${on ? " is-selected" : ""}" data-tl-sp="${sp.id}" aria-pressed="${on}">
+                <span class="tl-sp-chk" aria-hidden="true">${on ? "✓" : "○"}</span>
+                <span class="tl-sp-name">${esc(spTitle)}</span>
+                ${hasScore ? `<span class="tl-sp-score ${scCls}">${sc}/5</span>` : ""}
+              </button>`;
+            }).join("");
+            return `<article class="tl-item" data-tl-topic="${t.code}" data-tl-date="${esc(lDate)}" data-tl-reinforce="${ms.needsReinforce ? "1" : "0"}">
+              <span class="tl-dot is-${ms.level}" aria-hidden="true"></span>
+              <div class="tl-card${hasSel ? " has-selected" : ""}">
+                <div class="tl-head">
+                  <div class="tl-head-meta">
+                    <span class="tl-date-pill">${esc(lDate || tr("s1LearnedDateUndated"))}</span>
+                    <span class="topic-status-pill ${badgeCls}">${esc(badgeTxt)}</span>
+                  </div>
+                  <div class="tl-head-actions">
+                    ${ms.needsReinforce ? `<button type="button" class="s1-mini-btn is-primary" data-tl-pick-weak="${t.code}">${esc(tr("s1TlPickWeakBtn"))}</button>` : ""}
+                    <button type="button" class="s1-mini-btn" data-tl-open-unit="${t.code}">${esc(tr("s1TlOpenUnitBtn"))}</button>
+                  </div>
+                </div>
+                <div class="tl-title-row">
+                  <span class="tl-title-main">${esc(primaryTitle)}</span>
+                  ${secondaryTitle ? `<span class="tl-title-sub">${esc(secondaryTitle)}</span>` : ""}
+                  ${totalQ > 0 ? `<span class="sp-qcnt-pill">${isEnUi ? `${totalQ} Qs` : uiZh(`${totalQ} 題庫`)}</span>` : ""}
+                </div>
+                <div class="tl-sp-row">${chipsHtml}</div>
+              </div>
+            </article>`;
+          }).join("")}</div>`;
+
+          grid.querySelectorAll("[data-tl-sp]").forEach(btn => btn.addEventListener("click", () => {
+            const spId = btn.dataset.tlSp;
+            const on = state.selectedIds.includes(spId);
+            if (on) state.selectedIds = state.selectedIds.filter(id => id !== spId);
+            else state.selectedIds.push(spId);
+            const nextOn = !on;
+            btn.classList.toggle("is-selected", nextOn);
+            btn.setAttribute("aria-pressed", String(nextOn));
+            const chk = btn.querySelector(".tl-sp-chk");
+            if (chk) chk.textContent = nextOn ? "✓" : "○";
+            const card = btn.closest(".tl-card");
+            if (card) card.classList.toggle("has-selected", card.querySelectorAll("[data-tl-sp].is-selected").length > 0);
+            updateSelectionFooter();
+          }));
+          grid.querySelectorAll("[data-tl-pick-weak]").forEach(btn => btn.addEventListener("click", () => {
+            const code = btn.dataset.tlPickWeak;
+            const t = topicByCode(code);
+            if (!t) return;
+            const ms = getTopicMasterySummary(st, t);
+            const pick = ms.weakSubpoints.slice(0, 2).map(x => x.id);
+            if (!pick.length) return;
+            state.selectedIds = pick;
+            state.topicCode = code;
+            const tTitle = isEnUi ? t.name_emi : uiZh(t.name_cmi);
+            showToast(tr("s1TlPickedWeakToast", tTitle, pick.length));
+            renderStep1();
+          }));
+          grid.querySelectorAll("[data-tl-open-unit]").forEach(btn => btn.addEventListener("click", () => {
+            state.topicCode = btn.dataset.tlOpenUnit;
+            state.step1View = "unit";
+            renderStep1();
+          }));
+        }
+        wireSubpointActions(st);
+        updateSelectionFooter();
+        return;
+      }
+
       // Path B.5: Other Topics picker (school-custom / early-taught / deferred off-grade units)
       if (state.otherPickerOpen) {
         const unlearnedList = getUnlearnedTopicsForStudent(st, state.moduleFilter).sort((a, b) => (a.year_num || 6) - (b.year_num || 6));
@@ -13335,6 +13949,7 @@ html[data-theme="dark"] .s1-empty-card {
           if (metaRow) metaRow.classList.add("hidden");
           if (aheadBanner) aheadBanner.classList.add("hidden");
           if (weakBar) weakBar.classList.add("hidden");
+          if (tlBar) { tlBar.classList.add("hidden"); tlBar.innerHTML = ""; }
           if (drawerWrap) { drawerWrap.classList.add("hidden"); drawerWrap.innerHTML = ""; }
           grid.classList.add("hidden");
 
@@ -13405,6 +14020,7 @@ html[data-theme="dark"] .s1-empty-card {
       if (unitCtrl) unitCtrl.classList.remove("hidden");
       if (metaRow) metaRow.classList.remove("hidden");
       if (weakBar) weakBar.classList.add("hidden");
+      if (tlBar) { tlBar.classList.add("hidden"); tlBar.innerHTML = ""; }
       if (otherPanel) { otherPanel.classList.add("hidden"); otherPanel.innerHTML = ""; }
       grid.classList.remove("hidden");
 
@@ -19127,6 +19743,8 @@ Exact JSON schema:
         const enrolled = getStudentModules(stObj);
         state.moduleFilter = (modFromTopic && enrolled.includes(modFromTopic)) ? modFromTopic : enrolled[0];
         state.step1View = "unit";
+        state.learnedSortOrder = "desc";
+        state.learnedFilter = "all";
         state.topicSearch = "";
         state.otherPickerOpen = false;
         state.otherGradeFilter = "ALL";
