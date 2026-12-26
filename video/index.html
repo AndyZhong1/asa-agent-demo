@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 分鐘演示視頻專頁 · OC-SS-1135 | 知星數理 AstraSight Academy</title>
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --card: #ffffff;
+      --card-sub: #faf8f3;
+      --border: #dcd7cb;
+      --ink: #14201b;
+      --muted: #52615b;
+      --brand: #0f5241;
+      --brand-hover: #0a3c2f;
+      --brand-ink: #ffffff;
+      --brand-soft: #e6f1ec;
+      --brand-border: #b9d6ca;
+      --grid-line: rgba(20, 32, 27, 0.04);
+      --shadow: 0 2px 10px rgba(10, 60, 47, 0.06);
+      --radius: 14px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f1613;
+      --card: #18231e;
+      --card-sub: #1e2c26;
+      --border: #2a3b34;
+      --ink: #edf4f0;
+      --muted: #9eb2a8;
+      --brand: #10b981;
+      --brand-hover: #34d399;
+      --brand-ink: #071912;
+      --brand-soft: rgba(16, 185, 129, 0.14);
+      --brand-border: rgba(52, 211, 153, 0.35);
+      --grid-line: rgba(237, 244, 240, 0.03);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar-accent { height: 3px; background: var(--brand); }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", "PMingLiU", serif;
+      font-weight: 700;
+      font-size: 19px;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .hero h1 {
+      margin: 10px 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .stage {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .player-wrap {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0d4a3a 0%, #155c49 60%, #1b6b56 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+    }
+    .player-wrap iframe,
+    .player-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .play-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .stage-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .stage-note {
+      max-width: 560px;
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(235, 246, 241, 0.9);
+    }
+    .cta-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border: 1px solid var(--brand);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0d4a3a;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .btn-ghost-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .outline-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .outline-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 23px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .time {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-accent"></div>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="https://andyzhong1.github.io/asa-agent-demo/">
+        <span class="mark">知</span>
+        <div>
+          <div class="brand-title">知星數理 · AstraSight Academy</div>
+          <div class="brand-sub">OC-SS-1135 · 3 分鐘演示視頻專頁</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge">v7.3 · Live</span>
+        <button id="themeToggle" type="button" class="theme-btn">深 / 淺色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">「智賦香江」AI Agent Challenge 2026 · 公開賽道學生組</span>
+      <h1>ASA-Agent 3 分鐘 1080p 實機演示視頻</h1>
+      <p>本頁為提案簡報（OC-SS-1135）二維碼直達入口。視頻上傳後將於此處直接播放，亦可在等待期間立即進入線上可運行互動工作台親自實測。</p>
+    </section>
+
+    <section class="stage" aria-label="演示視頻播放器">
+      <div id="playerWrap" class="player-wrap">
+        <div class="play-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="7 4 20 12 7 20 7 4"></polygon>
+          </svg>
+        </div>
+        <h2 class="stage-title">3 分鐘實機演示視頻 · 隨正式提交同步上線</h2>
+        <p class="stage-note">目前正在完成最後錄屏與字幕核對；評審團可先行體驗已上線的 v7.3 互動工作台（統一體驗帳號一鍵登入，零密鑰配置）或瀏覽 33 單元公開課綱總覽。</p>
+        <div class="cta-row">
+          <a class="btn btn-ghost-light" href="https://andyzhong1.github.io/asa-agent-demo/">立即體驗線上工作台 →</a>
+          <a class="btn btn-ghost-outline" href="https://andyzhong1.github.io/asa-agent-demo/topics/">瀏覽 33 單元課綱總覽</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="outline-grid" aria-label="演示視頻內容結構">
+      <article class="card">
+        <span class="time">0:00 – 0:55</span>
+        <h3>Step 1 · 統一登入與學情防超綱</h3>
+        <p>導師體驗帳號進入純淨工作台（零 API 干擾），單生沉浸鎖定、選科綁定、香港五校共識進度四態及標紅弱點。</p>
+      </article>
+      <article class="card">
+        <span class="time">0:55 – 2:00</span>
+        <h3>Step 2 · 90 分鐘講義與零亂碼渲染</h3>
+        <p>上傳 ≤100 MB 圖片/PDF/Word 本機脫敏解析、3 路並行生成、0-Token 雙語與師生版瞬切、越獄正則攔截與四層零 Raw LaTeX 引擎。</p>
+      </article>
+      <article class="card">
+        <span class="time">2:00 – 3:00</span>
+        <h3>Step 3 · 15 題作業、驗算與 PDPO 報告</h3>
+        <p>Qwen3.8-Max 多模態獨立數學驗算、單題換數/換題、助教審核鎖及脫敏家長進度報告與 WhatsApp 話術複製。</p>
+      </article>
+    </section>
+
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="https://andyzhong1.github.io/asa-agent-demo/">打開 ASA-Agent 工作台</a>
+      <a class="btn btn-secondary" href="https://andyzhong1.github.io/asa-agent-demo/topics/">查看 /topics/ 33 單元審閱頁</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>AstraSight Academy（知星數理）· 參賽編號 OC-SS-1135</span>
+    <span>聯絡：andyzhong3335@gmail.com</span>
+  </footer>
+
+  <script>
+    // ===== 錄完視頻後只需在此填入 1 行嵌入連結並推送，Deck 二維碼即自動播放正式視頻 =====
+    // 例：YouTube 不公開 -> "https://www.youtube.com/embed/XXXXXXXXXXX"
+    // 例：Google Drive -> "https://drive.google.com/file/d/FILE_ID/preview"
+    // 例：MP4 直連 -> "https://.../asa-demo-3min.mp4"
+    const VIDEO_EMBED_URL = "";
+
+    (function () {
+      const root = document.documentElement;
+      const KEY = "asa_theme_mode_v1";
+      const applyTheme = (mode) => {
+        const dark = mode === "dark" || (mode === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+      };
+      try { applyTheme(localStorage.getItem(KEY) || "light"); } catch { applyTheme("light"); }
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(KEY, next); } catch {}
+      });
+
+      const url = VIDEO_EMBED_URL.trim();
+      if (url) {
+        const wrap = document.getElementById("playerWrap");
+        if (/\.(mp4|webm)(\?.*)?$/i.test(url)) {
+          wrap.innerHTML = `<video src="${url.replace(/"/g, "&quot;")}" controls playsinline></video>`;
+        } else {
+          wrap.innerHTML = `<iframe src="${url.replace(/"/g, "&quot;")}" title="ASA-Agent 3 分鐘演示視頻" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
