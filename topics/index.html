@@ -386,7 +386,7 @@
         <div>
           <h1>HKDSE 數學 33 單元 · 70 個 L3 Tabs 總覽</h1>
           <p>
-            數據同步自 ASA Demo（含 OpenCode v2 已入庫 <code>S4_MATH_QUAD</code> 7 L3 / 23 L4 / 230 題 + 15 綜合題）與香港 5 校共識授課年級表。點擊矩陣數字格、模組或年級即可即時篩選。
+            收錄香港 HKDSE 數學 33 個單元（必修 16、M1 9、M2 8）與常見教學年級參考；現已入庫 300 道已校驗題目（一元二次方程 230 題、對數函數 70 題）。點擊矩陣數字格、模組或年級即可即時篩選。
           </p>
         </div>
         <div class="page-head-actions">
@@ -410,7 +410,7 @@
       <div class="card">
         <div class="kpi-label">L4 微技能點 &amp; 題庫</div>
         <div class="kpi-val">23 / 300</div>
-        <div class="kpi-sub">OpenCode QUAD 230 + LOG 70</div>
+        <div class="kpi-sub">一元二次 230 題 · 對數 70 題</div>
       </div>
       <div class="card">
         <div class="kpi-label">跨年級 / 高危提醒</div>
@@ -450,7 +450,7 @@
       <ul class="checkpoint-list">
         <li><strong>跨年級邊界單元（6 個）</strong>：<code>S5_MATH_CIRCLE</code>（圓基本性質，S4–S5）、<code>S5_MATH_VAR</code>（變分，S4–S5）、<code>S5_MATH_INEQ</code>（線性規劃，S5–S6）、<code>M1_INT</code>（S5–S6）、<code>M2_LIMITS_DIFF</code>（S4–S5）、<code>M2_MATRIX</code>（S5–S6）。</li>
         <li><strong>單元內包含高一階 Tab</strong>：<code>S4_MATH_QUAD</code> 的 <code>QUAD-07</code>（二次不等式，<code>S5-T1</code>）及 <code>S4_MATH_FUNC</code> 的 <code>FUNC-03</code>（函數圖像變換，<code>S5-T1</code>）現掛於 S4 單元下，可視需要拆為獨立 S5 單元。</li>
-        <li><strong>M1 / M2 暫僅 1–2 個 L3 Tab</strong>：目前 17 個 M1/M2 單元屬骨架層（Live AI 即時出題），待 OpenCode 完成 <code>S4_MATH_QUAD</code> 後可按四層規格擴充細拆。</li>
+        <li><strong>M1 / M2 暫僅 1–2 個 L3 Tab</strong>：目前 17 個 M1/M2 單元支援即時編排，正按單元陸續擴充已校驗題庫。</li>
       </ul>
     </section>
 
@@ -465,7 +465,7 @@
 
     <div class="meta-row">
       <span id="resultCount"></span>
-      <span><span class="legend-ok">★ OpenCode v2 題庫</span> · <strong>● 人工校驗題庫</strong> · <span class="legend-ai">✦ AI 即時出題</span></span>
+      <span><span class="legend-ok">★ 完整細分題庫</span> · <strong>● 已校驗題庫</strong> · <span class="legend-ai">✦ 支援即時編排</span></span>
     </div>
 
     <section id="topicList" class="topic-list"></section>
@@ -557,13 +557,13 @@
     function bankBadge(t) {
       if (t.bank === "opencode_v2") {
         const q = t.subpoints.reduce((a, s) => a + s.q_count, 0);
-        return `<span class="badge is-ok">★ OpenCode v2 · ${q} 題 + ${t.integrated_count} 綜合</span>`;
+        return `<span class="badge is-ok">★ 完整細分題庫 · ${q} 題 + ${t.integrated_count} 綜合</span>`;
       }
       if (t.bank === "verified_kb") {
         const q = t.subpoints.reduce((a, s) => a + s.q_count, 0);
         return `<span class="badge">● 已校驗題庫 · ${q} 題</span>`;
       }
-      return `<span class="badge is-ai">✦ AI 即時出題</span>`;
+      return `<span class="badge is-ai">✦ 支援即時編排</span>`;
     }
 
     function renderList() {
