@@ -15466,10 +15466,10 @@ html[data-theme="dark"] .s1-empty-card {
       s = s.replace(/\\(log|ln|lg|sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|lim|max|min|det|gcd|lcm|mod|deg|arg|exp)\b/g, "$1");
       // 3. Convert roots, binomials, operators, geometry symbols, arrows, and Greek letters BEFORE fractions
       for (let k = 0; k < 3; k++) {
-        const next = s.replace(/\\sqrt\[3\]\{([^{}]+)\}/g, "∛($1)")
-                      .replace(/\\sqrt\[4\]\{([^{}]+)\}/g, "∜($1)")
-                      .replace(/\\sqrt\[([^\[\]]+)\]\{([^{}]+)\}/g, "^($1)√($2)")
-                      .replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
+        const next = s.replace(/(?:\\sqrt|√)\[3\]\{([^{}]+)\}/g, "∛($1)")
+                      .replace(/(?:\\sqrt|√)\[4\]\{([^{}]+)\}/g, "∜($1)")
+                      .replace(/(?:\\sqrt|√)\[([^\[\]]+)\]\{([^{}]+)\}/g, "^($1)√($2)")
+                      .replace(/(?:\\sqrt|√)\{([^{}]+)\}/g, "√($1)")
                       .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, "√($1)");
         if (next === s) break;
         s = next;
@@ -16417,12 +16417,13 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
       const imgClause = imgs.length > 0 ? "\nUploaded reference page image(s) are attached; inspect any diagrams, graphs, equations, or domain constraints shown in the image(s) when verifying mathematical accuracy." : "";
       const sys = `You are an independent strict HKDSE Mathematics verifier at AstraSight Academy.
 Independently solve EVERY example, quick_practice, and drill from scratch.
-Flag ok=false if there is ANY real mathematical error: wrong final answer, wrong algebraic simplification (e.g. (log 2 + 2)/(2 log 2) = 1/2 + 1/log 2, NOT 1 + 1/log 2), wrong factorisation, numerical answer off by > 0.2% (e.g. 349.5 vs 348.7), impossible geometric data (e.g. two angles subtending the same arc given unequal values), M2 cross product claimed to be a scalar instead of a 3D vector, wrong inequality sign, wrong log domain check (checking log(x)>0 instead of x>0), or self-talk/contradiction text ("but wait", "contradiction", "data inconsistent"). Minor wording differences are ok=true. Do NOT assume steps are missing if all steps are provided.${imgClause}
+Flag ok=false if there is ANY real mathematical error: wrong final answer, wrong algebraic simplification (e.g. (log 2 + 2)/(2 log 2) = 1/2 + 1/log 2, NOT 1 + 1/log 2), wrong factorisation, numerical answer off by > 0.2% (e.g. 349.5 vs 348.7), impossible geometric data (e.g. two angles subtending the same arc given unequal values), M2 cross product claimed to be a scalar instead of a 3D vector, wrong inequality sign, wrong log domain check (checking log(x)>0 instead of x>0), or self-talk/contradiction text ("but wait", "contradiction", "data inconsistent"). Minor wording differences are ok=true. Do NOT assume steps are missing if all steps are provided.
+COMPACT OUTPUT RULE: When ok=true, ALWAYS set "reason": "" (empty string). ONLY write a brief <= 18-word reason when ok=false.${imgClause}
 Output VALID JSON ONLY: {"examples":[{"id":"","ok":true,"reason":""}],"quick_practices":[{"id":"","ok":true,"reason":""}],"drills":[{"id":"","ok":true,"reason":""}]}`;
       const res = await requestLiveJson({
         sys, userText: JSON.stringify({ examples: compactEx, quick_practices: compactQp, drills: compactDr }),
         imageDataUrls: imgs, maxTokens: 3200, temperature: 0.1, enableThinking: false,
-        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 65000, traceAction: "math_verify_notes"
+        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 75000, traceAction: "math_verify_notes"
       });
       const data = res.data || {};
       const examplesMap = new Map((Array.isArray(data.examples) ? data.examples : []).map(x => [String(x.id || ""), x]));
@@ -16449,12 +16450,13 @@ Output VALID JSON ONLY: {"examples":[{"id":"","ok":true,"reason":""}],"quick_pra
       const sys = `You are an independent strict HKDSE Mathematics verifier at AstraSight Academy.
 Independently solve EVERY MC and short question from scratch!
 For MC: verify (a) the exact computed value equals opts[ansIdx] verbatim, (b) all 4 options are distinct with a UNIQUE valid answer (reject ambiguous questions with 2 valid options such as both 60° and 120°), (c) exp has ZERO self-contradiction or CoT leak. If another option index IS exact, set corrected_ansIdx (0..3) and ok=false; if NO option is exact or question is ambiguous, set corrected_ansIdx=null and ok=false.
-For short questions: flag ok=false for ANY genuine arithmetic/algebra/simplification error (e.g. (log 2 + 2)/(2 log 2) ≠ 1 + 1/log 2), numerical rounding error > 0.2% (e.g. 349.5 vs 348.7), M2 cross product treated as a scalar instead of a 3D vector, or wrong domain/rejection check. Only judge steps actually present — never invent missing steps.${imgClause}
+For short questions: flag ok=false for ANY genuine arithmetic/algebra/simplification error (e.g. (log 2 + 2)/(2 log 2) ≠ 1 + 1/log 2), numerical rounding error > 0.2% (e.g. 349.5 vs 348.7), M2 cross product treated as a scalar instead of a 3D vector, or wrong domain/rejection check. Only judge steps actually present — never invent missing steps.
+COMPACT OUTPUT RULE: When ok=true, ALWAYS set "reason": "" (empty string). ONLY write a brief <= 18-word reason when ok=false.${imgClause}
 Output VALID JSON ONLY: {"mc":[{"id":"","ok":true,"corrected_ansIdx":null,"reason":""}],"short":[{"id":"","ok":true,"reason":""}]}`;
       const res = await requestLiveJson({
         sys, userText: JSON.stringify({ mc: compactMc, short: compactSh }),
         imageDataUrls: imgs, maxTokens: 3000, temperature: 0.1, enableThinking: false,
-        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 65000, traceAction: "math_verify_hw"
+        modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 75000, traceAction: "math_verify_hw"
       });
       const data = res.data || {};
       const mcMap = new Map((Array.isArray(data.mc) ? data.mc : []).map(x => [String(x.id || ""), x]));
@@ -16638,12 +16640,7 @@ Exact JSON schema (KEEP THIS EXACT FIELD ORDER: exp BEFORE opts & ansIdx):
     }
   ]
 }`;
-        const sysShort = `${sysCommon}
-Generate EXACTLY 9 original HKDSE Paper 1 Section A2 / Section B / Grade 5* short-to-structured questions (marks 4-7 each, verified arithmetic & rejected roots). Use FRESH equations different from avoid_lesson_questions and different from each other.
-Ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps".
-For leading-coefficient restrictions (k ≠ 0), include the complete combined range in the final [1A] step row.
-For right-triangle or geometry word problems, keep "trap" focused on rejecting non-positive lengths (rej.) and writing units (do NOT add redundant triangle-inequality remarks when Pythagoras already holds).
-Exact JSON schema:
+        const shortSchema = `Exact JSON schema:
 {
   "practiceItems": [
     {
@@ -16657,11 +16654,23 @@ Exact JSON schema:
       "trap": {"cmi":"","emi":""}
     }
   ]
-}
-Requirements: EXACTLY 9 DISTINCT questions progressing from solid Sec A2 to Sec B multi-step and 2–3 Grade 5*/5** challenge problems.`;
+}`;
+        const sysShortA = `${sysCommon}
+Generate Part A (FIRST 5 original HKDSE Paper 1 Section A2 / early Section B short questions, marks 4-6 each, concise 4-7 steps, verified arithmetic & rejected roots). Use FRESH equations different from avoid_lesson_questions.
+Ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps". For leading-coefficient restrictions (k ≠ 0), include the complete combined range in the final [1A] step row.
+For right-triangle or geometry word problems, keep "trap" focused on rejecting non-positive lengths (rej.) and writing units (do NOT add redundant triangle-inequality remarks when Pythagoras already holds).
+${shortSchema}
+Requirements: EXACTLY 5 DISTINCT questions (Q1–Q5 solid Sec A2 to early Sec B).`;
+        const sysShortB = `${sysCommon}
+Generate Part B (SECOND 4 original HKDSE Paper 1 Section B & Grade 5*/5** structured challenge questions, marks 5-7 each, concise 5-8 steps, verified arithmetic & rejected roots). Use DIFFERENT scenarios and equations from standard introductory questions and from avoid_lesson_questions.
+Ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps". For leading-coefficient restrictions (k ≠ 0), include the complete combined range in the final [1A] step row.
+${shortSchema}
+Requirements: EXACTLY 4 DISTINCT challenging questions (Q6–Q7 Sec B parameter/domain traps, Q8–Q9 Grade 5*/5** cross-skill synthesis).`;
         jobs.push(requestLiveJson({ sys: sysMC, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 4800, temperature: 0.35, enableThinking: false, traceAction: "hw_mc" }));
-        jobs.push(requestLiveJson({ sys: sysShort, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 7400, temperature: 0.35, enableThinking: false, traceAction: "hw_short" }));
+        jobs.push(requestLiveJson({ sys: sysShortA, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5400, temperature: 0.35, enableThinking: false, traceAction: "hw_short_a" }));
+        jobs.push(requestLiveJson({ sys: sysShortB, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5400, temperature: 0.4, enableThinking: false, traceAction: "hw_short_b" }));
       } else {
+        jobs.push(Promise.resolve({ skipped: true }));
         jobs.push(Promise.resolve({ skipped: true }));
         jobs.push(Promise.resolve({ skipped: true }));
       }
@@ -16689,13 +16698,27 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         traceAction: "parent_report"
       }));
 
-      let [rMC, rShort, rRpt] = await Promise.allSettled(jobs);
+      let [rMC, rShortA, rShortB, rRpt] = await Promise.allSettled(jobs);
       // Auto-retry hw_mc once if truncated/failed when topic has no local MC bank (e.g. M1/M2)
       if (!existingItems && rMC.status === "rejected" && !sps.some(s => (s.mc || []).length > 0)) {
         try {
           const retryMc = await requestLiveJson({ sys: sysMC, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5200, temperature: 0.3, enableThinking: false, traceAction: "hw_mc_retry" });
           rMC = { status: "fulfilled", value: retryMc };
         } catch {}
+      }
+      // Merge 5+4 split short-question batches into a unified rShort result
+      let rShort;
+      if (existingItems) {
+        rShort = { status: "fulfilled", value: { skipped: true } };
+      } else {
+        const mergedPr = [];
+        if (rShortA.status === "fulfilled" && Array.isArray(rShortA.value?.data?.practiceItems)) mergedPr.push(...rShortA.value.data.practiceItems.slice(0, 5));
+        if (rShortB.status === "fulfilled" && Array.isArray(rShortB.value?.data?.practiceItems)) mergedPr.push(...rShortB.value.data.practiceItems.slice(0, 4));
+        if (mergedPr.length) {
+          rShort = { status: "fulfilled", value: { data: { practiceItems: mergedPr } } };
+        } else {
+          rShort = rShortA.status === "rejected" ? rShortA : rShortB;
+        }
       }
       return { rMC, rShort, rRpt };
     }
