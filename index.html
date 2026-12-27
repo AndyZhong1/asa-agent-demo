@@ -10689,9 +10689,9 @@ html[data-theme="dark"] .s1-empty-card {
     }
 
     const MODULE_META = {
-      CP: { code: "CP", topbar: "HKDSE MATHEMATICS (COMPULSORY PART)", courseZh: "HKDSE 數學（必修部分）", courseEn: "HKDSE Mathematics (Compulsory Part)", labelZh: "必修 CP", labelEn: "Compulsory CP" },
-      M1: { code: "M1", topbar: "HKDSE MATHEMATICS (EXTENDED PART · MODULE 1)", courseZh: "HKDSE 數學（延伸單元一 M1）", courseEn: "HKDSE Mathematics (Module 1: Calculus & Statistics)", labelZh: "M1", labelEn: "M1" },
-      M2: { code: "M2", topbar: "HKDSE MATHEMATICS (EXTENDED PART · MODULE 2)", courseZh: "HKDSE 數學（延伸單元二 M2）", courseEn: "HKDSE Mathematics (Module 2: Algebra & Calculus)", labelZh: "M2", labelEn: "M2" }
+      CP: { code: "CP", topbar: "HKDSE MATHEMATICS (COMPULSORY PART)", topbarZh: "香港中學文憑數學科（必修部分）", courseZh: "HKDSE 數學（必修部分）", courseEn: "HKDSE Mathematics (Compulsory Part)", labelZh: "必修 CP", labelEn: "Compulsory CP" },
+      M1: { code: "M1", topbar: "HKDSE MATHEMATICS (EXTENDED PART · MODULE 1)", topbarZh: "香港中學文憑數學科（延伸部分單元一）", courseZh: "HKDSE 數學（延伸單元一 M1）", courseEn: "HKDSE Mathematics (Module 1: Calculus & Statistics)", labelZh: "M1", labelEn: "M1" },
+      M2: { code: "M2", topbar: "HKDSE MATHEMATICS (EXTENDED PART · MODULE 2)", topbarZh: "香港中學文憑數學科（延伸部分單元二）", courseZh: "HKDSE 數學（延伸單元二 M2）", courseEn: "HKDSE Mathematics (Module 2: Algebra & Calculus)", labelZh: "M2", labelEn: "M2" }
     };
     const getPlanModuleMeta = (planObj) => {
       const codes = (planObj && planObj.topicCodes) || [state.topicCode];
@@ -10808,7 +10808,7 @@ html[data-theme="dark"] .s1-empty-card {
       "頭":"头","頻":"频","題":"题","類":"类","顯":"显","餘":"余","饋":"馈","驗":"验","驟":"骤","體":"体",
       "麼":"么","黃":"黄","點":"点","裏":"里","隻":"只",
       "勞":"劳","產":"产","處":"处","節":"节","週":"周","遠":"远","閉":"闭","測":"测","歡":"欢","據":"据","捲":"卷","該":"该",
-      "篩":"筛","尋":"寻","輯":"辑","疊":"叠","擴":"扩","歸":"归","納":"纳","恆":"恒","軌":"轨","跡":"迹","陣":"阵","圓":"圆","區":"区","貝":"贝","葉":"叶","濾":"滤","冊":"册","簽":"签","危":"危","搜":"搜","聚":"聚"
+      "篩":"筛","尋":"寻","輯":"辑","疊":"叠","擴":"扩","歸":"归","納":"纳","恆":"恒","軌":"轨","跡":"迹","陣":"阵","圓":"圆","區":"区","貝":"贝","葉":"叶","濾":"滤","冊":"册","簽":"签","危":"危","搜":"搜","聚":"聚","獻":"献","憑":"凭","溫":"温","觀":"观"
     };
     // Keep non-converting proper nouns safe (extendable if needed)
     const T2S_PHRASE_RE = new RegExp(T2S_PHRASES.map(([a]) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
@@ -15861,9 +15861,14 @@ html[data-theme="dark"] .s1-empty-card {
             const cjk = printTxt.match(/[\u4e00-\u9fff]+/g) || [];
             if (cjk.length) { anomalies.push("emiCjkLeak"); details.cjkSample = cjk.slice(0, 6); }
           }
+          const checkCmi = (isNotes && state.moi === "CMI") || (!isNotes && state.booklet !== "parent" && state.moi === "CMI");
+          if (checkCmi) {
+            const enChrome = printTxt.match(/\b(?:Part\s+[1-4AB]|Example\s+\d|Quick Practice|Warm-up|Core Concepts|Practice Drill|Solution|Answer\.|Remarks|TEACHING NOTES|LESSON NOTES|COMPILED\s*&\s*PRESENTED BY|HOMEWORK|MARKING SCHEME|Paper Structure|Quick Answers|Multiple Choice|Short Questions)\b|\(\d+\s*marks?\)/g) || [];
+            if (enChrome.length) { anomalies.push("cmiEnglishChromeLeak"); details.enChromeSample = enChrome.slice(0, 6); }
+          }
           if (isNotes && state.edition === "student") {
             const leakNodes = root.querySelectorAll(".ans-blank, .self-check-box, .ans-line, .rm-head, .rm-body").length;
-            if (leakNodes > 0 || /\[[1-3][MA]\]|Answer\.|Remarks/.test(printTxt)) {
+            if (leakNodes > 0 || /\[[1-3][MA]\]|Answer\.|Remarks|答案：|題解|题解|注意事項|注意事项|易錯陷阱|易错陷阱/.test(printTxt)) {
               anomalies.push("studentLeak"); details.leakNodes = leakNodes;
             }
           }
@@ -17158,10 +17163,10 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         <text x="182" y="30" font-size="11" fill="#0f5241" font-family="Times New Roman">x = h</text>
         <text x="292" y="126" font-size="11.5" font-style="italic" font-family="Times New Roman">x</text>
         <text x="85" y="21" font-size="11.5" font-style="italic" font-family="Times New Roman">y</text></svg>`;
-      if (kind === "quad_line") return `<svg viewBox="0 0 360 124" style="width:100%;max-width:440px;display:block;margin:8px auto 0;" role="img" aria-label="Line and parabola intersection cases">
-        <g transform="translate(0,0)"><path d="M 22 22 Q 58 122 94 22" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="68" x2="104" y2="44" stroke="#0f5241" stroke-width="1.6"/><circle cx="34" cy="62" r="2.8" fill="#0f5241"/><circle cx="80" cy="50" r="2.8" fill="#0f5241"/><text x="58" y="108" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">Δ &gt; 0 (2 pts)</text></g>
-        <g transform="translate(122,0)"><path d="M 22 22 Q 58 122 94 22" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="72" x2="104" y2="72" stroke="#0f5241" stroke-width="1.6"/><circle cx="58" cy="72" r="2.8" fill="#0f5241"/><text x="58" y="108" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">Δ = 0 (tangent)</text></g>
-        <g transform="translate(244,0)"><path d="M 22 18 Q 58 112 94 18" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="86" x2="104" y2="78" stroke="#b42318" stroke-width="1.6" stroke-dasharray="3,2"/><text x="58" y="108" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">Δ &lt; 0 (miss)</text></g></svg>`;
+      if (kind === "quad_line") return `<svg viewBox="0 0 360 124" style="width:100%;max-width:440px;display:block;margin:8px auto 0;" role="img" aria-label="${t("直線與拋物線交點情況", "Line and parabola intersection cases")}">
+        <g transform="translate(0,0)"><path d="M 22 22 Q 58 122 94 22" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="68" x2="104" y2="44" stroke="#0f5241" stroke-width="1.6"/><circle cx="34" cy="62" r="2.8" fill="#0f5241"/><circle cx="80" cy="50" r="2.8" fill="#0f5241"/><text x="58" y="108" text-anchor="middle" font-size="11" font-weight="700" font-family="Times New Roman, Noto Serif TC">${t("Δ > 0（兩交點）", "Δ > 0 (2 pts)")}</text></g>
+        <g transform="translate(122,0)"><path d="M 22 22 Q 58 122 94 22" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="72" x2="104" y2="72" stroke="#0f5241" stroke-width="1.6"/><circle cx="58" cy="72" r="2.8" fill="#0f5241"/><text x="58" y="108" text-anchor="middle" font-size="11" font-weight="700" font-family="Times New Roman, Noto Serif TC">${t("Δ = 0（相切）", "Δ = 0 (tangent)")}</text></g>
+        <g transform="translate(244,0)"><path d="M 22 18 Q 58 112 94 18" fill="none" stroke="#111" stroke-width="1.7"/><line x1="12" y1="86" x2="104" y2="78" stroke="#b42318" stroke-width="1.6" stroke-dasharray="3,2"/><text x="58" y="108" text-anchor="middle" font-size="11" font-weight="700" font-family="Times New Roman, Noto Serif TC">${t("Δ < 0（無交點）", "Δ < 0 (miss)")}</text></g></svg>`;
       if (kind === "quad_ineq") return `<svg viewBox="0 0 320 120" style="width:290px;max-width:100%;display:block;margin:8px auto 0;" role="img" aria-label="Quadratic inequality sign sketch">
         <defs><marker id="arQI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#111"/></marker></defs>
         <line x1="20" y1="68" x2="300" y2="68" stroke="#111" stroke-width="1.2" marker-end="url(#arQI)"/>
@@ -17392,7 +17397,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         <line x1="188" y1="54" x2="188" y2="138" stroke="#666" stroke-width=".9" stroke-dasharray="3,3"/><line x1="60" y1="54" x2="188" y2="54" stroke="#666" stroke-width=".9" stroke-dasharray="3,3"/>
         <text x="266" y="153" font-size="12" font-style="italic" font-family="Times New Roman">x</text><text x="67" y="21" font-size="12" font-style="italic" font-family="Times New Roman">log₂ y</text>
         <text x="46" y="151" font-size="12" font-family="Times New Roman">O</text><text x="14" y="113" font-size="12" font-family="Times New Roman">(0, 3)</text><text x="196" y="70" font-size="12" font-family="Times New Roman" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">(2, 7)</text>
-        <text x="118" y="98" font-size="12" font-family="Times New Roman">slope = log₂ b</text></svg>`;
+        <text x="118" y="98" font-size="12" font-family="Times New Roman, Noto Serif TC">${state.moi === "EMI" ? "slope = log₂ b" : zhText("斜率 = log₂ b")}</text></svg>`;
       const g = (tx, path, dots, label) => `<g transform="translate(${tx},0)"><line x1="10" y1="82" x2="106" y2="82" stroke="#111" stroke-width="1.1" marker-end="url(#arQ)"/><path d="${path}" fill="none" stroke="#111" stroke-width="1.7"/>${dots}<text x="102" y="96" font-size="12" font-style="italic" font-family="Times New Roman">x</text><text x="58" y="116" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman">${label}</text></g>`;
       return `<svg viewBox="0 0 360 126" style="width:100%;max-width:440px;display:block;margin:8px auto 0;" role="img" aria-label="${esc(quadAria)}">
         <defs><marker id="arQ" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#111"/></marker></defs>
@@ -17405,19 +17410,22 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
 
     function coverSheet(o) {
       const isEn = Boolean(o.enOnly);
+      const isZhOnly = Boolean(o.zhOnly);
       const draftLabel = isEn ? "DRAFT · PENDING REVIEW" : zhText("草稿 · 待助教審核");
-      const teamName = isEn ? "AstraSight Academy" : zhText("知星數理　AstraSight Academy");
+      const teamName = isEn ? "AstraSight Academy" : isZhOnly ? zhText("知星數理") : zhText("知星數理　AstraSight Academy");
       const stNameTxt = isEn ? (o.st.en_name || o.st.masked_name || o.st.name) : zhText(o.st.name);
       const stGradeTxt = isEn ? (o.st.grade_en || o.st.grade) : zhText(o.st.grade);
       const stRow = isEn
         ? `<tr><td class="l" style="width:40%;"><strong>Name:</strong> ${esc(stNameTxt)}</td><td class="l" style="width:32%;"><strong>Year:</strong> ${esc(stGradeTxt)}</td><td class="l"><strong>ID:</strong> ${o.st.id}</td></tr>`
-        : `<tr><td class="l" style="width:38%;"><strong>${zhText("Name 姓名：")}</strong>${esc(stNameTxt)}</td><td class="l" style="width:30%;"><strong>${zhText("Class 班別：")}</strong>${esc(stGradeTxt)}</td><td class="l"><strong>${zhText("ID 學號：")}</strong>${o.st.id}</td></tr>`;
+        : isZhOnly
+          ? `<tr><td class="l" style="width:38%;"><strong>${zhText("姓名：")}</strong>${esc(stNameTxt)}</td><td class="l" style="width:30%;"><strong>${zhText("班別：")}</strong>${esc(stGradeTxt)}</td><td class="l"><strong>${zhText("學號：")}</strong>${o.st.id}</td></tr>`
+          : `<tr><td class="l" style="width:38%;"><strong>${zhText("Name 姓名：")}</strong>${esc(stNameTxt)}</td><td class="l" style="width:30%;"><strong>${zhText("Class 班別：")}</strong>${esc(stGradeTxt)}</td><td class="l"><strong>${zhText("ID 學號：")}</strong>${o.st.id}</td></tr>`;
       return `<div class="a4-paper a4-cover ${o.draft ? "draft-mark" : ""}" ${o.draft ? `data-mark="${draftLabel}"` : ""}>
         <div class="cover-topbar"><span>${esc(o.topbar || "HKDSE MATHEMATICS (COMPULSORY PART)")}</span><span>${o.right}</span></div>
         <div class="cover-hero">
           <div><span class="cover-kicker">${o.kicker}</span></div>
-          <h1 class="cover-title-en">${esc(o.titleEn)}</h1>
-          ${o.titleZh ? `<div class="cover-title-zh">${esc(o.titleZh)}</div>` : ""}
+          ${o.titleEn ? `<h1 class="cover-title-en">${esc(o.titleEn)}</h1>` : ""}
+          ${o.titleZh ? (o.titleEn ? `<div class="cover-title-zh">${esc(o.titleZh)}</div>` : `<h1 class="cover-title-en" style="letter-spacing:2px;">${esc(o.titleZh)}</h1>`) : ""}
           <div class="cover-subtitle">${o.subtitle}</div>
           <div style="font-size:9.8pt;color:#444;margin-top:8px;">${o.scope}</div>
           <div><div class="cover-team"><div class="lbl">${o.teamLbl}</div><div class="name">${teamName}</div></div></div>
@@ -17433,7 +17441,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         ${o.footerHtml || ""}
       </div>`;
     }
-    const footer = (prefix, tag, page) => `<footer class="asa-footer"><span class="id">${prefix}-${tag}-${page}</span><span>${page}</span><span style="font-weight:700;">AstraSight Academy</span></footer>`;
+    const footer = (prefix, tag, page, isZhOnly = false) => `<footer class="asa-footer"><span class="id">${prefix}-${tag}-${page}</span><span>${page}</span><span style="font-weight:700;">${isZhOnly ? zhText("知星數理") : "AstraSight Academy"}</span></footer>`;
     const titleOf = topics => ({ en: topics.map(t => t.name_emi).join(" & "), zh: topics.map(t => zhText(t.name_cmi)).join("、") });
 
     function editorBlock(target, p, moi) {
@@ -17453,12 +17461,15 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
 
     function renderLessonPlan() {
       const plan = activePlan(); if (!plan) return;
-      const moi = state.moi, L = LG(moi), isEmi = L === "emi", teacher = state.edition === "teacher";
+      const moi = state.moi, L = LG(moi), isEmi = L === "emi", isCmi = L === "cmi", teacher = state.edition === "teacher";
       const sps = planSps(plan), topics = plan.topicCodes.map(topicByCode), st = plan.student;
       const _modMeta = getPlanModuleMeta(plan);
       const prefix = `ASA-2026-DSE-MATH-${_modMeta.code}-${plan.subIds[0]}`;
       const moiLabel = moi === "EMI" ? "English" : moi === "CMI" ? zhText("中文") : zhText("中英對照");
       const edLabel = isEmi ? (teacher ? "Teacher's Edition" : "Student Edition") : zhText(teacher ? "教師詳解版" : "學生版");
+      const solLbl = isEmi ? "Solution" : isCmi ? zhText("題解") : zhText("題解 Solution");
+      const ansLbl = isEmi ? "Answer." : isCmi ? zhText("答案：") : zhText("答案 / Answer.");
+      const marksFmt = (m) => isEmi ? `(${m} marks)` : zhText(`（${m} 分）`);
       const T = titleOf(topics);
       const prefs = plan.prefs || parseBriefPrefs(plan.brief);
       const hasFlow = (L === "emi" ? plan.flow?.emi : plan.flow?.cmi)?.length > 0;
@@ -17475,25 +17486,32 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
       if (state.showCover) {
         page++;
         html += coverSheet({
-          topbar: _modMeta.topbar,
+          topbar: isCmi ? zhText(_modMeta.topbarZh) : _modMeta.topbar,
           enOnly: isEmi,
-          right: "TEACHING NOTES",
-          kicker: isEmi ? "LESSON NOTES" : zhText("課堂講義 · LESSON NOTES"),
-          titleEn: T.en,
+          zhOnly: isCmi,
+          right: isCmi ? zhText("課堂講義") : "TEACHING NOTES",
+          kicker: isEmi ? "LESSON NOTES" : isCmi ? zhText("課堂講義") : zhText("課堂講義 · LESSON NOTES"),
+          titleEn: isCmi ? "" : T.en,
           titleZh: isEmi ? "" : `${T.zh}　${zhText("課堂講義")}`,
           subtitle: joinSubtitles(sps, moi),
           scope: isEmi ? `English · ${edLabel} · Version ${plan.version}` : `${moiLabel} ｜ ${edLabel} ｜ ${zhText(`第 ${plan.version} 版`)}`,
-          teamLbl: "COMPILED & PRESENTED BY",
-          ovTitle: isEmi ? "Contents" : zhText("Contents 講義目錄"),
+          teamLbl: isCmi ? zhText("編撰及呈獻") : "COMPILED & PRESENTED BY",
+          ovTitle: isEmi ? "Contents" : isCmi ? zhText("講義目錄") : zhText("Contents 講義目錄"),
           st,
-          footerHtml: footer(prefix, "N", 1),
+          footerHtml: footer(prefix, "N", 1, isCmi),
           rows: isEmi
             ? `<thead><tr><th style="width:16%;">Part</th><th>Content</th><th style="width:28%;">Focus</th></tr></thead><tbody>
                 <tr><td>1</td><td class="l">Warm-up (${warmupItems.length})</td><td>Prerequisite &amp; Bridge</td></tr>
                 <tr><td>2</td><td class="l">Core Concepts &amp; Visual Map</td><td>Formulas &amp; Diagrams</td></tr>
                 <tr><td>3</td><td class="l">${teacher ? "Worked Examples &amp; Marking" : "Worked Examples &amp; Quick Practice"} (${nEx} + ${nQp})</td><td>${teacher ? "1M / 1A · Instant Practice" : "I Do → You Do"}</td></tr>
                 <tr class="total"><td>4</td><td class="l">Practice Drill (${drills.length})</td><td>Consolidation</td></tr></tbody>`
-            : `<thead><tr><th style="width:16%;">Part</th><th>${zhText("Content 內容")}</th><th style="width:28%;">${zhText("Focus 重點")}</th></tr></thead><tbody>
+            : isCmi
+              ? `<thead><tr><th style="width:16%;">${zhText("部分")}</th><th>${zhText("內容")}</th><th style="width:28%;">${zhText("重點")}</th></tr></thead><tbody>
+                <tr><td>1</td><td class="l">${zhText(`課前熱身（${warmupItems.length} 題）`)}</td><td>${zhText("溫故知新 · 觀念銜接")}</td></tr>
+                <tr><td>2</td><td class="l">${zhText("核心概念與圖解")}</td><td>${zhText("公式 · 箭頭圖示")}</td></tr>
+                <tr><td>3</td><td class="l">${zhText(teacher ? `例題精講與即時練習（${nEx} + ${nQp}）` : `例題與即時練習（${nEx} + ${nQp}）`)}</td><td>${teacher ? zhText("1M / 1A · 即學即做") : zhText("即學即做")}</td></tr>
+                <tr class="total"><td>4</td><td class="l">${zhText(`隨堂練習（${drills.length} 題）`)}</td><td>${zhText("獨立鞏固")}</td></tr></tbody>`
+              : `<thead><tr><th style="width:16%;">Part</th><th>${zhText("Content 內容")}</th><th style="width:28%;">${zhText("Focus 重點")}</th></tr></thead><tbody>
                 <tr><td>1</td><td class="l">${zhText(`課前熱身 Warm-up（${warmupItems.length} 題）`)}</td><td>${zhText("溫故知新 · 觀念銜接")}</td></tr>
                 <tr><td>2</td><td class="l">${zhText("核心概念與圖解 Core Concepts")}</td><td>${zhText("公式 · 箭頭圖示")}</td></tr>
                 <tr><td>3</td><td class="l">${zhText(teacher ? `例題精講與即時練習（${nEx} + ${nQp}）` : `例題與即時練習（${nEx} + ${nQp}）`)}</td><td>${teacher ? zhText("1M / 1A · 即學即做") : zhText("即學即做")}</td></tr>
@@ -17568,8 +17586,8 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
       const warmHtml = warmupItems.map((it, wi) => {
         const key = `warmup-${wi}`;
         const badge = it.kind === "prereq"
-          ? `<span class="warmup-tag">${isEmi ? "Prior Knowledge" : zhText("溫故知新 · Prior Knowledge")}</span>`
-          : `<span class="warmup-tag is-bridge">${isEmi ? "Concept Bridge" : zhText("觀念銜接 · Concept Bridge")}</span>`;
+          ? `<span class="warmup-tag">${isEmi ? "Prior Knowledge" : isCmi ? zhText("溫故知新") : zhText("溫故知新 · Prior Knowledge")}</span>`
+          : `<span class="warmup-tag is-bridge">${isEmi ? "Concept Bridge" : isCmi ? zhText("觀念銜接") : zhText("觀念銜接 · Concept Bridge")}</span>`;
         return `<div class="warmup-card">
           <div class="warmup-head">
             <span>${isEmi ? `Warm-up ${wi + 1}` : zhText(`熱身題 ${wi + 1}`)}</span>
@@ -17579,7 +17597,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
             </div>
           </div>
           ${ed === key ? editorBlock(key, it.q, moi) : biHTML(it.q, moi, "q pre-line")}
-          ${teacher && ed !== key ? `<div class="ans-line m"><strong>Answer.</strong> ${inlineL(it.ans, moi)}</div>` : ""}
+          ${teacher && ed !== key ? `<div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(it.ans, moi)}</div>` : ""}
           ${!teacher && ed !== key ? `<div class="work-lines" style="min-height:150px;"></div>` : ""}
         </div>`;
       }).join("");
@@ -17593,18 +17611,22 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
           })));
       const part3Html = exEntries.map(({ sp: m, ex, qps }) => {
         n++;
+        const exTitle = isEmi ? `Example ${n}` : isCmi ? zhText(`例題 ${n}`) : `${zhText(`例題 ${n}`)} / Example ${n}`;
+        const exRmLbl = prefs.trap
+          ? (isEmi ? "Pitfall Alert" : zhText("易錯陷阱"))
+          : (isEmi ? "Remarks" : isCmi ? zhText("注意事項") : zhText("注意事項 Remarks"));
         const exCard = `<div class="ex-box">
-          <div class="ex-head"><span>Example ${n}${teacher ? `　[${m.id} · ${inlineL(ex.tag, moi)}]` : ""}</span><span>(${ex.marks} marks)</span></div>
+          <div class="ex-head"><span>${exTitle}${teacher ? `　[${m.id} · ${inlineL(ex.tag, moi)}]` : ""}</span><span>${marksFmt(ex.marks)}</span></div>
           <div class="ex-body">${biHTML({ cmi: ex.q_cmi, emi: ex.q_emi }, moi, "q")}
-            ${teacher ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(pickSteps(ex, isEmi), moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(ex.ans, moi)}</div>`
+            ${teacher ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">${solLbl}</div>${renderEq(pickSteps(ex, isEmi), moi)}</div><div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(ex.ans, moi)}</div>`
               : `<div class="work-lines" style="min-height:${workLinesHeightForMarks(ex.marks)}px;"></div>`}
           </div>
-          ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert" : zhText("易錯陷阱")) : "Remarks"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML({ cmi: ex.trap_cmi || "", emi: ex.trap_emi || "" }, moi)}</div>` : ""}
+          ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${exRmLbl}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML({ cmi: ex.trap_cmi || "", emi: ex.trap_emi || "" }, moi)}</div>` : ""}
         </div>`;
         const qpHtml = qps.map((qp, qi) => `<div class="qp-box">
-          <div class="qp-head"><span>${isEmi ? `Quick Practice ${n}.${qi + 1}` : zhText(`即時練習 ${n}.${qi + 1}`)}${teacher ? `　[${esc(qp.id)}]` : ""}</span><span>(${qp.marks} marks)</span></div>
+          <div class="qp-head"><span>${isEmi ? `Quick Practice ${n}.${qi + 1}` : zhText(`即時練習 ${n}.${qi + 1}`)}${teacher ? `　[${esc(qp.id)}]` : ""}</span><span>${marksFmt(qp.marks)}</span></div>
           <div class="qp-body">${biHTML({ cmi: qp.q_cmi, emi: qp.q_emi }, moi, "q")}
-            ${teacher ? `<div style="margin-top:6px;"><div style="font-size:8.8pt;font-weight:700;color:#0a3c2f;">Solution</div>${renderEq(pickSteps(qp, isEmi), moi)}</div><div class="ans-line m"><strong>Answer.</strong> ${inlineL(pair(qp.ans), moi)}</div>`
+            ${teacher ? `<div style="margin-top:6px;"><div style="font-size:8.8pt;font-weight:700;color:#0a3c2f;">${solLbl}</div>${renderEq(pickSteps(qp, isEmi), moi)}</div><div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(pair(qp.ans), moi)}</div>`
               : `<div class="work-lines" style="min-height:${workLinesHeightForMarks(qp.marks)}px;"></div>`}
           </div>
         </div>`).join("");
@@ -17619,7 +17641,11 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         const seenArr = (plan.drillSeenIds && plan.drillSeenIds[dSpId]) || [];
         const seenSet = new Set(seenArr);
         const bankRem = dSp ? dSp.exercises.filter(x => !seenSet.has(x.id)).length : 0;
-        const headLbl = teacher ? `Q${di + 1}${d.spId ? `　[${d.spId} · ${d.id || "CUSTOM"}]` : ""}` : `Q${di + 1}`;
+        const qBase = isCmi ? zhText(`練習 ${di + 1}`) : `Q${di + 1}`;
+        const headLbl = teacher ? `${qBase}${d.spId ? `　[${d.spId} · ${d.id || "CUSTOM"}]` : ""}` : qBase;
+        const drillRmLbl = prefs.trap
+          ? (isEmi ? "Pitfall Alert &amp; Marking" : zhText("易錯陷阱與評分標準"))
+          : (isEmi ? "Remarks &amp; Marking" : isCmi ? zhText("注意事項與評分") : zhText("注意事項與評分 Remarks &amp; Marking"));
         const showParamBtn = liveSwapMode || Boolean(PARAM_VARIANT_COUNT[dSpId]);
         const swapBtnHtml = liveSwapMode
           ? `<button type="button" data-drill-bank="${di}">${esc(tr("btnSwapClean"))}</button>`
@@ -17627,13 +17653,13 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         return `<div class="drill-item-wrap">
           <div class="sheet-tools no-print">${ed === key ? "" : `${showParamBtn ? `<button type="button" data-drill-param="${di}">${esc(tr("btnNewNums"))}</button>` : ""}${swapBtnHtml}<button type="button" data-edit="${key}">${esc(tr("btnEditQ"))}</button>`}</div>
           <div class="ex-box">
-            <div class="ex-head"><span>${headLbl}</span><span>${d.marks ? `(${d.marks} marks)` : ""}</span></div>
+            <div class="ex-head"><span>${headLbl}</span><span>${d.marks ? marksFmt(d.marks) : ""}</span></div>
             <div class="ex-body">
               ${ed === key ? editorBlock(key, d.q, moi) : biHTML(d.q, moi, "q pre-line")}
               ${teacher && isWordProblemItem(d) ? scaffoldingBox : ""}
-              ${teacher && ed !== key ? `${d.steps ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">Solution</div>${renderEq(pickSteps(d, isEmi), moi)}</div>` : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(d.ans, moi)}</div>` : (ed !== key ? `<div class="work-lines" style="min-height:${workLinesHeightForMarks(d.marks)}px;"></div>` : "")}
+              ${teacher && ed !== key ? `${d.steps ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">${solLbl}</div>${renderEq(pickSteps(d, isEmi), moi)}</div>` : ""}<div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(d.ans, moi)}</div>` : (ed !== key ? `<div class="work-lines" style="min-height:${workLinesHeightForMarks(d.marks)}px;"></div>` : "")}
             </div>
-            ${teacher && ed !== key ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${prefs.trap ? (isEmi ? "Pitfall Alert & Marking" : zhText("易錯陷阱與評分標準")) : "Remarks &amp; Marking"}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
+            ${teacher && ed !== key ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${drillRmLbl}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
           </div>
         </div>`;
       }).join("");
@@ -17641,22 +17667,22 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
       html += `<div class="a4-paper a4-inner" data-feats="${[prefs.trap && "trap", prefs.word && "word", prefs.skip && "skip", prefs.detail && "detail", prefs.difficulty && `diff-${prefs.difficulty}`].filter(Boolean).join(" ")}">
         ${flowBox}
         <section class="sec">
-          <div class="sec-banner"><h3>Part 1　${isEmi ? "Warm-up" : L === "cmi" ? zhText("課前熱身") : zhText("課前熱身 Warm-up")}</h3><span class="aside">${isEmi ? `${warmupItems.length} Questions` : zhText(`${warmupItems.length} 題 · 溫故知新`)}</span></div>
+          <div class="sec-banner"><h3>${isEmi ? "Part 1　Warm-up" : isCmi ? zhText("第一部分　課前熱身") : zhText("Part 1　課前熱身 Warm-up")}</h3><span class="aside">${isEmi ? `${warmupItems.length} Questions` : zhText(`${warmupItems.length} 題 · 溫故知新`)}</span></div>
           <div class="warmup-list">${warmHtml}</div>
         </section>
         <section class="sec">
-          <div class="sec-banner"><h3>Part 2　${isEmi ? "Core Concepts" : L === "cmi" ? zhText("核心概念") : zhText("核心概念 Core Concepts")}</h3><span class="aside">${prefs.skip ? (isEmi ? "Quick Map" : zhText("重點速覽")) : (isEmi ? "Visual Blueprint" : zhText("公式 · 箭頭圖解"))}</span></div>
+          <div class="sec-banner"><h3>${isEmi ? "Part 2　Core Concepts" : isCmi ? zhText("第二部分　核心概念") : zhText("Part 2　核心概念 Core Concepts")}</h3><span class="aside">${prefs.skip ? (isEmi ? "Quick Map" : zhText("重點速覽")) : (isEmi ? "Visual Blueprint" : zhText("公式 · 箭頭圖解"))}</span></div>
           ${sps.map(renderConceptCard).join("")}
         </section>
         <section class="sec">
-          <div class="sec-banner"><h3>Part 3　${isEmi ? "Worked Examples & Quick Practice" : L === "cmi" ? zhText("例題與即時練習") : zhText("例題與即時練習 Examples & Quick Practice")}</h3><span class="aside">${edLabel}</span></div>
+          <div class="sec-banner"><h3>${isEmi ? "Part 3　Worked Examples &amp; Quick Practice" : isCmi ? zhText("第三部分　例題與即時練習") : zhText("Part 3　例題與即時練習 Examples &amp; Quick Practice")}</h3><span class="aside">${edLabel}</span></div>
           <div class="ex-list" style="display:flex;flex-direction:column;gap:22px;">${part3Html}</div>
         </section>
         <section class="sec">
-          <div class="sec-banner"><h3>Part 4　${isEmi ? `Practice Drill (${drills.length} Questions)` : L === "cmi" ? zhText(`隨堂練習（${drills.length} 題）`) : zhText(`隨堂練習 Practice Drill（${drills.length} 題）`)}</h3><span class="aside">${isEmi ? `${drillTotalMarks} marks` : zhText(`共 ${drillTotalMarks} 分`)}</span></div>
+          <div class="sec-banner"><h3>${isEmi ? `Part 4　Practice Drill (${drills.length} Questions)` : isCmi ? zhText(`第四部分　隨堂練習（${drills.length} 題）`) : zhText(`Part 4　隨堂練習 Practice Drill（${drills.length} 題）`)}</h3><span class="aside">${isEmi ? `${drillTotalMarks} marks` : zhText(`共 ${drillTotalMarks} 分`)}</span></div>
           <div class="drill-stack" style="gap:20px;">${drillHtml}</div>
         </section>
-        ${footer(prefix, "N", page)}
+        ${footer(prefix, "N", page, isCmi)}
       </div>`;
 
       $("lessonPlanStack").innerHTML = html;
@@ -18198,13 +18224,16 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
       const plan = activePlan(), d = state.delivery; if (!plan || !d) return;
       setSeg("bookletGroup", "bk", state.booklet);
       $("copyParentMsgBtn").classList.toggle("hidden", state.booklet !== "parent");
-      const moi = state.moi, L = LG(moi), isEmi = L === "emi", st = plan.student, sps = planSps(plan), topics = plan.topicCodes.map(topicByCode), T = titleOf(topics);
+      const moi = state.moi, L = LG(moi), isEmi = L === "emi", isCmi = L === "cmi", st = plan.student, sps = planSps(plan), topics = plan.topicCodes.map(topicByCode), T = titleOf(topics);
       const _modMeta = getPlanModuleMeta(plan);
       const prefix = `ASA-2026-DSE-MATH-${_modMeta.code}-${plan.subIds[0]}`, draft = !d.approved;
       const mcMarks = d.mcItems.length * 2, exMarks = d.practiceItems.reduce((a, q) => a + (q.marks || 4), 0), total = mcMarks + exMarks;
       const hasMc = d.mcItems.length > 0, qNo = i => hasMc ? i + 2 : i + 1;
       const letters = ["A", "B", "C", "D"];
       const dm = draft ? `draft-mark" data-mark="${isEmi ? "DRAFT · PENDING REVIEW" : zhText("草稿 · 待助教審核")}` : "";
+      const marksFmt = (m) => isEmi ? `(${m} marks)` : zhText(`（${m} 分）`);
+      const ansLbl = isEmi ? "Answer." : isCmi ? zhText("答案：") : zhText("答案 / Answer.");
+      const rmLbl = isEmi ? "Remarks" : isCmi ? zhText("注意事項") : zhText("注意事項 Remarks");
 
       if (state.booklet === "hw") {
         const rows = isEmi
@@ -18212,32 +18241,43 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
               ${hasMc ? `<tr><td>A</td><td class="l">Multiple choice (Q1 (1)–(${d.mcItems.length}))</td><td>${mcMarks}</td></tr>` : ""}
               <tr><td>${hasMc ? "B" : "A"}</td><td class="l">Short questions (Q${qNo(0)}–Q${qNo(d.practiceItems.length - 1)})</td><td>${exMarks}</td></tr>
               <tr class="total"><td colspan="2">Total (${d.mcItems.length + d.practiceItems.length} questions)</td><td>${total}</td></tr></tbody>`
-          : `<thead><tr><th>Part</th><th>${zhText("Type 題型")}</th><th>Marks</th></tr></thead><tbody>
+          : isCmi
+            ? `<thead><tr><th>${zhText("部分")}</th><th>${zhText("題型")}</th><th>${zhText("分數")}</th></tr></thead><tbody>
+              ${hasMc ? `<tr><td>${zhText("甲部")}</td><td class="l">${zhText(`多項選擇題（第 1(1)–(${d.mcItems.length}) 題）`)}</td><td>${mcMarks}</td></tr>` : ""}
+              <tr><td>${zhText(hasMc ? "乙部" : "甲部")}</td><td class="l">${zhText(`短答題（第 ${qNo(0)}–${qNo(d.practiceItems.length - 1)} 題）`)}</td><td>${exMarks}</td></tr>
+              <tr class="total"><td colspan="2">${zhText(`總分（共 ${d.mcItems.length + d.practiceItems.length} 題）`)}</td><td>${total}</td></tr></tbody>`
+            : `<thead><tr><th>Part</th><th>${zhText("Type 題型")}</th><th>Marks</th></tr></thead><tbody>
               ${hasMc ? `<tr><td>A</td><td class="l">${zhText("多項選擇題 Multiple choice")}（Q1 (1)–(${d.mcItems.length})）</td><td>${mcMarks}</td></tr>` : ""}
               <tr><td>${hasMc ? "B" : "A"}</td><td class="l">${zhText("短答題 Short questions")}（Q${qNo(0)}–Q${qNo(d.practiceItems.length - 1)}）</td><td>${exMarks}</td></tr>
               <tr class="total"><td colspan="2">Total（${zhText(`共 ${d.mcItems.length + d.practiceItems.length} 題`)}）</td><td>${total}</td></tr></tbody>`;
         let html = coverSheet({
-          topbar: _modMeta.topbar,
-          draft, enOnly: isEmi, right: "HOMEWORK", kicker: isEmi ? "HOMEWORK" : zhText("課後作業 · HOMEWORK"),
-          titleEn: T.en, titleZh: isEmi ? "" : `${T.zh}　${zhText("課後作業")}`, subtitle: joinSubtitles(sps, moi),
+          topbar: isCmi ? zhText(_modMeta.topbarZh) : _modMeta.topbar,
+          draft, enOnly: isEmi, zhOnly: isCmi,
+          right: isCmi ? zhText("課後作業") : "HOMEWORK",
+          kicker: isEmi ? "HOMEWORK" : isCmi ? zhText("課後作業") : zhText("課後作業 · HOMEWORK"),
+          titleEn: isCmi ? "" : T.en,
+          titleZh: isEmi ? "" : `${T.zh}　${zhText("課後作業")}`, subtitle: joinSubtitles(sps, moi),
           scope: isEmi ? `${total} marks · Suggested time: about ${Math.round(total * 1.5)} min` : zhText(`滿分 ${total} 分 ｜ 建議用時約 ${Math.round(total * 1.5)} 分鐘`),
-          teamLbl: "COMPILED & PRESENTED BY", ovTitle: isEmi ? "Paper Structure" : zhText("Paper Structure 試卷結構"), rows, st,
-          footerHtml: footer(prefix, "HW", 1),
+          teamLbl: isCmi ? zhText("編撰及呈獻") : "COMPILED & PRESENTED BY",
+          ovTitle: isEmi ? "Paper Structure" : isCmi ? zhText("試卷結構") : zhText("Paper Structure 試卷結構"), rows, st,
+          footerHtml: footer(prefix, "HW", 1, isCmi),
           inst: isEmi
             ? (hasMc ? ["Write Part A answers in the answer grid at the top of page 2.", "For Part B, show clear working and mark rejected roots as (rej.)."] : ["Show clear working and mark rejected roots as (rej.).", "Submit before the next lesson for marking."])
-            : (hasMc ? [zhText("Part A 答案請填入第 2 頁頂部的答案格。"), zhText("Part B 須寫出清楚步驟；不合題意的根要寫 (rej.)。")] : [zhText("須寫出清楚步驟；不合題意的根要寫 (rej.)。"), zhText("完成後於下一堂前交回導師批改。")])
+            : isCmi
+              ? (hasMc ? [zhText("甲部答案請填入第 2 頁頂部的答案格。"), zhText("乙部須寫出清楚步驟；不合題意的根須標明 (捨去 / rej.)。")] : [zhText("須寫出清楚步驟；不合題意的根須標明 (捨去 / rej.)。"), zhText("完成後於下一堂前交回導師批改。")])
+              : (hasMc ? [zhText("Part A 答案請填入第 2 頁頂部的答案格。"), zhText("Part B 須寫出清楚步驟；不合題意的根要寫 (rej.)。")] : [zhText("須寫出清楚步驟；不合題意的根要寫 (rej.)。"), zhText("完成後於下一堂前交回導師批改。")])
         });
         html += `<div class="a4-paper a4-inner ${dm}">`;
         const liveSwapHw = isLiveConfigured();
-        if (hasMc) html += `<section class="sec"><div class="sec-banner"><h3>Part A　${isEmi ? "Multiple Choice" : zhText("Multiple Choice 多項選擇題")}</h3><span class="aside">${mcMarks} marks</span></div>
-          <div class="tbl-wrap" style="margin-bottom:16px;"><table class="tbl"><tr><th style="width:20%;">Item</th>${d.mcItems.map((_, i) => `<th>(${i + 1})</th>`).join("")}</tr><tr><th>Answer</th>${d.mcItems.map(() => `<td style="height:28px;"></td>`).join("")}</tr></table></div>
+        if (hasMc) html += `<section class="sec"><div class="sec-banner"><h3>${isEmi ? "Part A　Multiple Choice" : isCmi ? zhText("甲部　多項選擇題") : zhText("Part A　Multiple Choice 多項選擇題")}</h3><span class="aside">${isEmi ? `${mcMarks} marks` : zhText(`共 ${mcMarks} 分`)}</span></div>
+          <div class="tbl-wrap" style="margin-bottom:16px;"><table class="tbl"><tr><th style="width:20%;">${isCmi ? zhText("題號") : "Item"}</th>${d.mcItems.map((_, i) => `<th>(${i + 1})</th>`).join("")}</tr><tr><th>${isCmi ? zhText("答案") : "Answer"}</th>${d.mcItems.map(() => `<td style="height:28px;"></td>`).join("")}</tr></table></div>
           <div style="display:flex;flex-direction:column;gap:18px;">${d.mcItems.map((m, i) => `<div class="hw-q">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
-              <div class="m" style="display:flex;gap:6px;flex:1;min-width:0;"><strong>Q1(${i + 1}).</strong><div>${biHTML({ cmi: m.q_cmi, emi: m.q_emi }, moi)}</div></div>
+              <div class="m" style="display:flex;gap:6px;flex:1;min-width:0;"><strong>${isCmi ? zhText(`第 1(${i + 1}) 題.`) : `Q1(${i + 1}).`}</strong><div>${biHTML({ cmi: m.q_cmi, emi: m.q_emi }, moi)}</div></div>
               <div class="sheet-tools no-print" style="margin:0;"><button type="button" data-mc-swap="${i}">${esc(tr("btnSwapClean"))}</button></div>
             </div>
             <div class="mc-opts">${m.opts.map((o, k) => `<div class="m">${letters[k]}. ${inlineL(o, moi)}</div>`).join("")}</div></div>`).join("")}</div></section>`;
-        html += `<section class="sec"><div class="sec-banner"><h3>Part ${hasMc ? "B" : "A"}　${isEmi ? "Short Questions" : zhText("Short Questions 短答題")}</h3><span class="aside">${exMarks} marks</span></div>
+        html += `<section class="sec"><div class="sec-banner"><h3>${isEmi ? `Part ${hasMc ? "B" : "A"}　Short Questions` : isCmi ? zhText(`${hasMc ? "乙部" : "甲部"}　短答題`) : zhText(`Part ${hasMc ? "B" : "A"}　Short Questions 短答題`)}</h3><span class="aside">${isEmi ? `${exMarks} marks` : zhText(`共 ${exMarks} 分`)}</span></div>
           <div style="display:flex;flex-direction:column;gap:28px;">${d.practiceItems.map((q, i) => {
             const sp = spById(q.spId);
             const seenSet = new Set([...((d.seenSwapBySp && d.seenSwapBySp[q.spId]) || []), ...d.practiceItems.filter((_, k) => k !== i && _.source === "bank").map(x => x.id)]);
@@ -18246,29 +18286,29 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
               ? `<button type="button" data-swap="${i}">${esc(tr("btnSwapClean"))}</button>`
               : `<button type="button" data-swap="${i}" ${remCount === 0 ? `disabled title="${esc(tr("btnSwapExhaustedTitle", sp ? sp.exercises.length : 0))}"` : `title="${esc(tr("btnSwapMoreTitle", remCount))}"`}>${esc(remCount === 0 ? tr("btnSwapExhausted") : tr("btnSwapMore", remCount))}</button>`;
             return `<div class="hw-q" style="border-bottom:.8pt solid #e5e7eb;padding-bottom:20px;">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><div><strong>Q${qNo(i)}.</strong> <span style="font-size:8.8pt;color:#444;">(${q.marks} marks)</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><div><strong>${isCmi ? zhText(`第 ${qNo(i)} 題.`) : `Q${qNo(i)}.`}</strong> <span style="font-size:8.8pt;color:#444;">${marksFmt(q.marks)}</span></div>
               <div class="sheet-tools no-print" style="margin:0;"><button type="button" data-param="${i}">${esc(tr("btnNewNums"))}</button>${swapHwHtml}</div></div>
               ${biHTML(q.q, moi, "q")}<div class="work-lines" style="min-height:${workLinesHeightForMarks(q.marks)}px;"></div></div>`;
           }).join("")}</div>
-          <div style="text-align:center;font-size:9.5pt;font-weight:700;margin-top:22px;color:#333;">${isEmi ? "— End of Homework —" : zhText("— End of Homework 課後作業完 —")}</div></section>
-          ${footer(prefix, "HW", 2)}</div>`;
+          <div style="text-align:center;font-size:9.5pt;font-weight:700;margin-top:22px;color:#333;">${isEmi ? "— End of Homework —" : isCmi ? zhText("— 課後作業完 —") : zhText("— End of Homework 課後作業完 —")}</div></section>
+          ${footer(prefix, "HW", 2, isCmi)}</div>`;
         $("deliveryStack").innerHTML = html; wireSwaps();
       } else if (state.booklet === "ms") {
         $("deliveryStack").innerHTML = `<div class="a4-paper a4-inner ${dm}">
-          <div class="cover-topbar" style="margin-bottom:18px;"><span>HKDSE MATHEMATICS · TEACHER'S EDITION</span><span>MARKING SCHEME</span></div>
-          <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Quick Answers" : zhText("Quick Answers 答案總表")}</h3><span class="aside">Total ${total}</span></div>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Question</th><th class="l">Answer</th><th>Marks</th></tr></thead><tbody>
-            ${d.mcItems.map((m, i) => `<tr><td>Q1(${i + 1})</td><td class="l"><strong>${letters[m.ansIdx]}</strong></td><td>2</td></tr>`).join("")}
-            ${d.practiceItems.map((q, i) => `<tr><td>Q${qNo(i)}</td><td class="l m">${inlineL(q.ans, moi)}</td><td>${q.marks}</td></tr>`).join("")}</tbody></table></div></section>
-          <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Solutions & Marking" : zhText("Solutions 分步詳解及評分")}</h3></div>
+          <div class="cover-topbar" style="margin-bottom:18px;"><span>${isCmi ? zhText(`${_modMeta.topbarZh} · 教師版`) : "HKDSE MATHEMATICS · TEACHER'S EDITION"}</span><span>${isCmi ? zhText("評分詳解") : "MARKING SCHEME"}</span></div>
+          <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Quick Answers" : isCmi ? zhText("答案總表") : zhText("Quick Answers 答案總表")}</h3><span class="aside">${isEmi ? `Total ${total}` : zhText(`總分 ${total} 分`)}</span></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${isCmi ? zhText("題號") : "Question"}</th><th class="l">${isCmi ? zhText("答案") : "Answer"}</th><th>${isCmi ? zhText("分數") : "Marks"}</th></tr></thead><tbody>
+            ${d.mcItems.map((m, i) => `<tr><td>${isCmi ? zhText(`第 1(${i + 1}) 題`) : `Q1(${i + 1})`}</td><td class="l"><strong>${letters[m.ansIdx]}</strong></td><td>2</td></tr>`).join("")}
+            ${d.practiceItems.map((q, i) => `<tr><td>${isCmi ? zhText(`第 ${qNo(i)} 題`) : `Q${qNo(i)}`}</td><td class="l m">${inlineL(q.ans, moi)}</td><td>${q.marks}</td></tr>`).join("")}</tbody></table></div></section>
+          <section class="sec"><div class="sec-banner"><h3>${isEmi ? "Solutions &amp; Marking" : isCmi ? zhText("分步詳解及評分") : zhText("Solutions 分步詳解及評分")}</h3></div>
           <div style="display:flex;flex-direction:column;gap:14px;">
-            ${d.mcItems.map((m, i) => { const dn = m.distractor_notes && Object.keys(m.distractor_notes).length ? `<div class="mc-distractor-note">${Object.entries(m.distractor_notes).map(([k,v]) => `<strong>${esc(k)}</strong>: ${fmtMath(v, L)}`).join(" ｜ ")}</div>` : ""; return `<div class="m"><strong>Q1(${i + 1}) [${letters[m.ansIdx]}]</strong>　${m.exp && typeof m.exp === "object" ? inlineL(m.exp, moi) : fmtMath(m.exp, L)}${dn}</div>`; }).join("")}
-            ${d.practiceItems.map((q, i) => `<div class="ex-box"><div class="ex-head"><span>Q${qNo(i)}　[${q.id}]</span><span>(${q.marks} marks)</span></div>
-              <div class="ex-body">${q.steps ? renderEq(pickSteps(q, isEmi), moi) : ""}<div class="ans-line m"><strong>Answer.</strong> ${inlineL(q.ans, moi)}</div></div>
-              <div class="rm-head">${SVG_HAND}<span>Remarks</span></div><div class="rm-body">${biHTML(q.trap, moi)}</div></div>`).join("")}
+            ${d.mcItems.map((m, i) => { const dn = m.distractor_notes && Object.keys(m.distractor_notes).length ? `<div class="mc-distractor-note">${Object.entries(m.distractor_notes).map(([k,v]) => `<strong>${esc(k)}</strong>: ${fmtMath(v, L)}`).join(" ｜ ")}</div>` : ""; return `<div class="m"><strong>${isCmi ? zhText(`第 1(${i + 1}) 題`) : `Q1(${i + 1})`} [${letters[m.ansIdx]}]</strong>　${m.exp && typeof m.exp === "object" ? inlineL(m.exp, moi) : fmtMath(m.exp, L)}${dn}</div>`; }).join("")}
+            ${d.practiceItems.map((q, i) => `<div class="ex-box"><div class="ex-head"><span>${isCmi ? zhText(`第 ${qNo(i)} 題`) : `Q${qNo(i)}`}　[${q.id}]</span><span>${marksFmt(q.marks)}</span></div>
+              <div class="ex-body">${q.steps ? renderEq(pickSteps(q, isEmi), moi) : ""}<div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(q.ans, moi)}</div></div>
+              <div class="rm-head">${SVG_HAND}<span>${rmLbl}</span></div><div class="rm-body">${biHTML(q.trap, moi)}</div></div>`).join("")}
           </div>
-          <div style="text-align:center;font-size:9.5pt;font-weight:700;margin-top:22px;color:#333;">— End of Marking Scheme —</div></section>
-          ${footer(prefix, "MS", 1)}</div>`;
+          <div style="text-align:center;font-size:9.5pt;font-weight:700;margin-top:22px;color:#333;">${isEmi ? "— End of Marking Scheme —" : isCmi ? zhText("— 評分詳解完 —") : zhText("— End of Marking Scheme 評分詳解完 —")}</div></section>
+          ${footer(prefix, "MS", 1, isCmi)}</div>`;
       } else {
         $("deliveryStack").innerHTML = renderParentReport(plan, d, draft);
       }
