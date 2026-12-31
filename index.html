@@ -3093,9 +3093,9 @@ html[data-theme="dark"] .img-preview-chip .file-badge.is-doc {
   max-width: 100%;
 }
 .bank-status-pill.is-ai {
-  background: #eff6ff;
-  color: #1e40af;
-  border-color: #bfdbfe;
+  background: #f3f1eb;
+  color: #3f4d46;
+  border-color: #d8d2c6;
 }
 .sp-card {
   border-radius: 12px;
@@ -3352,11 +3352,15 @@ html[data-theme="dark"] .sp-qcnt-pill {
   border-color: var(--brand-soft-border);
 }
 html[data-theme="dark"] .stu-mod-pill.is-m1,
-html[data-theme="dark"] .topic-status-pill.is-current,
-html[data-theme="dark"] .bank-status-pill.is-ai {
+html[data-theme="dark"] .topic-status-pill.is-current {
   background: rgba(37, 99, 235, 0.2);
   color: #93c5fd;
   border-color: rgba(96, 165, 250, 0.35);
+}
+html[data-theme="dark"] .bank-status-pill.is-ai {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
 }
 html[data-theme="dark"] .stu-mod-pill.is-m2 {
   background: rgba(124, 58, 237, 0.22);
@@ -3547,6 +3551,43 @@ html[data-theme="dark"] .s1-empty-card {
   border-color: var(--line);
   color: var(--muted);
 }
+/* v7.5 removable cross-topic chips */
+.xtopic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 6px;
+  margin-top: 4px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 6px;
+  border: 1px solid #dcd7cb;
+  background: #fff;
+  font-size: 12.5px;
+  color: #1f2924;
+  line-height: 1.4;
+}
+.xtopic-rm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #5f6c66;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.xtopic-rm:hover { background: #e8e4da; color: #111; }
+html[data-theme="dark"] .xtopic-chip {
+  background: var(--bg-surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .xtopic-rm { color: var(--muted); }
+html[data-theme="dark"] .xtopic-rm:hover { background: var(--bg-subtle); color: var(--ink); }
 
   </style>
 </head>
@@ -11084,7 +11125,7 @@ html[data-theme="dark"] .s1-empty-card {
       tagSuggestEmpty: "沒有相符的常用標籤，可直接按「加入要求」新增。",
       tagHeatCount: n => `${n} 次`,
       tagHeatDisclaimer: "熱度僅依本裝置的使用次數排序",
-      tagInputHint: "輸入 # 或關鍵字可選推薦標籤",
+      tagInputHint: "輸入 # 可插入推薦標籤",
       tagCat_trap: "陷阱",
       tagCat_difficulty: "難度",
       tagCat_scaffold: "坡度",
@@ -11128,8 +11169,8 @@ html[data-theme="dark"] .s1-empty-card {
         statusGenerating: n => `正在整理課程範圍與講義資料（${n} 個細項）…`,
         statusLive: "正在編排 90 分鐘課堂講義（熱身、概念圖解、例題與 8 題練習）…",
         statusTypeset: "正在排版講義內容…",
-        statusReady: (v, isSandbox, ts, app, hasImg, attKind) => `第 ${v} 版 · ${isSandbox ? "標準題庫" : (attKind === "pdf" ? "參考 PDF 編排" : (attKind === "docx" || attKind === "doc") ? "參考 Word 編排" : hasImg ? "參考圖片編排" : "即時編排")} · ${ts}${app ? ` · ${app}` : ""}`,
-        toastGenDone: (v, app) => `已生成第 ${v} 版講義${app ? `（${app}）` : ""}`,
+        statusReady: (v, isSandbox, ts, app, hasImg, attKind) => `${isSandbox ? "標準題庫" : (attKind === "pdf" ? "參考 PDF 編排" : (attKind === "docx" || attKind === "doc") ? "參考 Word 編排" : hasImg ? "參考圖片編排" : "即時編排")} · ${ts}${app ? ` · ${app}` : ""}`,
+        toastGenDone: (v, app) => `已生成本堂講義${app ? `（${app}）` : ""}`,
         toastLiveFallback: msg => `連線暫時異常（${msg}），已自動切換內建編排完成講義。`,
         presetP1Label: "寫足步驟搶 M 分",
         presetP1Text: "按 HKEAA 評卷標準列出每步方法分 [1M] 與答案分 [1A]，特別標出常見扣分條件與寫法規範，避免學生跳步失分。",
@@ -11144,7 +11185,7 @@ html[data-theme="dark"] .s1-empty-card {
         s3Eyebrow: "Step 03 · 課後反饋",
         s3Title: "課後評分",
         s3Sub: "課後 12 小時內評分，生成課後作業、評分詳解與家長報告",
-        s3StudentSub: (id, v, topics) => `${id} · 第 ${v} 版講義 · ${topics}`,
+        s3StudentSub: (id, v, topics) => `${id} · ${topics}`,
         beforeScore: b => `課前 ${b}/5`,
         parentLangLabel: "家長報告語言",
         parentLangHint: (defLbl, changed) => `學生檔案的家長偏好：${defLbl}${changed ? "（本次已手動更改）" : ""}`,
@@ -11464,7 +11505,7 @@ html[data-theme="dark"] .s1-empty-card {
       tagSuggestEmpty: "没有相符的常用标签，可直接点击“加入要求”新增。",
       tagHeatCount: n => `${n} 次`,
       tagHeatDisclaimer: "热度仅按本设备的使用次数排序",
-      tagInputHint: "输入 # 或关键字可选推荐标签",
+      tagInputHint: "输入 # 可插入推荐标签",
       tagCat_trap: "陷阱",
       tagCat_difficulty: "难度",
       tagCat_scaffold: "坡度",
@@ -11508,8 +11549,8 @@ html[data-theme="dark"] .s1-empty-card {
         statusGenerating: n => `正在整理课程范围与讲义资料（${n} 个细项）…`,
         statusLive: "正在编排 90 分钟课堂讲义（热身、概念图解、例题与 8 题练习）…",
         statusTypeset: "正在排版讲义内容…",
-        statusReady: (v, isSandbox, ts, app, hasImg, attKind) => `第 ${v} 版 · ${isSandbox ? "标准题库" : (attKind === "pdf" ? "参考 PDF 编排" : (attKind === "docx" || attKind === "doc") ? "参考 Word 编排" : hasImg ? "参考图片编排" : "即时编排")} · ${ts}${app ? ` · ${app}` : ""}`,
-        toastGenDone: (v, app) => `已生成第 ${v} 版讲义${app ? `（${app}）` : ""}`,
+        statusReady: (v, isSandbox, ts, app, hasImg, attKind) => `${isSandbox ? "标准题库" : (attKind === "pdf" ? "参考 PDF 编排" : (attKind === "docx" || attKind === "doc") ? "参考 Word 编排" : hasImg ? "参考图片编排" : "即时编排")} · ${ts}${app ? ` · ${app}` : ""}`,
+        toastGenDone: (v, app) => `已生成本堂讲义${app ? `（${app}）` : ""}`,
         toastLiveFallback: msg => `连接暂时异常（${msg}），已自动切换内置编排完成讲义。`,
         presetP1Label: "写足步骤抢 M 分",
         presetP1Text: "按 HKEAA 评卷标准列出每步方法分 [1M] 与答案分 [1A]，特别标出常见扣分条件与写法规范，避免学生跳步失分。",
@@ -11524,7 +11565,7 @@ html[data-theme="dark"] .s1-empty-card {
         s3Eyebrow: "Step 03 · 课后反馈",
         s3Title: "课后评分",
         s3Sub: "课后 12 小时内评分，生成课后作业、评分详解与家长报告",
-        s3StudentSub: (id, v, topics) => `${id} · 第 ${v} 版讲义 · ${topics}`,
+        s3StudentSub: (id, v, topics) => `${id} · ${topics}`,
         beforeScore: b => `课前 ${b}/5`,
         parentLangLabel: "家长报告语言",
         parentLangHint: (defLbl, changed) => `学生档案的家长偏好：${defLbl}${changed ? "（本次已手动更改）" : ""}`,
@@ -11844,7 +11885,7 @@ html[data-theme="dark"] .s1-empty-card {
       tagSuggestEmpty: "No matching tags. Click \"Add Requirement\" to add your own.",
       tagHeatCount: n => `${n}×`,
       tagHeatDisclaimer: "Sorted by usage on this device.",
-      tagInputHint: "Type # or keywords for tag suggestions",
+      tagInputHint: "Type # to insert suggested tags",
       tagCat_trap: "Pitfalls",
       tagCat_difficulty: "Difficulty",
       tagCat_scaffold: "Pacing",
@@ -11888,8 +11929,8 @@ html[data-theme="dark"] .s1-empty-card {
         statusGenerating: n => `Preparing curriculum scope and notes (${n} subtopics)…`,
         statusLive: "Preparing 90-min lesson notes (warm-up, concepts, examples & 8 drills)…",
         statusTypeset: "Typesetting lesson notes…",
-        statusReady: (v, isSandbox, ts, app, hasImg, attKind) => `v${v} · ${isSandbox ? "Standard bank" : (attKind === "pdf" ? "PDF-guided" : (attKind === "docx" || attKind === "doc") ? "Word-guided" : hasImg ? "Image-guided" : "Live")} · ${ts}${app ? ` · ${app}` : ""}`,
-        toastGenDone: (v, app) => `Generated lesson notes v${v}${app ? ` (${app})` : ""}`,
+        statusReady: (v, isSandbox, ts, app, hasImg, attKind) => `${isSandbox ? "Standard bank" : (attKind === "pdf" ? "PDF-guided" : (attKind === "docx" || attKind === "doc") ? "Word-guided" : hasImg ? "Image-guided" : "Live")} · ${ts}${app ? ` · ${app}` : ""}`,
+        toastGenDone: (v, app) => `Generated lesson notes${app ? ` (${app})` : ""}`,
         toastLiveFallback: msg => `Live service unavailable (${msg}). Completed using built-in composer.`,
         presetP1Label: "Full M-Mark Steps",
         presetP1Text: "Follow HKEAA marking layout with clear [1M]/[1A] steps and boundary conditions so students do not lose method marks by skipping steps.",
@@ -11904,7 +11945,7 @@ html[data-theme="dark"] .s1-empty-card {
         s3Eyebrow: "Step 03 · Post-lesson",
         s3Title: "Post-lesson Review",
         s3Sub: "Score within 12 hours to generate homework, marking scheme, and parent report",
-        s3StudentSub: (id, v, topics) => `${id} · Notes v${v} · ${topics}`,
+        s3StudentSub: (id, v, topics) => `${id} · ${topics}`,
         beforeScore: b => `Before ${b}/5`,
         parentLangLabel: "Parent Report Language",
         parentLangHint: (defLbl, changed) => `Profile preference: ${defLbl}${changed ? " (changed manually)" : ""}`,
@@ -13110,7 +13151,8 @@ html[data-theme="dark"] .s1-empty-card {
     // To route live generations through SCNet.AI securely, deploy backend-proxy/scnet-worker.js
     // to Cloudflare Workers (storing SCNET_API_KEY in Worker Secrets) and set its URL below.
     const INTERNAL_AI_PROXY_URL = "https://asa-api.9993335.xyz";
-    const INTERNAL_AI_DEFAULT_MODEL = "DeepSeek-V4.1-Flash-1017";
+    const INTERNAL_AI_DEFAULT_MODEL = "DeepSeek-V4-Pro-0813";
+    const INTERNAL_AI_MULTIMODAL_MODEL = "DeepSeek-V4.1-Flash-1017";
     const INTERNAL_AI_VERIFIER_MODEL = "Qwen3.8-Max";
     const MULTIMODAL_MODELS = new Set(["DeepSeek-V4.1-Flash-1017", "Qwen3.8-Flash", "Qwen3.8-Max", "Kimi-K3", "Qwen3.7-Plus", "Qwen3.7-Max"]);
     const isMultimodalModel = m => MULTIMODAL_MODELS.has(String(m || "").trim());
@@ -13794,8 +13836,21 @@ html[data-theme="dark"] .s1-empty-card {
     }
     function updateSelectionFooter() {
       const others = state.selectedIds.map(spById).filter(sp => sp && sp.topicCode !== state.topicCode);
-      $("otherSelected").classList.toggle("hidden", !others.length || state.step1View === "weak" || state.step1View === "learned" || Boolean(state.topicSearch.trim()));
-      $("otherSelected").innerHTML = others.length ? `<span class="t-muted">${tr("otherSelectedLbl")}</span>${others.map(sp => `<span class="inline-block mr-1.5 mt-1 px-2 py-0.5 rounded border border-[#dcd7cb] bg-white text-[12.5px]">${esc(spUiName(sp))}</span>`).join("")}` : "";
+      const osEl = $("otherSelected");
+      osEl.classList.toggle("hidden", !others.length || state.step1View === "weak" || state.step1View === "learned" || Boolean(state.topicSearch.trim()));
+      osEl.innerHTML = others.length
+        ? `<span class="t-muted mr-1">${tr("otherSelectedLbl")}</span>` +
+          others.map(sp => `<span class="xtopic-chip"><span>${esc(spUiName(sp))}</span><button type="button" class="xtopic-rm" data-rm-xsp="${sp.id}" aria-label="${esc(state.uiLang === "en" ? "Remove" : uiZh("移除"))}">×</button></span>`).join("") +
+          `<button type="button" id="clearCrossTopicsBtn" class="btn-quiet text-[12px] font-semibold ml-1">${state.uiLang === "en" ? "Clear other units" : uiZh("清空跨單元已選")}</button>`
+        : "";
+      osEl.querySelectorAll("[data-rm-xsp]").forEach(btn => btn.addEventListener("click", () => {
+        state.selectedIds = state.selectedIds.filter(id => id !== btn.dataset.rmXsp);
+        renderStep1();
+      }));
+      $("clearCrossTopicsBtn")?.addEventListener("click", () => {
+        state.selectedIds = state.selectedIds.filter(id => { const s = spById(id); return s && s.topicCode === state.topicCode; });
+        renderStep1();
+      });
       $("selectedCount").textContent = state.selectedIds.length;
       const al = $("selectionAlert");
       if (state.selectedIds.length > 3) { al.textContent = tr("selTooMany"); al.classList.remove("hidden"); }
@@ -14118,7 +14173,7 @@ html[data-theme="dark"] .s1-empty-card {
           badge.textContent = isEnUi ? `● Verified Bank · ${totalQ} Qs` : uiZh(`● 已校驗題庫 · ${totalQ} 題`);
         } else {
           badge.className = "bank-status-pill is-ai";
-          badge.textContent = isEnUi ? "✦ Live AI · HKEAA Syllabus" : uiZh("✦ AI 即時出題 · 依 HKEAA 課綱");
+          badge.textContent = isEnUi ? "HKEAA Syllabus" : uiZh("依 HKEAA 課綱");
         }
       }
 
@@ -15428,9 +15483,6 @@ html[data-theme="dark"] .s1-empty-card {
         });
         showToast(tr("toastImgAdded", info.name, info.meta || ""), 3600);
         if (info.legacyDoc) showToast(tr("toastDocLegacy"), 4800);
-        if (isLiveConfigured() && info.images?.length && !isMultimodalModel(state.customModel)) {
-          showToast(tr("toastImgTextOnly"), 3800);
-        }
       } catch (err) {
         uatTrack("file_upload_fail", "error", err?.message || "upload-error", { kind, err: String(err?.message || err) });
         if (err && err.message === "FILE_TOO_LARGE") showToast(tr("toastFileTooLarge", err.mb), 4200);
@@ -15889,11 +15941,14 @@ html[data-theme="dark"] .s1-empty-card {
       }, 280);
     }
 
-    async function requestLiveJson({ sys, userText, imageDataUrl = null, imageDataUrls = null, maxTokens = 4096, temperature = 0.35, enableThinking = false, modelOverride = null, timeoutMs = 88000, traceAction = "ai_call" }) {
+    async function requestLiveJson({ sys, userText, imageDataUrl = null, imageDataUrls = null, maxTokens = 4096, temperature = 0.35, enableThinking = false, modelOverride = null, timeoutMs = 120000, traceAction = "ai_call" }) {
       const t0 = performance.now();
-      const model = (modelOverride || state.customModel || INTERNAL_AI_DEFAULT_MODEL).trim();
+      const baseModel = (modelOverride || state.customModel || INTERNAL_AI_DEFAULT_MODEL).trim();
       const rawImgs = Array.isArray(imageDataUrls) ? imageDataUrls : (imageDataUrl ? [imageDataUrl] : []);
-      const imgs = isMultimodalModel(model) ? rawImgs.filter(u => typeof u === "string" && u.startsWith("data:image/")).slice(0, MAX_REF_IMAGES) : [];
+      const validRawImgs = rawImgs.filter(u => typeof u === "string" && u.startsWith("data:image/")).slice(0, MAX_REF_IMAGES);
+      const autoMmRouted = validRawImgs.length > 0 && !modelOverride && !isMultimodalModel(baseModel);
+      const model = autoMmRouted ? INTERNAL_AI_MULTIMODAL_MODEL : baseModel;
+      const imgs = isMultimodalModel(model) ? validRawImgs : [];
       const useImg = imgs.length > 0;
       const userContent = useImg
         ? [{ type: "text", text: userText }, ...imgs.map(u => ({ type: "image_url", image_url: { url: u } }))]
@@ -15963,6 +16018,7 @@ html[data-theme="dark"] .s1-empty-card {
         usage: raw?.usage || {},
         model: raw?.model || model,
         usedImage: useImg,
+        autoMmRouted,
         elapsedMs: Math.round(performance.now() - t0)
       };
     }
@@ -15995,8 +16051,52 @@ html[data-theme="dark"] .s1-empty-card {
       const unlearnedForbidden = getUnlearnedTopicsForStudent(st)
         .filter(t => !sps.some(s => s.topicCode === t.code))
         .map(t => `${t.name_cmi} (${t.name_emi}, ${t.year_range || `S${t.year_num || 5}`})`);
+      const prevDraftPlan = activePlan();
+      const prevStemsToReplace = prevDraftPlan
+        ? [
+            ...(prevDraftPlan.examples || []).map(e => e.q_emi || e.q_cmi || ""),
+            ...(prevDraftPlan.drills || []).map(d => d.q?.emi || d.q?.cmi || "")
+          ].filter(Boolean).slice(0, 12).map(s => s.slice(0, 120))
+        : [];
+      const stuMemoClean = st?.recent_note ? scrubPII(st.recent_note, st).clean : "";
+      const latestReq = rawRequirements.length ? rawRequirements[rawRequirements.length - 1] : (brief || "");
+      const majorUnitGroups = [];
+      for (const sp of sps) {
+        const tc = sp.topicCode || sp.id.split("-")[0];
+        let grp = majorUnitGroups.find(g => g.unit_code === tc);
+        if (!grp) {
+          const tObj = topicByCode(tc);
+          grp = { unit_code: tc, unit_name: tObj ? `${tObj.name_cmi} (${tObj.name_emi})` : tc, selected_subpoint_ids: [] };
+          majorUnitGroups.push(grp);
+        }
+        grp.selected_subpoint_ids.push(sp.id);
+      }
+      const allocEqualQuotas = (totalN, offset = 0) => {
+        const uLen = Math.max(1, majorUnitGroups.length);
+        const base = Math.floor(totalN / uLen), rem = totalN % uLen;
+        return majorUnitGroups.map((g, idx) => {
+          const rotIdx = (idx + offset) % uLen;
+          const cnt = base + (rotIdx < rem ? 1 : 0);
+          return `${g.unit_name} [use subpoint_id in ${g.selected_subpoint_ids.join("/")}]: EXACTLY ${cnt} question(s)`;
+        }).join("; ");
+      };
+      const _durMin = Number(state.lessonDuration) || 90;
+      const _diffKey = state.lessonDifficulty || prefs.difficulty || "standard";
+      const _diffDesc = _diffKey === "foundation"
+        ? "Foundation & Confidence Building (HKDSE Paper 1 Sec A1–A2, clear scaffolding)"
+        : _diffKey === "challenge"
+          ? "Grade 5*/5** Challenge (HKDSE Paper 1 Sec B & high-discrimination synthesis)"
+          : "Standard HKDSE Level (Paper 1 Sec A2 to Sec B balanced)";
+      const exCountTarget = Math.max(2, Math.min(6, Number(state.lessonExCount) || (sps.length >= 3 ? 5 : 4)));
+      const drillTargetTotal = Math.max(2, Math.min(10, Number(state.lessonDrillCount) || 8));
+      const drillBatchA = Math.ceil(drillTargetTotal / 2);
+      const drillBatchB = drillTargetTotal - drillBatchA;
       const payloadCtx = JSON.stringify({
+        latest_revision_requirement_highest_priority: latestReq || undefined,
         tutor_requirements_verbatim: rawRequirements,
+        lesson_settings: { duration_minutes: _durMin, difficulty_tier: _diffKey, difficulty_guide: _diffDesc, target_examples: exCountTarget, target_drills: drillTargetTotal },
+        major_topics_equal_allocation_rule: majorUnitGroups.length > 1 ? majorUnitGroups : undefined,
+        replace_previous_unsatisfactory_questions: prevStemsToReplace.length ? prevStemsToReplace : undefined,
         has_attached_reference_file: Boolean(attachment),
         scanned_pdf_no_text_layer: scannedNoText || undefined,
         attached_file: attachment ? { name: attachment.name, kind: attachment.kind, summary: attachment.meta || "", extracted_text: attTextClean } : null,
@@ -16008,18 +16108,22 @@ html[data-theme="dark"] .s1-empty-card {
           enrolled_modules: getStudentModules(st),
           unlearned_topics_forbidden: unlearnedForbidden,
           medium: st.moi,
+          student_memo: stuMemoClean || undefined,
           mastery: Object.fromEntries(sps.map(s => [s.id, st.mastery[s.id] ?? 3]))
         },
         subpoints: subContext,
-        tutor_brief: brief || "Standard HKDSE pacing (90-min full tutorial)",
-        preferences: directivesSummary,
+        tutor_brief: brief || stuMemoClean || `HKDSE ${_durMin}-minute tutorial (${_diffDesc})`,
+        preferences: { ...directivesSummary, difficulty: _diffKey },
         has_attached_image: attImgs.length > 0
       });
 
-      const priorityBlock = (attachment || rawRequirements.length)
-        ? `MANDATORY PRIORITY #1 — REFERENCE FILE & TUTOR REQUIREMENTS:
-${attachment ? `- A reference file ("${attachment.name}", ${attachment.kind}) is attached. You MUST inspect BOTH its extracted text AND its attached page image(s). Directly align Concepts, Worked Examples, Quick Practices, and Practice Drills to the EXACT equations, parameter structures, question styles, difficulty level, and student mistake patterns found in that uploaded file! Mention in lesson_focus which specific elements from the uploaded file were targeted.` : ""}
-${rawRequirements.length ? `- Follow EVERY item in tutor_requirements_verbatim verbatim (never ignore custom instructions or replace them with generic textbook templates).` : ""}
+      const priorityBlock = (attachment || rawRequirements.length || stuMemoClean || prevStemsToReplace.length || majorUnitGroups.length > 1)
+        ? `MANDATORY PRIORITY #1 — TUTOR REVISION, STUDENT MEMO & MAJOR-TOPIC EQUAL QUOTA:
+${attachment ? `- A reference file ("${attachment.name}", ${attachment.kind}) is attached. Inspect BOTH its extracted text AND its attached page image(s) and align questions directly to it.` : ""}
+${latestReq ? `- LATEST TUTOR REQUIREMENT (OVERRIDES PREVIOUS DRAFTS): "${latestReq}". Every Worked Example, Quick Practice, and Drill MUST visibly reflect this instruction!` : ""}
+${stuMemoClean ? `- STUDENT MEMO: "${stuMemoClean}". Align contexts, word-problem emphasis, and exam focus to this student memo.` : ""}
+${prevStemsToReplace.length ? `- REGENERATION MODE: The tutor requested a fresh revision. Write COMPLETELY NEW questions & scenarios — DO NOT reuse any equation or stem in replace_previous_unsatisfactory_questions!` : ""}
+- EQUAL SHARE BY MAJOR TOPIC (NOT BY SUB-TAB COUNT): Allocate question counts EQUALLY across the ${majorUnitGroups.length} selected MAJOR UNIT(S) (${majorUnitGroups.map(g => g.unit_name).join(" vs ")}), NEVER weighting by how many subpoints/tabs each unit has!
 `
         : "";
 
@@ -16066,11 +16170,15 @@ Exact JSON schema:
         {"cmi":"⚠ short trap","emi":"⚠ short trap"}
       ]
     }
-  ]
+  ],
+  "lesson_blueprint": {
+    "examples_plan": ["1-line unique HKDSE example outline per example (specify subpoint_id & math structure)"],
+    "drills_plan": ["1-line unique HKDSE drill outline per drill (non-overlapping with examples_plan)"]
+  }
 }
-Requirements: EXACTLY 3 warmups (1st prereq prior knowledge, 2nd & 3rd concept bridge), 1 concept per selected subpoint with 3-4 short rows and 2-3 check pills.`;
+Requirements: EXACTLY 3 warmups (1st prereq prior knowledge, 2nd & 3rd concept bridge), 1 concept per selected subpoint (when 5+ subpoints are selected, keep each concept ULTRA-COMPACT: max 2 short rows and 2 short check pills so JSON never truncates!), plus lesson_blueprint planning ${exCountTarget} unique examples (${allocEqualQuotas(exCountTarget, 0)}) and ${drillTargetTotal} unique non-overlapping drills (${allocEqualQuotas(drillTargetTotal, 0)}).`;
 
-      const exCountTarget = sps.length >= 3 ? 5 : 4;
+      // exCountTarget & drillTargetTotal hoisted above sysA for Stage-1 lesson_blueprint
       const sysB = `${sysCommon}
 Generate Part 3 (Worked Examples + Immediate Quick Practice) for a full 90-minute HKDSE tutorial.
 Double-check EVERY arithmetic step, discriminant sign, inequality flip, rejected root (rej.), and ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps".
@@ -16102,7 +16210,7 @@ Exact JSON schema:
     }
   ]
 }
-Requirements: EXACTLY ${exCountTarget} distinct worked examples (progressing from Sec A2 to Sec B / 5*, covering the selected subpoints, each with 1 quick_practice of matching difficulty).`;
+Requirements: EXACTLY ${exCountTarget} distinct authentic HKDSE-level worked examples calibrated to ${_diffDesc} (each with 1 quick_practice). Follow stage1_blueprint.examples_plan (if present) and NEVER duplicate drills_plan. MANDATORY MAJOR-UNIT QUOTA (balance by MAJOR UNIT, NOT sub-tab count, unless tutor_requirements_verbatim explicitly asks for more of one topic): ${allocEqualQuotas(exCountTarget, 0)}. Include genuine DSE structures (e.g. for Remainder/Factor Theorem: unknown quotient/quadratic divisor with linear remainder ax+b or factorising cubics + proving no real roots, not just trivial substitution).`;
 
       const drillSchema = `Exact JSON schema:
 {
@@ -16123,20 +16231,39 @@ Requirements: EXACTLY ${exCountTarget} distinct worked examples (progressing fro
 Generate Part 4A (FIRST 4 Practice Drills: Q1–Q4, Core-to-Intermediate HKDSE Paper 1 Sec A2 / early Sec B) for a 90-minute tutorial.
 Keep each solution crisp (4–7 steps) with verified arithmetic, exact [1M]/[1A] sum = marks, Traditional Chinese in "steps", pure English in "steps_emi".
 ${drillSchema}
-Requirements: EXACTLY 4 DISTINCT non-overlapping practice drills (Q1–Q2 HKDSE Sec A2 solid, Q3–Q4 Sec B multi-step).`;
+Requirements: EXACTLY ${drillBatchA} DISTINCT non-overlapping practice drills calibrated to ${_diffDesc}. Follow the first ${drillBatchA} items of stage1_blueprint.drills_plan (if present) and NEVER repeat any equation from stage1_blueprint.examples_plan. MANDATORY MAJOR-UNIT QUOTA (by MAJOR UNIT, NOT sub-tab count): ${allocEqualQuotas(drillBatchA, 0)}.`;
 
       const sysC2 = `${sysCommon}
 Generate Part 4B (SECOND 4 Practice Drills: Q5–Q8, Advanced Sec B & Grade 5*/5** Challenge) for a 90-minute tutorial.
 Use DIFFERENT numerical contexts, equations, and angles from standard introductory drills (focus on parameter restrictions k ≠ 0, domain checks, algebraic elimination, geometric/applied synthesis).
 Keep each solution crisp (5–8 steps) with verified arithmetic, exact [1M]/[1A] sum = marks, Traditional Chinese in "steps", pure English in "steps_emi".
 ${drillSchema}
-Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5–Q6 Sec B parameter/domain traps, Q7–Q8 Grade 5*/5** cross-skill synthesis).`;
+Requirements: EXACTLY ${drillBatchB} DISTINCT authentic HKDSE practice drills calibrated to ${_diffDesc}. Follow the remaining ${drillBatchB} items of stage1_blueprint.drills_plan (if present) and NEVER repeat Part 4A or examples_plan. MANDATORY MAJOR-UNIT QUOTA (by MAJOR UNIT, NOT sub-tab count): ${allocEqualQuotas(drillBatchB, 1)}. Use diverse authentic HKDSE structures (e.g. quadratic divisor with linear remainder ax+b, P(x)=D(x)Q(x)+R(x) identity, cubic factorisation with discriminant Δ<0 root analysis, rigorous circle/tangent geometry with valid angle constraints, and real-world exponential/logarithmic modelling)!`;
 
-      const [rA, rB, rC1, rC2] = await Promise.allSettled([
-        requestLiveJson({ sys: sysA, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 3600, temperature: 0.35, enableThinking: false, traceAction: "notes_part12" }),
-        requestLiveJson({ sys: sysB, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 7000, temperature: 0.35, enableThinking: false, traceAction: "notes_part3" }),
-        requestLiveJson({ sys: sysC1, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 5200, temperature: 0.35, enableThinking: false, traceAction: "notes_part4a" }),
-        requestLiveJson({ sys: sysC2, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 5400, temperature: 0.4, enableThinking: false, traceAction: "notes_part4b" })
+      // Stage 1: Unified Concepts + Lesson Blueprint (gives Stage 2 shared pedagogical plan & prevents duplicate/conflicting problems)
+      const [rA] = await Promise.allSettled([
+        requestLiveJson({ sys: sysA, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 7600, temperature: 0.3, enableThinking: false, traceAction: "notes_part12" })
+      ]);
+      let stage2Ctx = payloadCtx;
+      if (rA.status === "fulfilled" && rA.value?.data) {
+        try {
+          const dA0 = rA.value.data;
+          const bpObj = {
+            lesson_focus: dA0.lesson_focus || undefined,
+            concept_heroes: Array.isArray(dA0.concepts) ? dA0.concepts.map(c => `${c.subpoint_id || ""}: ${c.hero?.emi || c.hero?.cmi || ""}`).slice(0, 8) : undefined,
+            examples_plan: Array.isArray(dA0.lesson_blueprint?.examples_plan) ? dA0.lesson_blueprint.examples_plan.slice(0, 6) : undefined,
+            drills_plan: Array.isArray(dA0.lesson_blueprint?.drills_plan) ? dA0.lesson_blueprint.drills_plan.slice(0, 10) : undefined
+          };
+          const baseObj = JSON.parse(payloadCtx);
+          baseObj.stage1_blueprint = bpObj;
+          stage2Ctx = JSON.stringify(baseObj);
+        } catch {}
+      }
+      // Stage 2: Coherent Examples + Drills generated in parallel from the shared Stage 1 Blueprint
+      const [rB, rC1, rC2] = await Promise.allSettled([
+        requestLiveJson({ sys: sysB, userText: stage2Ctx, imageDataUrls: attImgs, maxTokens: 7800, temperature: 0.35, enableThinking: false, traceAction: "notes_part3" }),
+        requestLiveJson({ sys: sysC1, userText: stage2Ctx, imageDataUrls: attImgs, maxTokens: 6000, temperature: 0.35, enableThinking: false, traceAction: "notes_part4a" }),
+        drillBatchB > 0 ? requestLiveJson({ sys: sysC2, userText: stage2Ctx, imageDataUrls: attImgs, maxTokens: 6200, temperature: 0.4, enableThinking: false, traceAction: "notes_part4b" }) : Promise.resolve({ data: { drills: [] } })
       ]);
 
       if (rA.status === "rejected" && rB.status === "rejected" && rC1.status === "rejected" && rC2.status === "rejected") {
@@ -16192,7 +16319,7 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
                 checks: Array.isArray(found.checks) && found.checks.length
                   ? found.checks.slice(0, 3).map(ch => cleanPair(ch))
                   : (baseBp?.checks || []),
-                svg: baseBp?.svg || (sp.id.startsWith("LOG") ? "log_def" : "quad_disc"),
+                svg: baseBp?.svg || _defaultSubSvg(sp.id),
                 source: "ai"
               };
             }
@@ -16220,7 +16347,7 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
               const qpSteps = normalizeSteps(qp.steps);
               const qpSum = _sumStepMarks(qpSteps);
               return {
-                id: `AI-QP-${ei + 1}.${qi + 1}`,
+                id: `QP-${ei + 1}.${qi + 1}`,
                 marks: qpSum >= 1 && qpSum <= 12 ? qpSum : Math.max(1, Math.min(12, Number(qp.marks) || 4)),
                 q_cmi: sanitizeAiMath(qp.q_cmi || qp.q?.cmi || qp.q || ""),
                 q_emi: sanitizeEmiText(sanitizeAiMath(qp.q_emi || qp.q?.emi || qp.q || "")),
@@ -16233,7 +16360,7 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
             const exSteps = normalizeSteps(ex.steps);
             const exSum = _sumStepMarks(exSteps);
             return {
-              id: `AI-EX-${ei + 1}`,
+              id: `EX-${ei + 1}`,
               spId,
               tag: cleanPair(ex.tag, { cmi: "精講例題", emi: "Worked Example" }),
               marks: exSum >= 1 && exSum <= 12 ? exSum : Math.max(1, Math.min(12, Number(ex.marks) || 5)),
@@ -16261,13 +16388,13 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
       if (!fallback.drills.length) {
         if (rC1.status === "rejected") {
           try {
-            const retry1 = await requestLiveJson({ sys: sysC1, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 5400, temperature: 0.3, enableThinking: false, traceAction: "notes_part4a_retry" });
+            const retry1 = await requestLiveJson({ sys: sysC1, userText: stage2Ctx, imageDataUrls: attImgs, maxTokens: 6000, temperature: 0.3, enableThinking: false, traceAction: "notes_part4a_retry" });
             drillBatchResults[0] = { status: "fulfilled", value: retry1 };
           } catch {}
         }
         if (rC2.status === "rejected") {
           try {
-            const retry2 = await requestLiveJson({ sys: sysC2, userText: payloadCtx, imageDataUrls: attImgs, maxTokens: 5600, temperature: 0.3, enableThinking: false, traceAction: "notes_part4b_retry" });
+            const retry2 = await requestLiveJson({ sys: sysC2, userText: stage2Ctx, imageDataUrls: attImgs, maxTokens: 6200, temperature: 0.3, enableThinking: false, traceAction: "notes_part4b_retry" });
             drillBatchResults[1] = { status: "fulfilled", value: retry2 };
           } catch {}
         }
@@ -16281,19 +16408,19 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
           modelUsed = res.model || modelUsed;
           usedImage = usedImage || res.usedImage;
           const dC = res.data || {};
-          if (Array.isArray(dC.drills)) rawDrillsMerged.push(...dC.drills.slice(0, 4));
+          if (Array.isArray(dC.drills)) rawDrillsMerged.push(...dC.drills.slice(0, bi === 0 ? drillBatchA : drillBatchB));
         } else {
           partialMsgs.push(`Part 4${bi === 0 ? "A" : "B"}: ${rb.reason?.message || "fallback"}`);
         }
       });
       if (rawDrillsMerged.length >= 1) {
-        const aiDrills = rawDrillsMerged.slice(0, 8).map((dr, di) => {
+        const aiDrills = rawDrillsMerged.slice(0, drillTargetTotal).map((dr, di) => {
           const spId = sps.some(s => s.id === (dr.subpoint_id || dr.spId)) ? (dr.subpoint_id || dr.spId) : sps[di % sps.length].id;
           const spObj = spById(spId) || sps[0];
           const drSteps = normalizeSteps(dr.steps);
           const drSum = _sumStepMarks(drSteps);
           return {
-            id: `AI-D${di + 1}`,
+            id: `D${di + 1}`,
             spId,
             marks: drSum >= 2 && drSum <= 12 ? drSum : Math.max(2, Math.min(12, Number(dr.marks) || 5)),
             q: cleanPair(dr.q || { cmi: dr.q_cmi, emi: dr.q_emi }),
@@ -16306,8 +16433,8 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
             source: "ai"
           };
         }).map(reconcileItemMarks).filter(dr => (dr.q.cmi || dr.q.emi) && !hasCotLeakInItem(dr));
-        if (aiDrills.length >= 8) drills = aiDrills;
-        else if (aiDrills.length) drills = [...aiDrills, ...fallback.drills.slice(0, 8 - aiDrills.length)];
+        if (aiDrills.length >= drillTargetTotal) drills = aiDrills;
+        else if (aiDrills.length) drills = [...aiDrills, ...fallback.drills.slice(0, drillTargetTotal - aiDrills.length)];
         if (aiDrills.length) partsGenerated.push("drills");
       }
 
@@ -16341,7 +16468,9 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
               const failedEx = (vr && vr.ok === false) || hasCotLeakInItem(ex);
               if (!failedEx) return { ...ex, quick_practices: cleanQps };
               const alt = (sp?.examples || []).find(b => !usedBankExIds.has(b.id)) || sp?.examples?.[0];
-              if (!alt) return { ...ex, quick_practices: cleanQps };
+              if (!alt) {
+                return { ...ex, quick_practices: cleanQps, _needsHealReason: vr?.reason || "mathematical_error" };
+              }
               usedBankExIds.add(alt.id);
               gateInfo.replaced += 1;
               uatTrack("math_gate_fallback", "warn", `notes_ex:${ex.id}`, { reason: vr?.reason || "cot_leak", fallbackId: alt.id });
@@ -16364,12 +16493,70 @@ Requirements: EXACTLY 4 DISTINCT non-overlapping challenging practice drills (Q5
                 const pv = genParam(sp.id, di % Math.max(1, PARAM_VARIANT_COUNT[sp.id] || 1), "");
                 if (pv) nextDr = { ...pv, level: dr.level };
               }
-              if (!nextDr) return dr;
+              if (!nextDr) {
+                return { ...dr, _needsHealReason: vr.reason || "mathematical_error" };
+              }
               gateInfo.replaced += 1;
               uatTrack("math_gate_fallback", "warn", `notes_drill:${dr.id}`, { reason: vr.reason || "failed verify", fallbackId: nextDr.id });
               return nextDr;
             });
           }
+          // Self-Heal Rewrite Loop: rewrite any flagged non-bank example/drill instead of keeping broken math!
+          const healTasks = [];
+          const healItem = async (kind, item, sp) => {
+            const healSys = `You are the Senior HKDSE Mathematics Editor at AstraSight Academy. Output VALID JSON ONLY.
+A previous draft question FAILED mathematical verification with reason: "${item._needsHealReason}".
+Write ONE COMPLETELY FIXED, mathematically 100% rigorous HKDSE replacement question for subpoint ${sp.id} (${sp.name_emi} / ${sp.name_cmi}).
+Verify every geometric angle, algebraic identity, domain check, and numerical value from scratch!
+Rules: HK Traditional Chinese in cmi/steps, pure English in emi/steps_emi, [[frac:a|b]], ^, _, √(...), zero LaTeX/$.
+Each step row is a 4-tuple ["lhs","op","rhs","1M"] or ["complete sentence","","","1A"]. marks = exact sum of [1M]/[1A].
+Schema: {"marks":5,"q":{"cmi":"","emi":""},"steps":[["lhs","=","rhs","1M"]],"steps_emi":[["lhs","=","rhs","1M"]],"ans":{"cmi":"","emi":""},"trap":{"cmi":"","emi":""},"rubric":{"cmi":"","emi":""}}`;
+            const res = await requestLiveJson({
+              sys: healSys,
+              userText: JSON.stringify({ broken_q: item.q_emi || item.q?.emi || item.q_cmi || item.q?.cmi || "", error_reason: item._needsHealReason, difficulty: _diffDesc }),
+              maxTokens: 2400, temperature: 0.25, enableThinking: false, modelOverride: INTERNAL_AI_VERIFIER_MODEL, timeoutMs: 55000, traceAction: "math_self_heal"
+            });
+            const d = res.data || {};
+            const nq = cleanPair(d.q);
+            if (!nq.cmi && !nq.emi) return null;
+            const nSteps = normalizeSteps(d.steps);
+            const nStepsEmi = Array.isArray(d.steps_emi) && d.steps_emi.length ? normalizeSteps(d.steps_emi) : null;
+            const nSum = _sumStepMarks(nSteps);
+            const nMarks = nSum >= 2 && nSum <= 12 ? nSum : (Number(d.marks) || item.marks || 5);
+            if (kind === "ex") {
+              return reconcileItemMarks({
+                ...item, _needsHealReason: undefined, marks: nMarks,
+                q_cmi: nq.cmi, q_emi: nq.emi, steps: nSteps, steps_emi: nStepsEmi,
+                ans: cleanPair(d.ans, item.ans), trap_cmi: sanitizeAiMath(d.trap?.cmi || item.trap_cmi || ""),
+                trap_emi: sanitizeEmiText(sanitizeAiMath(d.trap?.emi || item.trap_emi || "")), source: "ai"
+              });
+            }
+            return reconcileItemMarks({
+              ...item, _needsHealReason: undefined, marks: nMarks,
+              q: nq, steps: nSteps, steps_emi: nStepsEmi,
+              ans: cleanPair(d.ans, item.ans), trap: cleanPair(d.trap, item.trap),
+              rubric: cleanPair(d.rubric, item.rubric), source: "ai"
+            });
+          };
+          (examples || []).forEach((ex, idx) => {
+            if (ex?._needsHealReason && healTasks.length < 4) {
+              const sp = spById(ex.spId) || sps[idx % sps.length];
+              healTasks.push(healItem("ex", ex, sp).then(fixed => {
+                if (fixed) { examples[idx] = fixed; gateInfo.replaced += 1; uatTrack("math_gate_healed", "info", `notes_ex:${ex.id}`, { reason: ex._needsHealReason }); }
+                else { delete examples[idx]._needsHealReason; }
+              }).catch(() => { delete examples[idx]._needsHealReason; }));
+            }
+          });
+          (drills || []).forEach((dr, idx) => {
+            if (dr?._needsHealReason && healTasks.length < 4) {
+              const sp = spById(dr.spId) || sps[idx % sps.length];
+              healTasks.push(healItem("dr", dr, sp).then(fixed => {
+                if (fixed) { drills[idx] = fixed; gateInfo.replaced += 1; uatTrack("math_gate_healed", "info", `notes_drill:${dr.id}`, { reason: dr._needsHealReason }); }
+                else { delete drills[idx]._needsHealReason; }
+              }).catch(() => { delete drills[idx]._needsHealReason; }));
+            }
+          });
+          if (healTasks.length) await Promise.allSettled(healTasks);
         } catch (err) {
           uatTrack("math_gate_skipped", "warn", err?.message || "verify-notes-err", { step: 2 });
         }
@@ -16569,7 +16756,7 @@ Schema (KEEP THIS EXACT FIELD ORDER): {"q_cmi":"","q_emi":"","exp":{"cmi":"conci
       }
       const rawExp = cleanPair(m.exp);
       const item = {
-        id: `${String(cur?.id || "AI-M").replace(/-R[A-Z0-9]+$/, "")}-R${Date.now().toString(36).slice(-3).toUpperCase()}`,
+        id: `${String(cur?.id || "M").replace(/-R[A-Z0-9]+$/, "")}-R${Date.now().toString(36).slice(-3).toUpperCase()}`,
         spId: sp.id,
         q_cmi: sanitizeAiMath(m.q_cmi || m.q?.cmi || ""),
         q_emi: sanitizeEmiText(sanitizeAiMath(m.q_emi || m.q?.emi || "")),
@@ -16620,8 +16807,43 @@ Anti-out-of-syllabus lock: NEVER use formulas or methods from unlearned_topics_f
       let hwUserText = "";
       let sysMC = "";
       if (!existingItems) {
+        const hwStuMemo = st?.recent_note ? scrubPII(st.recent_note, st).clean : "";
+        const hwMcTarget = Math.max(0, Math.min(8, Number(state.hwMcCount ?? 6)));
+        const hwShortTarget = Math.max(3, Math.min(10, Number(state.hwShortCount ?? 9)));
+        const hwShortA = Math.ceil(hwShortTarget / 2);
+        const hwShortB = hwShortTarget - hwShortA;
+        const hwDiffKey = state.hwDifficulty || state.lessonDifficulty || "standard";
+        const hwDiffDesc = hwDiffKey === "foundation"
+          ? "Foundation & Confidence Building (HKDSE Sec A1–A2)"
+          : hwDiffKey === "challenge"
+            ? "Grade 5*/5** Challenge (HKDSE Sec B & cross-skill synthesis)"
+            : "Standard HKDSE Level (Sec A2 to Sec B balanced)";
+        const hwMajorGroups = [];
+        for (const sp of sps) {
+          const tc = sp.topicCode || sp.id.split("-")[0];
+          let grp = hwMajorGroups.find(g => g.unit_code === tc);
+          if (!grp) {
+            const tObj = topicByCode(tc);
+            grp = { unit_code: tc, unit_name: tObj ? `${tObj.name_cmi} (${tObj.name_emi})` : tc, selected_subpoint_ids: [] };
+            hwMajorGroups.push(grp);
+          }
+          grp.selected_subpoint_ids.push(sp.id);
+        }
+        const allocHwQuota = (totalN, offset = 0) => {
+          const uLen = Math.max(1, hwMajorGroups.length);
+          const base = Math.floor(totalN / uLen), rem = totalN % uLen;
+          return hwMajorGroups.map((g, idx) => {
+            const rotIdx = (idx + offset) % uLen;
+            const cnt = base + (rotIdx < rem ? 1 : 0);
+            return `${g.unit_name} [subpoint_id in ${g.selected_subpoint_ids.join("/")}]: EXACTLY ${cnt} question(s)`;
+          }).join("; ");
+        };
         hwUserText = JSON.stringify({
           attached_file: attachment ? { name: attachment.name, kind: attachment.kind, extracted_text: s3Text } : null,
+          homework_settings: { difficulty_tier: hwDiffKey, difficulty_guide: hwDiffDesc, target_mc: hwMcTarget, target_short: hwShortTarget },
+          lesson_requirements: curPlan?.brief || undefined,
+          student_memo: hwStuMemo || undefined,
+          major_topics_equal_allocation: hwMajorGroups.length > 1 ? hwMajorGroups : undefined,
           tutor_note: cleanNote,
           avoid_lesson_questions: lessonAvoidStems,
           student: { masked: st.masked_name, grade: st.grade_en || st.grade, grade_level: st.grade_level || 4, enrolled_modules: getStudentModules(st), unlearned_topics_forbidden: unlearnedForbidden, medium: st.moi },
@@ -16629,7 +16851,7 @@ Anti-out-of-syllabus lock: NEVER use formulas or methods from unlearned_topics_f
           weak_ids: weak.map(w => w.id)
         });
         sysMC = `${sysCommon}
-Generate EXACTLY 6 challenging original HKDSE Paper 2 style multiple-choice questions prioritizing weak subtopics (after <= 3). Use FRESH equations different from avoid_lesson_questions.
+Generate EXACTLY ${hwMcTarget} original HKDSE Paper 2 style multiple-choice questions calibrated to ${hwDiffDesc}. MANDATORY EQUAL QUOTA BY MAJOR TOPIC (NEVER weight by sub-tab count!): ${allocHwQuota(hwMcTarget, 0)}. Honor student_memo and lesson_requirements, and use FRESH equations different from avoid_lesson_questions.
 SOLVE-FIRST SCHEMA ORDER (MANDATORY): For EVERY question, write "exp" FIRST (concise 2–4 line derivation ending with the EXACT unique value, NO option letters A/B/C/D), THEN write "opts" putting that EXACT computed value into one of 4 distinct options + 3 plausible distractors, THEN set "ansIdx" (0..3).
 Ensure every question has a UNIQUE unambiguous answer (for vector angles, specify the sign of dot product or exact vectors). NEVER claim "選項中無此值" / "選項有誤" / "not in options" / "contradiction".
 Exact JSON schema (KEEP THIS EXACT FIELD ORDER: exp BEFORE opts & ansIdx):
@@ -16661,19 +16883,19 @@ Exact JSON schema (KEEP THIS EXACT FIELD ORDER: exp BEFORE opts & ansIdx):
   ]
 }`;
         const sysShortA = `${sysCommon}
-Generate Part A (FIRST 5 original HKDSE Paper 1 Section A2 / early Section B short questions, marks 4-6 each, concise 4-7 steps, verified arithmetic & rejected roots). Use FRESH equations different from avoid_lesson_questions.
+Generate Part A (FIRST ${hwShortA} original HKDSE Paper 1 short questions calibrated to ${hwDiffDesc}, marks 4-6 each, concise 4-7 steps, verified arithmetic & rejected roots). MANDATORY EQUAL QUOTA BY MAJOR TOPIC (NEVER weight by sub-tab count!): ${allocHwQuota(hwShortA, 0)}. Honor student_memo & lesson_requirements, and use FRESH equations different from avoid_lesson_questions.
 Ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps". For leading-coefficient restrictions (k ≠ 0), include the complete combined range in the final [1A] step row.
 For right-triangle or geometry word problems, keep "trap" focused on rejecting non-positive lengths (rej.) and writing units (do NOT add redundant triangle-inequality remarks when Pythagoras already holds).
 ${shortSchema}
 Requirements: EXACTLY 5 DISTINCT questions (Q1–Q5 solid Sec A2 to early Sec B).`;
         const sysShortB = `${sysCommon}
-Generate Part B (SECOND 4 original HKDSE Paper 1 Section B & Grade 5*/5** structured challenge questions, marks 5-7 each, concise 5-8 steps, verified arithmetic & rejected roots). Use DIFFERENT scenarios and equations from standard introductory questions and from avoid_lesson_questions.
+Generate Part B (SECOND ${hwShortB} original HKDSE Paper 1 structured questions calibrated to ${hwDiffDesc}, marks 5-7 each, concise 5-8 steps, verified arithmetic & rejected roots). MANDATORY EQUAL QUOTA BY MAJOR TOPIC (NEVER weight by sub-tab count!): ${allocHwQuota(hwShortB, 1)}. Include authentic HKDSE synthesis & application problems requested in student_memo or lesson_requirements, using DIFFERENT scenarios from avoid_lesson_questions.
 Ensure "marks" EQUALS the EXACT sum of [1M]/[1A] tags in "steps". For leading-coefficient restrictions (k ≠ 0), include the complete combined range in the final [1A] step row.
 ${shortSchema}
 Requirements: EXACTLY 4 DISTINCT challenging questions (Q6–Q7 Sec B parameter/domain traps, Q8–Q9 Grade 5*/5** cross-skill synthesis).`;
-        jobs.push(requestLiveJson({ sys: sysMC, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 4800, temperature: 0.35, enableThinking: false, traceAction: "hw_mc" }));
+        jobs.push(hwMcTarget > 0 ? requestLiveJson({ sys: sysMC, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5400, temperature: 0.35, enableThinking: false, traceAction: "hw_mc" }) : Promise.resolve({ data: { mcItems: [] } }));
         jobs.push(requestLiveJson({ sys: sysShortA, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5400, temperature: 0.35, enableThinking: false, traceAction: "hw_short_a" }));
-        jobs.push(requestLiveJson({ sys: sysShortB, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5400, temperature: 0.4, enableThinking: false, traceAction: "hw_short_b" }));
+        jobs.push(hwShortB > 0 ? requestLiveJson({ sys: sysShortB, userText: hwUserText, imageDataUrls: s3Imgs, maxTokens: 5400, temperature: 0.4, enableThinking: false, traceAction: "hw_short_b" }) : Promise.resolve({ data: { practiceItems: [] } }));
       } else {
         jobs.push(Promise.resolve({ skipped: true }));
         jobs.push(Promise.resolve({ skipped: true }));
@@ -16717,8 +16939,10 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         rShort = { status: "fulfilled", value: { skipped: true } };
       } else {
         const mergedPr = [];
-        if (rShortA.status === "fulfilled" && Array.isArray(rShortA.value?.data?.practiceItems)) mergedPr.push(...rShortA.value.data.practiceItems.slice(0, 5));
-        if (rShortB.status === "fulfilled" && Array.isArray(rShortB.value?.data?.practiceItems)) mergedPr.push(...rShortB.value.data.practiceItems.slice(0, 4));
+        const _sTarget = Math.max(3, Math.min(10, Number(state.hwShortCount ?? 9)));
+        const _sA = Math.ceil(_sTarget / 2), _sB = _sTarget - _sA;
+        if (rShortA.status === "fulfilled" && Array.isArray(rShortA.value?.data?.practiceItems)) mergedPr.push(...rShortA.value.data.practiceItems.slice(0, _sA));
+        if (rShortB.status === "fulfilled" && Array.isArray(rShortB.value?.data?.practiceItems)) mergedPr.push(...rShortB.value.data.practiceItems.slice(0, _sB));
         if (mergedPr.length) {
           rShort = { status: "fulfilled", value: { data: { practiceItems: mergedPr } } };
         } else {
@@ -16752,9 +16976,6 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
 
       const st = studentById(state.studentId), live = !isInit && isLiveConfigured();
       const refAtt = live ? (state.refImage || null) : null;
-      if (live && refAtt?.images?.length && !isMultimodalModel(state.customModel)) {
-        showToast(tr("toastImgTextOnly"), 3600);
-      }
       state.busy = true; const btn = $("generatePlanBtn"); btn.disabled = true;
       state.lastStatusMeta = { kind: "gen", n: sps.length }; refreshStatusBar();
       if (!isInit) await new Promise(r => setTimeout(r, 120));
@@ -16819,7 +17040,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         }
       });
       plan.drillSeenIds = _seenInit;
-      state.planHistory.push(plan); state.activeIdx = state.planHistory.length - 1; state.editing = null;
+      state.planHistory.push(plan); state.activeIdx = state.planHistory.length - 1; state.editing = null; state.delivery = null; state.deliveryDirty = false;
       if (!state.moi) state.moi = state.uiLang === "en" ? "EMI" : "CMI";
       state.busy = false; btn.disabled = false;
       state.lastStatusMeta = { kind: "ready", plan }; refreshStatusBar();
@@ -17149,9 +17370,74 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
       }
     };
 
+    function _defaultSubSvg(spId) {
+      const id = String(spId || "");
+      if (id === "POLY-01" || id === "POLY-02") return "poly_div";
+      if (id.startsWith("CIRC-")) return "circle_basic";
+      if (id.startsWith("TANG-")) return "circle_tangent";
+      return "";
+    }
     function buildSubSvg(kind, moi) {
+      if (!kind) return "";
       const isEn = LG(moi) === "emi";
       const t = (c, e) => esc(isEn ? e : zhText(c));
+      if (kind === "poly_div") {
+        return `<svg viewBox="0 0 540 86" style="width:100%;max-width:500px;display:block;margin:6px auto 0;" role="img" aria-label="${t("多項式除法與餘式／因式定理結構", "Polynomial division and Remainder/Factor Theorem flow")}">
+          <defs><marker id="arPD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#111"/></marker></defs>
+          <rect x="6" y="16" width="164" height="52" rx="6" fill="#fff" stroke="#111" stroke-width="1.2"/>
+          <text x="88" y="38" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Times New Roman">f(x) = (ax − b)Q(x) + R</text>
+          <text x="88" y="55" text-anchor="middle" font-size="9.2" fill="#444" font-family="Microsoft JhengHei, sans-serif">${t("除法演算法恆等式", "Division Algorithm")}</text>
+          <line x1="170" y1="42" x2="202" y2="42" stroke="#111" stroke-width="1.4" marker-end="url(#arPD)"/>
+          <rect x="206" y="16" width="144" height="52" rx="6" fill="#f7f9f8" stroke="#0f5241" stroke-width="1.2"/>
+          <text x="278" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a3c2f" font-family="Times New Roman">x = b/a ⇒ R = f(b/a)</text>
+          <text x="278" y="55" text-anchor="middle" font-size="9.2" fill="#0a3c2f" font-family="Microsoft JhengHei, sans-serif">${t("餘式定理", "Remainder Theorem")}</text>
+          <line x1="350" y1="42" x2="382" y2="42" stroke="#111" stroke-width="1.4" marker-end="url(#arPD)"/>
+          <rect x="386" y="16" width="148" height="52" rx="6" fill="#fff" stroke="#111" stroke-width="1.2"/>
+          <text x="460" y="38" text-anchor="middle" font-size="11" font-weight="700" font-family="Times New Roman">f(b/a) = 0 ⇔ Factor</text>
+          <text x="460" y="55" text-anchor="middle" font-size="9.2" fill="#444" font-family="Microsoft JhengHei, sans-serif">${t("因式定理 → 長除分解", "Factor Thm → Factorise")}</text>
+        </svg>`;
+      }
+      if (kind === "circle_basic") {
+        return `<svg viewBox="0 0 360 132" style="width:100%;max-width:360px;display:block;margin:6px auto 0;" role="img" aria-label="${t("圓心角與圓周角及弦心距示意", "Angle at centre and perpendicular bisector of chord")}">
+          <g transform="translate(0,0)">
+            <circle cx="84" cy="64" r="46" fill="none" stroke="#111" stroke-width="1.4"/>
+            <circle cx="84" cy="64" r="2.2" fill="#111"/>
+            <line x1="46" y1="90" x2="122" y2="90" stroke="#111" stroke-width="1.4"/>
+            <line x1="84" y1="64" x2="84" y2="90" stroke="#0f5241" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <rect x="84" y="83" width="7" height="7" fill="none" stroke="#111" stroke-width="1"/>
+            <text x="89" y="61" font-size="10.5" font-style="italic" font-family="Times New Roman">O</text>
+            <text x="36" y="96" font-size="10" font-style="italic" font-family="Times New Roman">A</text>
+            <text x="125" y="96" font-size="10" font-style="italic" font-family="Times New Roman">B</text>
+            <text x="80" y="102" font-size="9.5" font-style="italic" font-family="Times New Roman">M</text>
+            <text x="84" y="124" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Microsoft JhengHei, sans-serif">${t("OM ⊥ AB ⇔ AM = MB", "OM ⊥ AB ⇔ AM = MB")}</text>
+          </g>
+          <g transform="translate(182,0)">
+            <circle cx="86" cy="64" r="46" fill="none" stroke="#111" stroke-width="1.4"/>
+            <circle cx="86" cy="64" r="2.2" fill="#111"/>
+            <line x1="50" y1="92" x2="86" y2="64" stroke="#0f5241" stroke-width="1.4"/>
+            <line x1="122" y1="92" x2="86" y2="64" stroke="#0f5241" stroke-width="1.4"/>
+            <line x1="50" y1="92" x2="86" y2="18" stroke="#111" stroke-width="1.2"/>
+            <line x1="122" y1="92" x2="86" y2="18" stroke="#111" stroke-width="1.2"/>
+            <text x="86" y="40" text-anchor="middle" font-size="10" font-style="italic" font-family="Times New Roman">θ</text>
+            <text x="86" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f5241" font-family="Times New Roman">2θ</text>
+            <text x="86" y="124" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Microsoft JhengHei, sans-serif">${t("圓心角 = 2 × 圓周角", "∠ at centre = 2 × ∠ at ⊙")}</text>
+          </g>
+        </svg>`;
+      }
+      if (kind === "circle_tangent") {
+        return `<svg viewBox="0 0 320 132" style="width:100%;max-width:320px;display:block;margin:6px auto 0;" role="img" aria-label="${t("切線垂直於半徑示意", "Tangent perpendicular to radius diagram")}">
+          <circle cx="118" cy="62" r="44" fill="none" stroke="#111" stroke-width="1.5"/>
+          <circle cx="118" cy="62" r="2.4" fill="#111"/>
+          <line x1="118" y1="62" x2="152" y2="34" stroke="#0f5241" stroke-width="1.5"/>
+          <line x1="124" y1="12" x2="210" y2="82" stroke="#111" stroke-width="1.5"/>
+          <circle cx="152" cy="34" r="2.5" fill="#0f5241"/>
+          <text x="106" y="66" font-size="11" font-style="italic" font-family="Times New Roman">O(h, k)</text>
+          <text x="130" y="45" font-size="10.5" font-style="italic" fill="#0f5241" font-family="Times New Roman">r</text>
+          <text x="158" y="30" font-size="10.5" font-style="italic" font-family="Times New Roman">T</text>
+          <text x="214" y="84" font-size="10.5" font-style="italic" font-family="Times New Roman">P</text>
+          <text x="160" y="124" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Microsoft JhengHei, sans-serif">${t("OT ⊥ PT；(x − h)² + (y − k)² = r²", "OT ⊥ PT; (x − h)² + (y − k)² = r²")}</text>
+        </svg>`;
+      }
       if (kind === "quad_vertex") return `<svg viewBox="0 0 320 150" style="width:290px;max-width:100%;display:block;margin:8px auto 0;" role="img" aria-label="Parabola vertex form diagram">
         <defs><marker id="arQV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#111"/></marker></defs>
         <line x1="25" y1="112" x2="295" y2="112" stroke="#111" stroke-width="1.2" marker-end="url(#arQV)"/>
@@ -17494,7 +17780,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
           titleEn: isCmi ? "" : T.en,
           titleZh: isEmi ? "" : `${T.zh}　${zhText("課堂講義")}`,
           subtitle: joinSubtitles(sps, moi),
-          scope: isEmi ? `English · ${edLabel} · Version ${plan.version}` : `${moiLabel} ｜ ${edLabel} ｜ ${zhText(`第 ${plan.version} 版`)}`,
+          scope: isEmi ? `English · ${edLabel}` : `${moiLabel} ｜ ${edLabel}`,
           teamLbl: isCmi ? zhText("編撰及呈獻") : "COMPILED & PRESENTED BY",
           ovTitle: isEmi ? "Contents" : isCmi ? zhText("講義目錄") : zhText("Contents 講義目錄"),
           st,
@@ -17556,8 +17842,8 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
               { key_cmi: "核心目標", key_emi: "Objective", mid_cmi: m.action_cmi || m.name_cmi, mid_emi: m.action_emi || m.name_emi, note_cmi: m.dse_scope || "DSE", note_emi: m.dse_scope || "DSE" },
               { key_cmi: "考評範圍", key_emi: "Scope", mid_cmi: m.exam_weight || "P1 / P2", mid_emi: examWeightEn(m.exam_weight), note_cmi: m.typical_year || "", note_emi: m.typical_year || "" }
             ],
-            checks: [{ cmi: "✓ 建議開啟即時 AI 生成完整例題與圖解", emi: "✓ Enable Live AI for full diagrams & examples" }],
-            svg: ""
+            checks: [],
+            svg: _defaultSubSvg(m.id)
           };
         }
         const rowsToShow = prefs.skip ? bp.rows.slice(0, 2) : bp.rows;
@@ -17621,7 +17907,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
             ${teacher ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">${solLbl}</div>${renderEq(pickSteps(ex, isEmi), moi)}</div><div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(ex.ans, moi)}</div>`
               : `<div class="work-lines" style="min-height:${workLinesHeightForMarks(ex.marks)}px;"></div>`}
           </div>
-          ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${exRmLbl}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML({ cmi: ex.trap_cmi || "", emi: ex.trap_emi || "" }, moi)}</div>` : ""}
+          ${teacher ? `<div class="rm-head" style="${prefs.trap ? "background:#eef4f1;color:#0a3c2f;border-left:2.5pt solid #0f5241;" : ""}">${SVG_HAND}<span>${exRmLbl}</span></div><div class="rm-body" style="${prefs.trap ? "background:#f8faf9;" : ""}">${biHTML({ cmi: ex.trap_cmi || "", emi: ex.trap_emi || "" }, moi)}</div>` : ""}
         </div>`;
         const qpHtml = qps.map((qp, qi) => `<div class="qp-box">
           <div class="qp-head"><span>${isEmi ? `Quick Practice ${n}.${qi + 1}` : zhText(`即時練習 ${n}.${qi + 1}`)}${teacher ? `　[${esc(qp.id)}]` : ""}</span><span>${marksFmt(qp.marks)}</span></div>
@@ -17659,7 +17945,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
               ${teacher && isWordProblemItem(d) ? scaffoldingBox : ""}
               ${teacher && ed !== key ? `${d.steps ? `<div style="margin-top:8px;"><div style="font-size:9pt;font-weight:700;color:#444;">${solLbl}</div>${renderEq(pickSteps(d, isEmi), moi)}</div>` : ""}<div class="ans-line m"><strong>${ansLbl}</strong> ${inlineL(d.ans, moi)}</div>` : (ed !== key ? `<div class="work-lines" style="min-height:${workLinesHeightForMarks(d.marks)}px;"></div>` : "")}
             </div>
-            ${teacher && ed !== key ? `<div class="rm-head" style="${prefs.trap ? "background:#fef3c7;color:#7c2d12;" : ""}">${SVG_HAND}<span>${drillRmLbl}</span></div><div class="rm-body" style="${prefs.trap ? "background:#fffdf7;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
+            ${teacher && ed !== key ? `<div class="rm-head" style="${prefs.trap ? "background:#eef4f1;color:#0a3c2f;border-left:2.5pt solid #0f5241;" : ""}">${SVG_HAND}<span>${drillRmLbl}</span></div><div class="rm-body" style="${prefs.trap ? "background:#f8faf9;" : ""}">${biHTML(d.trap, moi)}${pair(d.rubric).cmi ? `<div style="margin-top:4px;">${biHTML(d.rubric, moi)}</div>` : ""}</div>` : ""}
           </div>
         </div>`;
       }).join("");
@@ -17945,7 +18231,6 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
         const genBtn = $("generateDeliveryBtn");
         if (genBtn) genBtn.disabled = true;
         setDeliveryStatus(preserveCustom ? tr("statusDelivReportLive") : tr("statusDelivLive"), true);
-        if (s3Att?.images?.length && !isMultimodalModel(state.customModel)) showToast(tr("toastImgTextOnly"), 3600);
         try {
           const existing = preserveCustom ? { mcItems: prev.mcItems, practiceItems: prev.practiceItems } : null;
           const { rMC, rShort, rRpt } = await callLiveDeliveryGen(st, sps, state.scores, sc.clean, existing, s3Att);
@@ -17960,8 +18245,8 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
           if (!preserveCustom) {
             const usedMcBankIds = new Set();
             const pickBankMc = (preferSpId) => {
-              const allSp = [spById(preferSpId), ...sps].filter(Boolean);
-              for (const sp of allSp) {
+              const onlySameSp = [spById(preferSpId)].filter(Boolean);
+              for (const sp of onlySameSp) {
                 for (const bm of (sp.mc || [])) {
                   const key = bm.id || bm.q_emi;
                   if (!usedMcBankIds.has(key)) { usedMcBankIds.add(key); return { ...bm, spId: sp.id, source: "bank" }; }
@@ -17971,7 +18256,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
             };
             const usedExBankIds = new Set();
             const pickBankEx = (preferSpId, idx) => {
-              const sp = spById(preferSpId) || sps[idx % sps.length];
+              const sp = spById(preferSpId);
               if (!sp) return null;
               const alt = (sp.exercises || []).find(b => !usedExBankIds.has(b.id));
               if (alt) { usedExBankIds.add(alt.id); return { ...exToItem(alt, sp, idx), tag: { cmi: "鞏固變式", emi: "Verified bank" }, prio: 1 }; }
@@ -17982,7 +18267,8 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
             if (rMC.status === "fulfilled" && !rMC.value?.skipped) {
               const dMC = rMC.value.data || {};
               const rawMc = Array.isArray(dMC.mcItems) ? dMC.mcItems : [];
-              const parsedMc = rawMc.slice(0, 6).map((m, i) => {
+              const _mcLim = Math.max(0, Math.min(8, Number(state.hwMcCount ?? 6)));
+              const parsedMc = rawMc.slice(0, _mcLim).map((m, i) => {
                 const spId = sps.some(s => s.id === (m.subpoint_id || m.spId)) ? (m.subpoint_id || m.spId) : sps[i % sps.length].id;
                 const opts = (Array.isArray(m.opts) ? m.opts : []).slice(0, 4).map(o => cleanPair(o));
                 while (opts.length < 4) opts.push({ cmi: "—", emi: "—" });
@@ -17996,7 +18282,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
                 ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
                 const rawExp = cleanPair(m.exp);
                 const mcObj = {
-                  id: `AI-M${i + 1}`,
+                  id: `M${i + 1}`,
                   spId,
                   q_cmi: sanitizeAiMath(m.q_cmi || m.q?.cmi || m.q || ""),
                   q_emi: sanitizeEmiText(sanitizeAiMath(m.q_emi || m.q?.emi || m.q || "")),
@@ -18014,7 +18300,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
                 }
                 return mcObj;
               }).filter(m => m.q_cmi || m.q_emi);
-              if (parsedMc.length >= 3) mcItems = parsedMc;
+              if (_mcLim === 0 || parsedMc.length >= Math.min(2, _mcLim)) mcItems = parsedMc;
               else partialErrs.push("MC count short");
             } else if (rMC.status === "rejected") {
               partialErrs.push(`MC: ${rMC.reason?.message || "err"}`);
@@ -18023,13 +18309,14 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
             if (rShort.status === "fulfilled" && !rShort.value?.skipped) {
               const dS = rShort.value.data || {};
               const rawPr = Array.isArray(dS.practiceItems) ? dS.practiceItems : [];
-              const parsedPr = rawPr.slice(0, 9).map((q, i) => {
+              const _prLim = Math.max(3, Math.min(10, Number(state.hwShortCount ?? 9)));
+              const parsedPr = rawPr.slice(0, _prLim).map((q, i) => {
                 const spId = sps.some(s => s.id === (q.subpoint_id || q.spId)) ? (q.subpoint_id || q.spId) : sps[i % sps.length].id;
                 const scVal = state.scores[spId] ?? 3;
                 const prSteps = normalizeSteps(q.steps);
                 const prSum = _sumStepMarks(prSteps);
                 return reconcileItemMarks({
-                  id: `AI-HW${i + 1}`,
+                  id: `HW-${i + 1}`,
                   spId,
                   marks: prSum >= 2 && prSum <= 12 ? prSum : Math.max(2, Math.min(12, Number(q.marks) || 5)),
                   q: cleanPair(q.q || { cmi: q.q_cmi, emi: q.q_emi }),
@@ -18042,7 +18329,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
                   source: "ai"
                 });
               }).filter(q => q.q.cmi || q.q.emi);
-              if (parsedPr.length >= 6) {
+              if (parsedPr.length >= Math.min(3, _prLim)) {
                 practiceItems = parsedPr;
                 seenSwapBySp = {};
               } else {
@@ -18152,7 +18439,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
             hits: sc.hits,
             aiReport,
             engine: engineUsed,
-            hasImage: Boolean(s3Att?.images?.length && isMultimodalModel(state.customModel)),
+            hasImage: Boolean(s3Att?.images?.length),
             attachmentKind: s3Att?.kind || "",
             token: prev?.token || Math.random().toString(36).slice(2, 8).toUpperCase(),
             date: hkDate(),
@@ -18210,7 +18497,7 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
     function updateTa() {
       const d = state.delivery, ok = d && d.approved && !state.deliveryDirty;
       $("taBadge").textContent = ok ? tr("taPublished") : tr("taPending");
-      $("taBadge").className = `px-2 py-0.5 rounded text-[12px] font-semibold ${ok ? "bg-[#e6f1ec] text-[#0a3c2f] border border-[#b9d6ca]" : "bg-[#fff7ed] text-[#7c2d12] border border-[#fed7aa]"}`;
+      $("taBadge").className = `px-2 py-0.5 rounded text-[12px] font-semibold ${ok ? "bg-[#e6f1ec] text-[#0a3c2f] border border-[#b9d6ca]" : "bg-[#f3f1eb] text-[#3f4d46] border border-[#d8d2c6]"}`;
       $("taHint").textContent = ok ? tr("taHintOk", d.approvedAtDate ? fmtTime(d.approvedAtDate) : d.approvedAt) : state.deliveryDirty ? tr("taHintDirty") : tr("taHintPending");
       $("taApproveBtn").disabled = !d || ok || state.deliveryDirty;
       $("taApproveBtn").textContent = ok ? tr("taPublished") : tr("taApproveBtn");
@@ -19787,12 +20074,12 @@ Exact JSON schema (ensure BOTH "zh" and "en" are INSIDE "whatsapp_msg"):
       $("clearDirectivesBtn").disabled = !state.directives.length && !v;
       const g = checkGuard(v); $("guardrailAlert").classList.toggle("hidden", g.ok); if (!g.ok) $("guardrailAlert").textContent = g.reason;
       syncPresetChipsUI();
-      if (v.includes("#") || v.trim().length >= 1) openTagSuggest();
+      if (/(?:^|\s)#([^\s#]*)$/.test(v)) openTagSuggest();
       else closeTagSuggest();
     });
     $("tutorBriefInput").addEventListener("focus", () => {
       const v = $("tutorBriefInput").value;
-      if (v.includes("#") || v.trim().length >= 1) openTagSuggest();
+      if (/(?:^|\s)#([^\s#]*)$/.test(v)) openTagSuggest();
     });
     $("tutorBriefInput").addEventListener("keydown", e => {
       if (e.key === "Escape") {
